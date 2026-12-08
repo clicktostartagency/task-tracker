@@ -1457,6 +1457,12 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
     }
+
+    /* v43: admin toggle, WA saya */
+    .au-admin { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--apple-text); cursor:pointer; margin-right:4px; }
+    .au-admin input { accent-color:var(--apple-blue); }
+    #sb-user { flex-wrap:wrap; }
+    .sbu-wa { display:flex; gap:6px; width:100%; margin-top:6px; } .sbu-wa input { flex:1; min-width:0; height:32px; font-size:12px; padding:0 8px; } .sbu-wa button { padding:5px 10px; font-size:12px; }
   </style>
 </head>
 <body>
@@ -2451,7 +2457,7 @@
           a.text = String(a.text ?? '');
           a.notes = String(a.notes ?? '');
           a.pic = String(a.pic || p.lead || teamNames()[0]);
-          if (!names.has(a.pic)) { APP_STATE.settings.team.push({ name: a.pic, wa: '', color: '#64748b' }); names.add(a.pic); }
+          if (!names.has(a.pic) && teamEditable()) { APP_STATE.settings.team.push(Object.assign({ name: a.pic, wa: '', color: '#64748b' }, APP_STATE.settings.teamSync ? { hidden: true } : {})); names.add(a.pic); } // mode sheet: PIC lama tidak muncul di dropdown
           a.department = /^[\w-]+$/.test(String(a.department || '')) ? a.department : 'creative';
           if (!APP_STATE.settings.departments[a.department]) APP_STATE.settings.departments[a.department] = { label: a.department, short: a.department.slice(0, 4).toUpperCase(), color: '#86868b' };
           if (!['backlog', 'in_progress', 'review', 'done'].includes(a.status)) a.status = a.done ? 'done' : 'in_progress';
@@ -2619,6 +2625,7 @@
       if (APP_STATE.activeTimer) lsSet(SK.timer, JSON.stringify(APP_STATE.activeTimer)); else lsDel(SK.timer);
       updatePersistBadge(false);
       if (!ok) triggerToast(L('Gagal menyimpan di browser! Segera Backup JSON.', 'Could not save in this browser! Back up JSON now.'));
+      if (typeof syncSchedulePush === 'function') syncSchedulePush(); // apa pun yang tersimpan (pulihkan snapshot, impor, dll.) ikut terkirim ke tim
       return ok;
     }
     function notifySync() {
@@ -2634,7 +2641,16 @@
       const badge = $('persist-badge'), dot = $('persist-dot'), text = $('persist-text');
       if (!badge || !APP_STATE.settings) return;
       if (typeof SYNC !== 'undefined' && SYNC.enabled) {
-        badge.classList.toggle('warn', !!SYNC.error);
+        const offline = navigator.onLine === false;
+        if (offline || SYNC.error) { // offline / gagal kirim: tunjukkan berapa perubahan yang masih menunggu
+          const n = typeof syncPendingCount === 'function' ? syncPendingCount() : 0;
+          badge.classList.add('warn'); dot.style.background = '';
+          text.textContent = offline ? (n ? L(`Offline · ${n} perubahan menunggu`, `Offline · ${n} changes waiting`) : L('Offline · semua sudah tersimpan', 'Offline · all saved'))
+            : (n ? L(`Gagal sinkron · ${n} perubahan menunggu, mencoba lagi`, `Sync failed · ${n} changes waiting, retrying`) : L('Gagal sinkron — mencoba lagi', 'Sync failed — retrying'));
+          badge.title = L('Perubahan tersimpan aman di browser ini dan otomatis dikirim saat koneksi kembali.', 'Changes are kept safely in this browser and sent automatically when the connection is back.');
+          return;
+        }
+        badge.classList.remove('warn');
         dot.style.background = saving || SYNC.pushing ? 'var(--apple-orange)' : '';
         text.textContent = SYNC.error ? L('Gagal sinkron — mencoba lagi', 'Sync failed — retrying') : (saving || SYNC.pushing) ? L('Menyimpan ke Google Sheet...', 'Saving to Google Sheet...') : L(`Tersinkron ke Google Sheet${SYNC.lastOkAt ? ' • ' + pad2(new Date(SYNC.lastOkAt).getHours()) + ':' + pad2(new Date(SYNC.lastOkAt).getMinutes()) : ''}`, `Synced to Google Sheet${SYNC.lastOkAt ? ' • ' + pad2(new Date(SYNC.lastOkAt).getHours()) + ':' + pad2(new Date(SYNC.lastOkAt).getMinutes()) : ''}`);
         badge.title = L('Data tim tersimpan di Google Sheet', 'Team data is stored in Google Sheet');
@@ -2959,6 +2975,7 @@
       });
     }
     async function deleteProject(pIdx) {
+      if (!canAdmin()) return;
       const p = APP_STATE.projects[pIdx]; if (!p) return;
       const c = getClientOfProject(p);
       const ok = await askConfirm({
@@ -3248,6 +3265,7 @@
     }
     function toggleHomeCollapse(cIdx) { const c = APP_STATE.homeClients[cIdx]; c.isCollapsed = !c.isCollapsed; playAppleSound('click'); notifySync(); renderHomeView(); applyLanguageToDOM(); }
     async function deleteClientFunnel(cIdx) {
+      if (!canAdmin()) return;
       const c = APP_STATE.homeClients[cIdx]; if (!c) return;
       const ok = await askConfirm({ title: L(`Hapus funnel ${c.title}?`, `Delete ${c.title}'s funnel?`), message: L(`Semua data funnel per bulan (${Object.keys(c.periods).length} bulan) akan dihapus. Project & deliverable tetap ada. Bisa di-undo.`, `All monthly funnel data (${Object.keys(c.periods).length} months) will be deleted. The project and deliverables stay. You can undo.`), confirmText: L('Hapus funnel', 'Delete funnel'), danger: true });
       if (!ok) return;
@@ -3447,6 +3465,7 @@
       const last = APP_STATE.settings.lastBackupAt;
       const countTasks = (data) => (data && Array.isArray(data.projects)) ? data.projects.reduce((a, p) => a + ((p.actions || []).length), 0) : 0;
       $('settings-body').innerHTML = `
+        ${isLoggedIn() && !isAdmin() ? `<div class="ts-warn off" style="margin-bottom:10px"><b>${L('Mode lihat saja', 'View only')}</b> ${L('Pengaturan tim hanya bisa diubah admin. Nomor WA-mu bisa diisi sendiri lewat menu nama di bawah sidebar.', 'Only admins can change team settings. You can set your own WA number from your name at the bottom of the sidebar.')}</div>` : ''}
         <div class="settings-section-title" id="settings-sec-team">${L('Tim', 'Team')}</div>
         <div class="hint-text">${L('Nomor WA dipakai untuk Ping WA & digest harian. Gmail kalender dipakai untuk kalender tim & workload (kalender orangnya harus di-share ke akun pemilik backend). Kapasitas = jam kerja efektif per hari. Ganti nama di sini otomatis mengubah semua deliverable & konten miliknya.', 'WA numbers are used for Ping WA & the daily digest. The calendar Gmail feeds the team calendar & workload (it must be shared with the backend owner account). Capacity = effective work hours per day. Renaming someone updates all their deliverables & content.')}</div>
         ${teamSyncCardHTML()}
@@ -3680,6 +3699,7 @@
     function settingsAddDept() { SETTINGS_DRAFT.departments.push({ key: '', label: '', short: '', color: MEMBER_COLORS[SETTINGS_DRAFT.departments.length % MEMBER_COLORS.length] }); renderSettingsModal(); }
     function settingsRemoveDept(i) { if (SETTINGS_DRAFT.departments.length > 1) { SETTINGS_DRAFT.departments.splice(i, 1); renderSettingsModal(); } }
     async function saveSettingsModal() {
+      if (!canAdmin(L('Hanya admin yang bisa mengubah pengaturan tim', 'Only admins can change team settings'))) return;
       const D = SETTINGS_DRAFT; if (!D) return;
       const team = D.team.map(m => ({ ...m, name: String(m.name || '').trim() })).filter(m => m.name || m.orig);
       if (!team.length || team.some(m => !m.name)) { triggerToast(L('Nama anggota tim tidak boleh kosong', 'Team member names cannot be empty')); return; }
@@ -3742,7 +3762,7 @@
       APP_STATE.projects = clone(data.projects || []);
       APP_STATE.homeClients = clone(data.homeClients || []);
       if (data.teamStatuses && typeof data.teamStatuses === 'object') APP_STATE.teamStatuses = clone(data.teamStatuses);
-      if (data.settings) { const lb = APP_STATE.settings.lastBackupAt; APP_STATE.settings = normalizeSettings(data.settings); APP_STATE.settings.lastBackupAt = lb; }
+      if (data.settings && !(typeof isLoggedIn === 'function' && isLoggedIn())) { /* saat login, daftar tim tetap dari sheet (tidak ditimpa data lama) */ const lb = APP_STATE.settings.lastBackupAt; APP_STATE.settings = normalizeSettings(data.settings); APP_STATE.settings.lastBackupAt = lb; }
       APP_STATE.feedback = clone(Array.isArray(data.feedback) ? data.feedback : []);
       APP_STATE.content = clone(Array.isArray(data.content) ? data.content : []);
       APP_STATE.recurring = clone(Array.isArray(data.recurring) ? data.recurring : []);
@@ -6264,8 +6284,13 @@
         deletes.forEach(d => { if (SYNC.base[d.col]) delete SYNC.base[d.col][d.id]; });
         SYNC.error = null; SYNC.lastOkAt = Date.now();
         applyRemote(res);
+        SYNC.retryMs = 0;
+        if (res && res.rejected && res.rejected.length) triggerToast(L('Sebagian perubahan dibatalkan: hanya admin yang bisa mengubah pengaturan tim atau menghapus klien/proyek', 'Some changes were undone: only admins can change team settings or delete clients/projects'));
       } catch (e) {
         SYNC.error = String(e.message || e);
+        // coba kirim ulang otomatis (15 dtk → maks 2 mnt); perubahan tetap aman di browser ini
+        SYNC.retryMs = Math.min(120000, (SYNC.retryMs || 7500) * 2);
+        clearTimeout(SYNC.retryTimer); SYNC.retryTimer = setTimeout(() => { if (navigator.onLine !== false) syncPush(); }, SYNC.retryMs);
       } finally {
         SYNC.pushing = false;
         persistSyncMeta();
@@ -6296,6 +6321,14 @@
       SYNC.pollTimer = setInterval(() => { if (document.visibilityState === 'visible') syncPull(); }, 30000);
     }
     window.addEventListener('focus', () => { if (SYNC.enabled) syncPull(); });
+    window.addEventListener('offline', () => updatePersistBadge(false));
+    window.addEventListener('online', () => { updatePersistBadge(false); if (SYNC.enabled) { SYNC.retryMs = 0; syncPush().then(() => syncPull()); triggerToast(L('Kembali online — perubahan dikirim', 'Back online — sending changes')); } });
+    function syncPendingCount() { // jumlah perubahan yang belum sampai ke Google Sheet
+      if (!SYNC.enabled) return 0;
+      const flat = flattenState(); let n = 0;
+      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); Object.keys(b).forEach(id => { if (!(id in l)) n++; }); });
+      return n;
+    }
     async function initSync() {
       const cfg = safeParse(lsGet(SK.backend), null);
       if (!cfg || !cfg.enabled || !cfg.url || !cfg.token) return;
@@ -6380,6 +6413,7 @@
         <div class="btn-row"><span class="status-pill ${SYNC.error ? 'st-bad' : 'st-good'}">${SYNC.error ? '! ' + escAttr(SYNC.error) : '✓ ' + L('Tersambung ke Google Sheet', 'Connected to Google Sheet')}</span></div>
         <div class="hint-text">${L('Masuk sebagai', 'Signed in as')} <b>${escAttr(SYNC.me.name)}</b> (${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}). ${L('Sesi berlaku sampai', 'Session valid until')} ${SYNC.exp ? new Date(SYNC.exp).toLocaleDateString(APP_STATE.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}.</div>
         <div class="btn-row"><button class="apple-pill-btn" onclick="syncNow(true)">${L('Sinkron sekarang', 'Sync now')}</button>${SYNC.me.role === 'admin' ? `<button class="apple-pill-btn" onclick="copyText(inviteLink())">${L('Salin link undangan', 'Copy invite link')}</button>` : ''}<button class="text-danger-btn" onclick="authLogout()">${L('Keluar', 'Sign out')}</button><a class="kb-link-pill" href="${SETUP_GUIDE_URL}" target="_blank" rel="noopener">📘 ${L('Panduan', 'Guide')}</a></div>
+        ${oldDataCardHTML()}${SYNC.me.role === 'admin' ? waCardHTML() : ''}
         ${SYNC.me.role === 'admin' ? `<div class="hint-text">${L('Anggota masuk dengan nama + kode login pribadi (buat di bagian Tim). Link undangan sudah berisi alamat backend, jadi anggota tinggal isi nama dan kode.', 'Members sign in with their name + personal login code (create them in the Team section). The invite link already contains the backend address.')}</div>` : ''}
       </div>`;
       return `<div class="backend-box" id="backend-box">
@@ -9398,6 +9432,12 @@
     const hubFixed = () => /^https?:\/\/\S+$/.test(HUB_URL);
     function isLoggedIn() { return !!(SYNC.token && SYNC.me && !(SYNC.exp && SYNC.exp < Date.now())); }
     function isAdmin() { return isLoggedIn() && SYNC.me.role === 'admin'; }
+    function teamEditable() { const me = (typeof SYNC !== 'undefined' && SYNC.me) || ((authSavedSession() || {}).me); return !me || me.role === 'admin'; }
+    function canAdmin(msg) { // anggota biasa tidak bisa menghapus klien/proyek atau mengubah pengaturan tim (server juga menolak)
+      if (!isLoggedIn() || isAdmin()) return true;
+      triggerToast(msg || L('Hanya admin yang bisa menghapus klien atau proyek', 'Only admins can delete clients or projects'));
+      return false;
+    }
     function authSavedSession() {
       const cfg = safeParse(lsGet(SK.backend), null);
       return cfg && cfg.token && cfg.me && cfg.url && !(cfg.exp && cfg.exp < Date.now()) ? cfg : null;
@@ -9480,7 +9520,11 @@
           if (!nP && res.me.role === 'admin' && APP_STATE.projects.length) {
             AUTH.busy = false; hideLoginGate();
             const ok = await askConfirm({ title: L('Upload data browser ini ke Google Sheet?', 'Upload this browser’s data to Google Sheet?'), message: L(`Google Sheet tim masih kosong. Data di browser ini (${APP_STATE.projects.length} project, ${countAllTasks()} deliverable) bisa dijadikan data tim. Batal = mulai dari sheet kosong.`, `The team Google Sheet is empty. This browser’s data (${APP_STATE.projects.length} projects, ${countAllTasks()} deliverables) can become the team data. Cancel = start from the empty sheet.`), confirmText: L('Upload', 'Upload') });
-            if (ok) { SYNC.base = {}; SYNC.lastServerTime = remote.serverTime || 0; SYNC.enabled = true; await syncPush(); uploaded = true; }
+            if (ok) {
+              const srvSet = (remote.rows || []).find(r => r.col === 'meta' && r.id === 'settings' && !r.deleted); // daftar tim tetap dari sheet
+              if (srvSet) { try { const lb = APP_STATE.settings.lastBackupAt; APP_STATE.settings = normalizeSettings(JSON.parse(srvSet.data)); APP_STATE.settings.lastBackupAt = lb; } catch (e) {} }
+              SYNC.base = {}; SYNC.lastServerTime = remote.serverTime || 0; SYNC.enabled = true; saveNow(); await syncPush(); uploaded = true;
+            }
           }
           if (!uploaded) { if (APP_STATE.projects.length) saveSnapshotNow('sebelum-login'); SYNC.base = {}; SYNC.lastServerTime = 0; SYNC.enabled = true; applyRemote(remote, { replaceAll: true }); }
         }
@@ -9521,9 +9565,43 @@
       let c = $('sb-user'); if (!c) { c = document.createElement('div'); c.id = 'sb-user'; sw.parentNode.insertBefore(c, sw); }
       if (!isLoggedIn()) { c.innerHTML = ''; return; }
       const m = teamMember ? teamMember(SYNC.me.name) : null;
-      c.innerHTML = `<span class="sbu-av" style="background:${(m && m.color) || 'var(--apple-blue)'}">${escAttr(initialsOf(SYNC.me.name))}</span><div class="sbu-txt"><b>${escAttr(SYNC.me.name)}</b><span>${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}</span></div><button class="tm-link" onclick="authLogout()">${L('Keluar', 'Sign out')}</button>`;
+      c.innerHTML = `<span class="sbu-av" style="background:${(m && m.color) || 'var(--apple-blue)'}">${escAttr(initialsOf(SYNC.me.name))}</span><div class="sbu-txt"><b>${escAttr(SYNC.me.name)}</b><span>${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}</span></div><button class="tm-link" onclick="toggleMyWa()" title="${L('Nomor WA untuk digest pagi & pengingat deadline', 'WA number for the morning digest & deadline reminders')}">WA</button><button class="tm-link" onclick="authLogout()">${L('Keluar', 'Sign out')}</button>${AUTH.waOpen ? `<div class="sbu-wa"><input id="my-wa" class="sheet-text-input" inputmode="tel" placeholder="08xx / 628xx" value="${escAttr((m && m.wa) || '')}" onkeydown="if(event.key==='Enter') saveMyWa()"><button class="apple-cta-btn" onclick="saveMyWa()">${L('Simpan', 'Save')}</button></div>` : ''}`;
     }
 
+    function toggleMyWa() { AUTH.waOpen = !AUTH.waOpen; authUserChip(); if (AUTH.waOpen) setTimeout(() => $('my-wa') && $('my-wa').focus(), 0); }
+    async function saveMyWa() {
+      const v = ($('my-wa') && $('my-wa').value || '').trim();
+      try { await apiCall('myWa', { wa: v }); AUTH.waOpen = false; await syncPull(); authUserChip(); triggerToast(v ? L('Nomor WA disimpan — digest & pengingat dikirim ke nomor ini', 'WA number saved — digest & reminders go to this number') : L('Nomor WA dihapus', 'WA number removed')); }
+      catch (e) { triggerToast(e.message); }
+    }
+    // ---- Admin: notifikasi WhatsApp (kirimi.id) & pulihkan data lama ----
+    function waCardHTML() {
+      const prov = (SYNC.features || {}).wa || '';
+      const withWa = APP_STATE.settings.team.filter(m => !m.hidden && m.wa).length, total = teamActive().length;
+      return `<div class="ts-card" style="margin-top:10px">
+        <div class="ts-head"><div><b>${L('Notifikasi WhatsApp otomatis', 'Automatic WhatsApp notifications')}</b><span class="ts-sub">${prov ? L(`Aktif lewat ${prov === 'kirimi' ? 'kirimi.id' : 'Fonnte'} · digest tiap pagi 07.00 + pengingat 1–2 jam sebelum deadline`, `Active via ${prov === 'kirimi' ? 'kirimi.id' : 'Fonnte'} · digest every morning 07:00 + reminder 1–2 h before deadlines`) : L('Belum aktif. Isi kredensial kirimi.id (sama dengan bot WA lead: dash.kirimi.id → Settings → API).', 'Not active. Enter your kirimi.id credentials (same as the WA lead bot: dash.kirimi.id → Settings → API).')}</span></div>${prov ? `<span class="status-pill st-good">✓ ${prov}</span>` : ''}</div>
+        <div class="ts-row"><input id="wa-uc" class="sheet-text-input" placeholder="User code" autocomplete="off"><input id="wa-dev" class="sheet-text-input" placeholder="Device ID" autocomplete="off"></div>
+        <div class="ts-row"><input id="wa-sec" class="sheet-text-input" type="password" placeholder="${prov ? L('Secret (kosongkan kalau tidak diganti)', 'Secret (leave empty to keep)') : 'Secret'}" autocomplete="new-password"><button class="apple-cta-btn" onclick="waSaveConfig()">${L('Simpan', 'Save')}</button><button class="apple-pill-btn" onclick="waSendTest()" ${prov ? '' : 'disabled'}>${L('Kirim tes', 'Send test')}</button></div>
+        <div class="ts-warn ${withWa < total ? 'warn' : 'off'}"><b>${withWa}/${total}</b> ${L('anggota sudah mengisi nomor WA. Anggota mengisinya sendiri lewat tombol "WA" di bawah sidebar.', 'members have a WA number. Members add it themselves via the "WA" button at the bottom of the sidebar.')}</div>
+      </div>`;
+    }
+    async function waSaveConfig() {
+      const userCode = ($('wa-uc').value || '').trim(), deviceId = ($('wa-dev').value || '').trim(), secret = ($('wa-sec').value || '').trim();
+      if (!userCode && !deviceId && !secret) return triggerToast(L('Isi user code, device ID, dan secret', 'Fill in user code, device ID and secret'));
+      try { const r = await apiCall('waConfig', { userCode, deviceId, secret }); SYNC.features = Object.assign({}, SYNC.features, { wa: r.provider }); triggerToast(r.provider ? L('WhatsApp aktif — klik "Kirim tes"', 'WhatsApp active — click "Send test"') : L('Data belum lengkap: perlu user code, device ID, dan secret', 'Incomplete: user code, device ID and secret are all needed')); renderSettingsModal(); }
+      catch (e) { triggerToast(L('Gagal: ', 'Failed: ') + e.message); }
+    }
+    async function waSendTest() {
+      try { const r = await apiCall('waTest', {}); triggerToast(r.ok ? L('Pesan tes terkirim ke WA-mu', 'Test message sent to your WA') : r.error); }
+      catch (e) { triggerToast(e.message); }
+    }
+    function oldDataCardHTML() { // admin: data lama yang tersimpan di browser sebelum login, untuk di-upload ke tim
+      if (!isAdmin()) return '';
+      const snaps = safeParse(lsGet(SK.snaps), []) || [], i = snaps.findIndex(s => /sebelum-login$/.test(s.date || '') && s.data && Array.isArray(s.data.projects) && s.data.projects.length);
+      if (i < 0) return '';
+      const n = snaps[i].data.projects.length, here = APP_STATE.projects.length;
+      return `<div class="ts-card" style="margin-top:10px"><div class="ts-head"><div><b>${L('Data lama di browser ini', 'Older data in this browser')}</b><span class="ts-sub">${L(`Tersimpan sebelum login: ${n} proyek. Sekarang data tim berisi ${here} proyek. Pulihkan untuk meng-upload-nya ke Google Sheet tim (bisa di-undo).`, `Saved before sign-in: ${n} projects. Team data now has ${here}. Restore to upload it to the team Google Sheet (undoable).`)}</span></div><button class="apple-cta-btn" onclick="restoreSnapshot(${i})">${L('Pulihkan & upload', 'Restore & upload')}</button></div></div>`;
+    }
     // ---- Admin: kode login anggota (Pengaturan → Tim) ----
     async function authLoadList(force) {
       if (!isAdmin() || AUTH.loadingList || (AUTH.list && !force)) return;
@@ -9542,13 +9620,18 @@
           <div class="au-btns"><button class="apple-pill-btn" onclick="authCopy(${i})">${L('Salin pesan', 'Copy message')}</button>${m.wa ? `<button class="apple-cta-btn" onclick="authSendWA(${i})">${L('Kirim via WA', 'Send via WA')}</button>` : ''}</div></div>`;
       }
       return `<div class="au-row"><span class="tm-dot ${rec ? 'on' : ''}">${rec ? L('Bisa login', 'Can sign in') + ' · ' + authAgo(rec.last) : L('Belum punya kode login', 'No login code yet')}</span>
-        <div class="au-btns"><button class="apple-pill-btn" onclick="authSetCode('${n}')">${rec ? L('Reset kode', 'Reset code') : L('Buat kode login', 'Create login code')}</button>${rec ? `<button class="text-danger-btn" onclick="authRevokeCode('${n}')">${L('Cabut akses', 'Revoke')}</button>` : ''}</div></div>`;
+        <div class="au-btns">${rec ? `<label class="au-admin" title="${L('Admin bisa mengubah pengaturan tim, mengelola kode login, dan menghapus klien/proyek', 'Admins can change team settings, manage login codes, and delete clients/projects')}"><input type="checkbox" ${rec.admin ? 'checked' : ''} onchange="authSetRole('${n}', this.checked)"> Admin</label>` : ''}<button class="apple-pill-btn" onclick="authSetCode('${n}')">${rec ? L('Reset kode', 'Reset code') : L('Buat kode login', 'Create login code')}</button>${rec ? `<button class="text-danger-btn" onclick="authRevokeCode('${n}')">${L('Cabut akses', 'Revoke')}</button>` : ''}</div></div>`;
     }
     async function authSetCode(name) {
       const had = AUTH.list && AUTH.list[name];
       if (had && !(await askConfirm({ title: L(`Reset kode login ${name}?`, `Reset ${name}'s login code?`), message: L('Kode lama langsung tidak berlaku dan semua sesinya keluar.', 'The old code stops working and all their sessions are signed out.'), confirmText: L('Reset', 'Reset') }))) return;
       try { const r = await apiCall('authSet', { name }); AUTH.shown[r.name] = r.code; AUTH.inSheet = AUTH.inSheet || {}; AUTH.inSheet[r.name] = !!r.inSheet; AUTH.list = AUTH.list || {}; AUTH.list[r.name] = { at: Date.now(), last: 0 }; }
       catch (e) { triggerToast(e.message === 'not_member' ? L('Simpan pengaturan dulu — nama ini belum ada di daftar tim server.', 'Save settings first — this name is not in the server roster yet.') : L('Gagal: ', 'Failed: ') + e.message); }
+      renderSettingsModal();
+    }
+    async function authSetRole(name, on) {
+      try { const r = await apiCall('authRole', { name, admin: on }); if (AUTH.list && AUTH.list[r.name]) AUTH.list[r.name].admin = r.admin; triggerToast(r.admin ? L(`${firstName(r.name)} sekarang admin (berlaku saat dia login lagi)`, `${firstName(r.name)} is now an admin (applies at next sign-in)`) : L(`${firstName(r.name)} bukan admin lagi`, `${firstName(r.name)} is no longer an admin`)); }
+      catch (e) { triggerToast(L('Gagal: ', 'Failed: ') + e.message); }
       renderSettingsModal();
     }
     async function authRevokeCode(name) {
