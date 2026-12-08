@@ -1437,6 +1437,9 @@
     .au-lbl { display:block; font-size:10.5px; font-weight:600; color:var(--apple-secondary); margin-bottom:3px; }
     .au-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:17px; font-weight:700; line-height:1.2; letter-spacing:.16em; color:var(--apple-text); user-select:all; }
     .sb-member-btn.cal-driven .slack-status-pill { opacity:1; }
+
+    /* kehadiran: offline = titik abu-abu berongga */
+    .slack-presence-dot.is-off { background: var(--apple-card) !important; box-shadow: inset 0 0 0 2px #9ca3af; }
   </style>
 </head>
 <body>
@@ -2867,7 +2870,7 @@
     function cycleSlackPresence(e, idx) {
       e.stopPropagation();
       const m = teamActive()[idx]; if (!m) return;
-      if (teamCalStatus(m)) { triggerToast(L(`Status ${firstName(m.name)} otomatis dari Google Calendar`, `${firstName(m.name)}'s status comes from Google Calendar`)); return; }
+      if (teamLiveStatus(m) || teamCalStatus(m)) { triggerToast(L(`Status ${firstName(m.name)} otomatis dari aktivitas tracker & Google Calendar`, `${firstName(m.name)}'s status comes from tracker activity & Google Calendar`)); return; }
       const cur = APP_STATE.teamStatuses[m.name] || { stateIdx: 0, text: "Available" };
       cur.stateIdx = (cur.stateIdx + 1) % SLACK_PRESENCE_STATES.length;
       APP_STATE.teamStatuses[m.name] = cur;
@@ -2878,7 +2881,7 @@
     function editSlackCustomStatus(e, idx) {
       e.stopPropagation();
       const m = teamActive()[idx]; if (!m) return;
-      if (teamCalStatus(m)) { triggerToast(L(`Status ${firstName(m.name)} otomatis dari Google Calendar`, `${firstName(m.name)}'s status comes from Google Calendar`)); return; }
+      if (teamLiveStatus(m) || teamCalStatus(m)) { triggerToast(L(`Status ${firstName(m.name)} otomatis dari aktivitas tracker & Google Calendar`, `${firstName(m.name)}'s status comes from tracker activity & Google Calendar`)); return; }
       const cur = APP_STATE.teamStatuses[m.name] || { stateIdx: 0, text: "" };
       openFormModal({
         title: L(`Status ${m.name}`, `${m.name}'s status`),
@@ -4901,21 +4904,21 @@
       const sbHidden = sbTeam.length - sbShown.length;
       if (teamBox) teamBox.innerHTML = sbShown.map(({ m, idx }) => {
         const cnt = activeCount[m.name] || 0;
-        const calSt = teamCalStatus(m);
-        const stObj = calSt || APP_STATE.teamStatuses[m.name] || { stateIdx: 0, text: L('Tersedia', 'Available') };
-        const pres = SLACK_PRESENCE_STATES[(stObj.stateIdx || 0) % SLACK_PRESENCE_STATES.length];
-        const presLabel = L(pres.labelId, pres.label);
+        const live = teamLiveStatus(m), calSt = live ? live : teamCalStatus(m);
+        const stObj = live ? { text: live.text } : (calSt || APP_STATE.teamStatuses[m.name] || { stateIdx: 0, text: L('Tersedia', 'Available') });
+        const pres = live ? { color: live.color } : SLACK_PRESENCE_STATES[(stObj.stateIdx || 0) % SLACK_PRESENCE_STATES.length];
+        const presLabel = live ? live.label : L(pres.labelId, pres.label);
         return `
-          <div class="sb-member-btn ${APP_STATE.picFilter === m.name ? 'active' : ''} ${calSt ? 'cal-driven' : ''}" style="flex-direction:column; align-items:stretch; gap:4px; padding:6px 8px;" title="${escAttr(m.name)}${m.role ? ' · ' + escAttr(m.role) : ''} — ${escAttr(presLabel)}: ${escAttr(stObj.text)}${calSt ? L(' (otomatis dari Google Calendar)', ' (from Google Calendar)') : ''}">
+          <div class="sb-member-btn ${APP_STATE.picFilter === m.name ? 'active' : ''} ${calSt ? 'cal-driven' : ''}" style="flex-direction:column; align-items:stretch; gap:4px; padding:6px 8px;" title="${escAttr(m.name)}${m.role ? ' · ' + escAttr(m.role) : ''} — ${escAttr(presLabel)}: ${escAttr(stObj.text)}${live ? L(' (otomatis dari aktivitas tracker & Google Calendar)', ' (from tracker activity & Google Calendar)') : calSt ? L(' (otomatis dari Google Calendar)', ' (from Google Calendar)') : ''}">
             <div style="display:flex; align-items:center; gap:8px; width:100%;" onclick="setPicFilterByIndex(${idx})">
               <div class="sb-avatar-wrap">
                 <span style="width:26px; height:26px; border-radius:50%; background:${m.color}; color:#fff; font-size:9.5px; font-weight:800; display:flex; align-items:center; justify-content:center;">${escAttr(initialsOf(m.name))}</span>
-                <span class="slack-presence-dot" style="background:${pres.color};" onclick="cycleSlackPresence(event, ${idx})" title="Status: ${escAttr(presLabel)}"></span>
+                <span class="slack-presence-dot ${live && live.hollow ? 'is-off' : ''}" style="background:${pres.color};" onclick="cycleSlackPresence(event, ${idx})" title="Status: ${escAttr(presLabel)}"></span>
               </div>
               <span class="sb-member-name" style="font-size:11px; font-weight:600; color:var(--sb-text); flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escAttr(m.name)}</span>
               <span class="sb-member-count" style="font-size:10px; font-weight:700; color:var(--sb-muted);">${cnt}</span>
             </div>
-            <button class="slack-status-pill ${sbBig && (!APP_STATE.teamStatuses[m.name] || stObj.text === L('Tersedia', 'Available')) ? 'st-default' : ''}" onclick="editSlackCustomStatus(event, ${idx})">${calSt ? '🗓' : '💬'} ${escAttr(stObj.text)}</button>
+            <button class="slack-status-pill ${sbBig && (!APP_STATE.teamStatuses[m.name] || stObj.text === L('Tersedia', 'Available')) ? 'st-default' : ''}" onclick="editSlackCustomStatus(event, ${idx})">${live ? (live.icon || (live.online ? '●' : '○')) : calSt ? '🗓' : '💬'} ${escAttr(stObj.text)}</button>
           </div>`;
       }).join('') + (sbBig ? `<button class="sb-more-btn" onclick="toggleSbTeamAll()">${sbAll ? L('Ringkas daftar', 'Show fewer') : L(`Lihat semua (${sbTeam.length})`, `Show all (${sbTeam.length})`)}</button>` : '');
 
@@ -6197,7 +6200,7 @@
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 45000);
       try {
-        const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(token ? { ...payload, action, token } : { ...payload, action, code }), redirect: 'follow', signal: ctrl.signal });
+        const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(token ? { ...payload, action, token, pres: typeof presState === 'function' ? presState() : 'a' } : { ...payload, action, code }), redirect: 'follow', signal: ctrl.signal });
         const text = await resp.text();
         let data;
         try { data = JSON.parse(text); } catch (e) { throw new Error(L('Respons bukan JSON — cek URL /exec dan akses "Anyone"', 'Response is not JSON — check the /exec URL and "Anyone" access')); }
@@ -9535,16 +9538,49 @@
     function authSendWA(i) { const m = SETTINGS_DRAFT.team[i]; if (m) openWA(m.wa, authMessage(m)); }
 
     // ---- Status tim otomatis dari Google Calendar ----
-    const TEAMNOW = { at: 0, people: {}, timer: null, busy: false };
+    const TEAMNOW = { at: 0, people: {}, presence: {}, fetchedAt: 0, timer: null, busy: false, beat: 0 };
+    // Aktivitas di tracker = dasar status Online / Idle / Offline (Google Chat tidak membagikan status orang lain lewat API)
+    const PRES = { last: Date.now() };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'mousemove'].forEach(ev => window.addEventListener(ev, () => { PRES.last = Date.now(); }, { passive: true, capture: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { PRES.last = Date.now(); if (isLoggedIn()) teamNowRefresh(); } });
+    function presState() { return document.hidden ? 'h' : (Date.now() - PRES.last > 300000 ? 'i' : 'a'); }
     async function teamNowRefresh() {
       if (!isLoggedIn() || !SYNC.enabled || TEAMNOW.busy) return;
       TEAMNOW.busy = true;
-      try { const r = await apiCall('teamNow'); TEAMNOW.people = r.people || {}; TEAMNOW.at = r.at || Date.now(); safeRender(); } catch (e) {}
+      try { const r = await apiCall('teamNow'); TEAMNOW.people = r.people || {}; TEAMNOW.presence = r.presence || {}; TEAMNOW.at = r.at || Date.now(); TEAMNOW.fetchedAt = Date.now(); safeRender(); } catch (e) {}
       TEAMNOW.busy = false;
       clearInterval(TEAMNOW.timer);
-      TEAMNOW.timer = setInterval(() => { if (document.visibilityState === 'visible') teamNowRefresh(); }, 120000);
+      TEAMNOW.timer = setInterval(() => { if (document.visibilityState === 'visible') teamNowRefresh(); else if (isLoggedIn() && SYNC.enabled) apiCall('beat').catch(() => {}); }, 60000); // tab di belakang tetap mengirim tanda 'idle' tiap menit
     }
     function hhmm(iso) { const d = new Date(iso); return pad2(d.getHours()) + '.' + pad2(d.getMinutes()); }
+    const PRES_LOOK = {
+      on: { color: '#22c55e', id: 'Online', en: 'Online' }, idle: { color: '#f59e0b', id: 'Idle', en: 'Idle' },
+      off: { color: '#9ca3af', id: 'Offline', en: 'Offline', hollow: true },
+      meet: { color: '#f97316', id: 'Sedang meeting', en: 'In a meeting' }, leave: { color: '#f43f5e', id: 'Cuti / izin', en: 'On leave' }
+    };
+    function lastSeenLabel(t) { const d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString() ? hhmm(d) : d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][d.getMonth()] + ' ' + hhmm(d); }
+    function teamPresence(m) {
+      if (!isLoggedIn()) return null;
+      if (SYNC.me && SYNC.me.name === m.name) return { k: document.hidden ? 'idle' : 'on', last: Date.now() };
+      const p = TEAMNOW.presence[m.name];
+      if (!TEAMNOW.fetchedAt) return null; // belum ada data: jangan tampilkan semua orang "offline"
+      if (!p) return { k: 'off', last: 0 };
+      const age = p.ago + (Date.now() - TEAMNOW.fetchedAt), last = Date.now() - age;
+      if (age > 150000) return { k: 'off', last };
+      return { k: p.s === 'a' ? 'on' : 'idle', last };
+    }
+    function teamLiveStatus(m) { // gabungan kehadiran (tracker) + Google Calendar untuk sidebar
+      const pr = teamPresence(m); if (!pr) return null;
+      const cal = TEAMNOW.people[m.name], calSt = teamCalStatus(m);
+      let look = PRES_LOOK[pr.k];
+      if (cal && cal.off) look = PRES_LOOK.leave; else if (cal && cal.now && pr.k !== 'off') look = PRES_LOOK.meet;
+      let text;
+      if (cal && (cal.off || cal.now)) text = calSt.text;
+      else if (pr.k === 'off') text = pr.last ? L('Offline · terakhir aktif ', 'Offline · last active ') + lastSeenLabel(pr.last) : 'Offline';
+      else if (calSt) text = (pr.k === 'idle' ? 'Idle · ' : '') + calSt.text;
+      else text = pr.k === 'idle' ? L('Idle · tracker tidak disentuh', 'Idle · tracker untouched') : 'Online';
+      return { color: look.color, label: L(look.id, look.en), text, hollow: !!look.hollow, online: pr.k !== 'off', icon: calSt && cal && (cal.off || cal.now || pr.k !== 'off') ? '🗓' : '' };
+    }
     function teamCalStatus(m) { // {stateIdx, text} dari kalender, atau null kalau anggota ini tidak punya data kalender
       const r = TEAMNOW.people[m.name]; if (!r) return null;
       if (r.off) return { stateIdx: 3, text: '🌴 ' + r.off, cal: true };
