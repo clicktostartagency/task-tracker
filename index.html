@@ -1440,6 +1440,23 @@
 
     /* kehadiran: offline = titik abu-abu berongga */
     .slack-presence-dot.is-off { background: var(--apple-card) !important; box-shadow: inset 0 0 0 2px #9ca3af; }
+
+    /* ---- Motion polish v42: modal, menu, login, hover — singkat (≤ 220 ms) dan mengikuti "kurangi gerakan" ---- */
+    @keyframes ahFadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes ahFadeOut { to { opacity:0; } }
+    @keyframes ahPopIn { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:none; } }
+    @keyframes ahMenuIn { from { opacity:0; transform:translateY(-4px) scale(.98); } to { opacity:1; transform:none; } }
+    .apple-modal-backdrop.active { animation:ahFadeIn .16s ease-out; }
+    .apple-modal-backdrop.active > .apple-sheet-dialog, .apple-modal-backdrop.active > .spotlight-dialog { animation:ahPopIn .22s cubic-bezier(.2,.9,.3,1); }
+    .apple-context-menu.active { animation:ahMenuIn .12s ease-out; transform-origin:top left; }
+    #login-gate .lg-card { animation:ahPopIn .28s cubic-bezier(.2,.9,.3,1); }
+    #login-gate.leaving { animation:ahFadeOut .22s ease-in forwards; pointer-events:none; }
+    .slack-presence-dot { transition:background-color .35s ease, box-shadow .35s ease; }
+    .apple-cta-btn, .apple-pill-btn, .tm-link, .seg-btn, .ts-tile, .member-card { transition:background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, filter .15s ease, transform .12s ease; }
+    .apple-cta-btn:active:not(:disabled), .apple-pill-btn:active:not(:disabled) { transform:scale(.97); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -4900,6 +4917,11 @@
         const keep = new Set(sbShown.filter(x => (activeCount[x.m.name] || 0) > 0 || APP_STATE.picFilter === x.m.name).sort((a, b) => (activeCount[b.m.name] || 0) - (activeCount[a.m.name] || 0)).slice(0, SB_LIMIT).map(x => x.idx));
         if (!keep.size) sbShown.slice(0, SB_LIMIT).forEach(x => keep.add(x.idx));
         sbShown = sbShown.filter(x => keep.has(x.idx));
+      }
+      if (typeof teamPresence === 'function' && isLoggedIn() && TEAMNOW.fetchedAt) { // yang sedang online tampil paling atas
+        const rank = x => { const p = teamPresence(x.m); return !p ? 2 : p.k === 'on' ? 0 : p.k === 'idle' ? 1 : 2; };
+        if (!sbAll) sbShown = sbTeam.map((m, idx) => ({ m, idx })).sort((a, b) => rank(a) - rank(b) || (activeCount[b.m.name] || 0) - (activeCount[a.m.name] || 0)).slice(0, SB_LIMIT);
+        sbShown.sort((a, b) => rank(a) - rank(b));
       }
       const sbHidden = sbTeam.length - sbShown.length;
       if (teamBox) teamBox.innerHTML = sbShown.map(({ m, idx }) => {
@@ -9395,6 +9417,7 @@
       document.body.classList.add('locked');
       let g = $('login-gate');
       if (!g) { g = document.createElement('div'); g.id = 'login-gate'; document.body.appendChild(g); }
+      g.classList.remove('leaving');
       const url = knownHubUrl(), prev = safeParse(lsGet(SK.backend), null), lastName = (prev && prev.me && prev.me.name) || lsGet('agency_me') || '';
       const adminMode = g.dataset.admin === '1';
       g.innerHTML = `
@@ -9415,7 +9438,10 @@
         </form>`;
       const f = $(lastName ? 'lg-pass' : (url ? 'lg-name' : 'lg-url')); if (f) f.focus(); // langsung, tanpa jeda: jeda bisa memindahkan kursor saat orang sudah mulai mengetik
     }
-    function hideLoginGate() { document.body.classList.remove('locked'); const g = $('login-gate'); if (g) g.remove(); }
+    function hideLoginGate() { // layar login memudar, aplikasi langsung tampil di belakangnya
+      document.body.classList.remove('locked'); const g = $('login-gate'); if (!g) return;
+      g.classList.add('leaving'); setTimeout(() => { if (g.classList.contains('leaving')) g.remove(); }, 240);
+    }
 
     async function loginSubmit() {
       if (AUTH.busy) return;
@@ -9547,7 +9573,7 @@
     async function teamNowRefresh() {
       if (!isLoggedIn() || !SYNC.enabled || TEAMNOW.busy) return;
       TEAMNOW.busy = true;
-      try { const r = await apiCall('teamNow'); TEAMNOW.people = r.people || {}; TEAMNOW.presence = r.presence || {}; TEAMNOW.at = r.at || Date.now(); TEAMNOW.fetchedAt = Date.now(); safeRender(); } catch (e) {}
+      try { const r = await apiCall('teamNow'); TEAMNOW.people = r.people || {}; TEAMNOW.presence = r.presence || {}; TEAMNOW.at = r.at || Date.now(); TEAMNOW.fetchedAt = Date.now(); updateSidebarMemberCounters(); } catch (e) {} // cukup sidebar: tampilan utama tidak ikut digambar ulang tiap menit
       TEAMNOW.busy = false;
       clearInterval(TEAMNOW.timer);
       TEAMNOW.timer = setInterval(() => { if (document.visibilityState === 'visible') teamNowRefresh(); else if (isLoggedIn() && SYNC.enabled) apiCall('beat').catch(() => {}); }, 60000); // tab di belakang tetap mengirim tanda 'idle' tiap menit
@@ -9745,9 +9771,23 @@
       content: () => renderContentView(), feedback: () => renderFeedbackView(), team: () => renderTeamView(),
       activity: () => renderActivityView(), client: () => renderChannelView(), flow: () => renderFlowView(), files: () => renderFilesView()
     };
+    // Posisi scroll di dalam tampilan (Gantt, Workload, tabel) dipertahankan saat render ulang, termasuk saat sinkron otomatis
+    function scrollKey(e) { const c = (e.getAttribute('class') || '').trim().split(/\s+/).filter(x => x && !/^(active|open|on|is-|sel)/.test(x)).slice(0, 2); return c.length ? e.tagName.toLowerCase() + '.' + c.map(x => CSS.escape(x)).join('.') : ''; }
+    function snapScrolls() {
+      const root = document.querySelector('.apple-canvas-content'); if (!root) return [];
+      const out = [];
+      root.querySelectorAll('*').forEach(e => { if (e.scrollLeft > 0 || e.scrollTop > 0) { const k = scrollKey(e); if (k) out.push([k, [...root.querySelectorAll(k)].indexOf(e), e.scrollLeft, e.scrollTop]); } });
+      return out;
+    }
+    function restoreScrolls(list) {
+      const root = document.querySelector('.apple-canvas-content'); if (!root || !list.length) return;
+      list.forEach(([k, i, x, y]) => { const els = root.querySelectorAll(k), el = els[i] || els[0]; if (el) { if (x) el.scrollLeft = x; if (y) el.scrollTop = y; } });
+    }
     function renderAllViews() {
       PENDING_RENDER = false;
+      const keep = snapScrolls();
       (VIEW_RENDERERS[APP_STATE.activeTab] || VIEW_RENDERERS.flow)();
+      restoreScrolls(keep);
       updateSidebarMemberCounters();
       renderNavGroups();
       applyLanguageToDOM();
