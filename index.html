@@ -1463,6 +1463,109 @@
     .au-admin input { accent-color:var(--apple-blue); }
     #sb-user { flex-wrap:wrap; }
     .sbu-wa { display:flex; gap:6px; width:100%; margin-top:6px; } .sbu-wa input { flex:1; min-width:0; height:32px; font-size:12px; padding:0 8px; } .sbu-wa button { padding:5px 10px; font-size:12px; }
+
+    /* ===== v38: tampilan sederhana ===== */
+    :root { --n-bad:#b91c1c; --n-badbg:#fee2e2; --n-warn:#92400e; --n-warnbg:#fef3c7; --n-ok:#166534; --n-okbg:#dcfce7; --n-info:#1e40af; --n-infobg:#dbeafe; --n-dim:#52606d; --n-mute:#eef1f6; --n-r:12px; }
+    .dark { --n-bad:#fca5a5; --n-badbg:#4c1d1d; --n-warn:#fcd34d; --n-warnbg:#453411; --n-ok:#86efac; --n-okbg:#12351f; --n-info:#93c5fd; --n-infobg:#172f57; --n-dim:#a8b1bf; --n-mute:#202632; }
+    .v38 { padding:0; gap:0; }
+    .v38 #sb-sec-menu, .v38 #sb-sec-channels, .v38 #sb-sec-team, .v38 #sb-sec-depts, .v38 #nav-groups, .v38 #new-menu-btn, .v38 .sb-active-tray.idle { display:none !important; }
+    .v38 .apple-sidebar-frame { border-radius:0; border:0; border-right:1px solid var(--apple-border); width:232px; padding:18px 14px; box-shadow:none; }
+    .v38 .apple-sidebar-frame.collapsed { width:72px; padding:18px 10px; }
+    .v38 .sb-brand-label { font-size:16px; text-transform:none; letter-spacing:-.01em; color:var(--apple-text); font-weight:700; }
+    .n-nav { display:flex; flex-direction:column; gap:4px; margin:10px 0 14px; width:100%; }
+    .n-nav-i { display:flex; align-items:center; gap:12px; min-height:44px; padding:0 12px; border:0; border-radius:10px; background:none; color:var(--apple-text); font-size:15px; font-weight:500; cursor:pointer; text-align:left; width:100%; }
+    .n-nav-i:hover { background:var(--sb-hover); }
+    .n-nav-i.on { background:var(--sb-active-card); color:var(--apple-blue); font-weight:600; }
+    .n-nav-i span { flex:1; } .n-count { background:var(--n-badbg); color:var(--n-bad); font-size:12px; font-weight:600; border-radius:8px; padding:2px 7px; }
+    .collapsed .n-nav-i { justify-content:center; padding:0; } .collapsed .n-nav-i span, .collapsed .n-count { display:none; }
+    .n-gear { width:32px; height:32px; flex:none; border:0; border-radius:8px; background:none; color:var(--n-dim); cursor:pointer; display:flex; align-items:center; justify-content:center; } .n-gear:hover { background:var(--sb-hover); }
+    .v38 .sbu-txt b { font-size:13px; } .v38 .sbu-txt span { font-size:12px; }
+    .v38 .apple-canvas-area { border-radius:0; border:0; }
+    .v38 .apple-navbar-header { padding:12px 28px; min-height:68px; gap:14px; flex-wrap:nowrap; }
+    .v38 .apple-search-wrap { flex:1; max-width:440px; margin:0; } .v38 .apple-search-input { height:44px; font-size:14px; width:100%; border-radius:10px; }
+    .v38 .apple-canvas-content { padding:24px 28px 32px; }
+    .v38 .nav-right { flex-wrap:nowrap !important; gap:8px !important; }
+    .v38 #app-menu-btn { height:44px; width:44px; justify-content:center; font-size:15px; }
+    .n-tools { display:flex; align-items:center; gap:8px; }
+    .n-btn { min-height:40px; padding:0 14px; border:1px solid var(--apple-border-strong); border-radius:10px; background:var(--apple-card); color:var(--apple-text); font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; text-decoration:none; }
+    .n-btn:hover { background:var(--apple-card-subtle); } .n-btn.pri { background:#2563eb; border-color:#2563eb; color:#fff; } .n-btn.pri:hover { background:#1d4ed8; } .n-btn:disabled { opacity:.5; cursor:default; }
+    .n-btn.sm { min-height:32px; padding:0 12px; font-size:13px; } .n-btn.bad { color:var(--n-bad); background:var(--n-badbg); border-color:transparent; }
+    .n-newtask { min-height:44px; }
+    .n-ib { position:relative; width:44px; height:44px; flex:none; border:1px solid var(--apple-border-strong); border-radius:10px; background:var(--apple-card); color:var(--apple-text); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; } .n-ib:hover, .n-ib.on { background:var(--sb-active-card); color:var(--apple-blue); }
+    .n-ib b { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; border-radius:10px; background:#dc2626; color:#fff; font-size:11px; font-weight:700; line-height:20px; padding:0 5px; }
+    .n-seg { display:inline-flex; background:var(--n-mute); border-radius:10px; padding:4px; } .n-seg button { min-height:32px; padding:0 14px; border:0; border-radius:7px; background:none; color:var(--n-dim); font-size:13px; font-weight:500; cursor:pointer; display:flex; align-items:center; gap:7px; white-space:nowrap; } .n-seg button.on { background:var(--apple-card); color:var(--apple-text); font-weight:600; box-shadow:0 1px 2px rgba(15,23,42,.1); }
+    .n-lang button { padding:0 10px; }
+    .n-link { border:0; background:none; color:var(--apple-blue); font-size:13px; font-weight:600; cursor:pointer; padding:6px 0; text-align:left; } .n-link:hover { text-decoration:underline; } .n-link.self { align-self:flex-start; }
+    .n-view { gap:20px; } .n-view[style*="none"] { gap:0; }
+    .n-title { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; } .n-title h1, .n-head h1 { font-size:26px; font-weight:700; letter-spacing:-.02em; color:var(--apple-text); line-height:1.2; } .n-title p { color:var(--n-dim); font-size:14px; margin-top:4px; }
+    .n-head { display:none; align-items:center; gap:12px 16px; flex-wrap:wrap; margin-bottom:14px; } .n-views { margin-left:auto; }
+    .n-sel { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--n-dim); }
+    .n-sel select, .n-form select, .n-form input:not([type=checkbox]), .n-form textarea, .n-td select, .n-td input:not([type=checkbox]):not(.live-input), .n-td textarea, .n-compose textarea, .v38 .n-view select, .n-view textarea { min-height:40px; border:1px solid var(--apple-border-strong); border-radius:10px; background:var(--apple-card); color:var(--apple-text); font-size:14px; padding:8px 12px; min-width:0; line-height:1.45; outline:none; }
+    .n-form textarea, .n-td textarea, .n-compose textarea, .n-view textarea { width:100%; resize:vertical; }
+    .n-form :is(input,select,textarea):focus, .n-td :is(input,select,textarea):focus, .n-view :is(select,textarea):focus, .n-sel select:focus { border-color:var(--apple-blue) !important; box-shadow:0 0 0 3px color-mix(in srgb, var(--apple-blue) 18%, transparent); }
+    .v38 :is(.n-btn,.n-ib,.n-nav-i,.n-row,.n-link,.n-seg button,.n-stat,.n-ibi,.n-gc,.n-sw,.n-pk,.n-ev,.n-pills button,.n-tabs button):focus-visible { outline:2px solid var(--apple-blue); outline-offset:2px; }
+    .n-card { background:var(--apple-card); border:1px solid var(--apple-border); border-radius:14px; min-width:0; } .n-pad { padding:18px 20px; } .n-card > header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 18px 8px; } .n-pad > header { padding:0 0 6px; } .n-card h2, .n-ibh h2 { font-size:16px; font-weight:600; color:var(--apple-text); }
+    .n-dim { color:var(--n-dim); font-size:13px; line-height:1.5; }
+    .n-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .n-stat { display:flex; flex-direction:column; gap:6px; text-align:left; background:var(--apple-card); border:1px solid var(--apple-border); border-radius:14px; padding:16px 18px; cursor:pointer; } .n-stat:hover { border-color:var(--apple-blue); } .n-stat span { color:var(--n-dim); font-size:14px; } .n-stat b { font-size:28px; font-weight:700; color:var(--apple-text); font-variant-numeric:tabular-nums; } .n-stat b.bad { color:var(--n-bad); } .n-stat b.warn { color:var(--n-warn); }
+    .n-cols { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start; } .n-cols.rp { grid-template-columns:340px minmax(0,1fr); } .n-stack { display:flex; flex-direction:column; gap:18px; min-width:0; }
+    .n-row { display:flex; align-items:center; gap:10px; width:100%; min-height:58px; padding:9px 18px; border:0; border-top:1px solid var(--apple-border); background:none; cursor:pointer; text-align:left; color:var(--apple-text); } .n-row:hover { background:var(--apple-card-subtle); } .n-card > .n-row:last-child { border-radius:0 0 14px 14px; }
+    .n-row-m { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; } .n-row-m b { font-size:14px; font-weight:600; color:var(--apple-text); overflow-wrap:anywhere; } .n-row-m small, .n-row-m span { font-size:13px; color:var(--n-dim); overflow-wrap:anywhere; }
+    .n-pill { display:inline-flex; align-items:center; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:600; background:var(--n-mute); color:var(--n-dim); white-space:nowrap; flex:none; } .n-pill.ok { background:var(--n-okbg); color:var(--n-ok); } .n-pill.warn { background:var(--n-warnbg); color:var(--n-warn); } .n-pill.bad { background:var(--n-badbg); color:var(--n-bad); } .n-pill.info { background:var(--n-infobg); color:var(--n-info); }
+    .n-av { flex:none; border-radius:50%; color:#fff; font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; } .n-av.sys { background:var(--n-mute); color:var(--n-dim); } .n-dot { width:10px; height:10px; border-radius:50%; flex:none; }
+    .n-empty { display:flex; flex-direction:column; align-items:center; gap:8px; padding:36px 20px; text-align:center; color:var(--n-dim); font-size:14px; } .n-empty b { color:var(--apple-text); font-size:15px; } .n-empty.sm { padding:20px; }
+    .n-bar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:0; } .n-range { font-size:16px; } .n-check { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--apple-text); cursor:pointer; min-height:32px; } .n-check input, .n-ncr input { width:18px; height:18px; accent-color:#2563eb; flex:none; }
+    .n-tablewrap { overflow-x:auto; } .n-table { width:100%; border-collapse:collapse; min-width:860px; } .n-table th { text-align:left; padding:0 14px; height:44px; border-bottom:1px solid var(--apple-border); font-size:13px; font-weight:600; color:var(--n-dim); white-space:nowrap; } .n-table th button { border:0; background:none; font:inherit; color:inherit; cursor:pointer; display:flex; gap:6px; align-items:center; min-height:44px; } .n-table th i { font-style:normal; opacity:.6; } .n-table td { padding:9px 14px; border-bottom:1px solid var(--apple-border); font-size:14px; color:var(--apple-text); vertical-align:middle; } .n-table tr:last-child td { border-bottom:0; } .n-tlink { border:0; background:none; color:inherit; font:inherit; font-weight:600; cursor:pointer; text-align:left; padding:4px 0; overflow-wrap:anywhere; } .n-tlink:hover { color:var(--apple-blue); } .n-who { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+    .v38 .n-view select.n-stsel { min-height:32px; padding:3px 8px; font-size:13px; font-weight:600; border-color:transparent; background:var(--n-mute); color:var(--n-dim); } .v38 .n-view select.n-stsel.ok { background:var(--n-okbg); color:var(--n-ok); } .v38 .n-view select.n-stsel.warn { background:var(--n-warnbg); color:var(--n-warn); } .v38 .n-view select.n-stsel.bad { background:var(--n-badbg); color:var(--n-bad); } .v38 .n-view select.n-stsel.info { background:var(--n-infobg); color:var(--n-info); }
+    .n-calwrap { overflow-x:auto; border:1px solid var(--apple-border); border-radius:14px; background:var(--apple-card); } .n-cal { display:grid; grid-template-columns:repeat(7,minmax(128px,1fr)); min-width:900px; } .n-cal-h { padding:10px 12px; font-size:13px; font-weight:600; color:var(--n-dim); border-bottom:1px solid var(--apple-border); } .n-cal-d { min-height:118px; padding:8px; border-right:1px solid var(--apple-border); border-bottom:1px solid var(--apple-border); display:flex; flex-direction:column; gap:5px; min-width:0; } .n-cal-d:nth-child(7n) { border-right:0; } .n-cal-d:nth-last-child(-n+7) { border-bottom:0; } .n-cal-n { font-size:13px; color:var(--n-dim); font-weight:500; } .n-cal-d.today .n-cal-n { background:#2563eb; color:#fff; border-radius:8px; padding:1px 8px; align-self:flex-start; font-weight:600; } .n-cal-d.past { background:var(--apple-card-subtle); }
+    .n-ev { border:0; border-left:3px solid #94a3b8; background:var(--n-mute); border-radius:7px; padding:5px 8px; text-align:left; cursor:pointer; min-width:0; color:var(--apple-text); } .n-ev b, .n-ev small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .n-ev b { font-size:12.5px; font-weight:600; } .n-ev small { font-size:12px; color:var(--n-dim); } .n-ev.info { border-color:#2563eb; background:var(--n-infobg); } .n-ev.warn { border-color:#d97706; background:var(--n-warnbg); } .n-ev.bad { border-color:#dc2626; background:var(--n-badbg); } .n-ev.ok { border-color:#16a34a; background:var(--n-okbg); } .n-ev.done b { text-decoration:line-through; } .n-ev.ghost { background:none; border:1px dashed var(--apple-border-strong); }
+    .n-gcal { display:flex; align-items:center; gap:14px; padding:14px 18px; color:var(--n-dim); }
+    .n-form { font-size:14px; } .n-f { display:flex; flex-direction:column; gap:6px; min-width:0; } .n-f > span { font-size:13px; font-weight:600; color:var(--apple-text); } .n-f > :is(input,select) { width:100%; } .n-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .n-form textarea.big { font-size:17px; padding:12px 14px; }
+    .n-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .n-grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .n-chips { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--n-dim); } .n-chips button { border:1px solid var(--apple-border-strong); background:var(--apple-card); color:var(--apple-text); border-radius:16px; min-height:32px; padding:0 12px; font-size:13px; cursor:pointer; }
+    .n-qt-prev { background:var(--apple-card-subtle); border:1px solid var(--apple-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; } .n-qt-prev.off .n-qt-title { color:var(--n-dim); font-weight:500; } .n-qt-prev > small, #qt-list > small { font-size:13px; color:var(--n-dim); } .n-qt-title { font-size:17px; color:var(--apple-text); overflow-wrap:anywhere; } .n-qt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .n-qt-grid label { display:flex; flex-direction:column; gap:4px; min-width:0; font-size:13px; color:var(--n-dim); } .n-qt-grid :is(select,input) { width:100%; } .n-qt-grid i { font-style:normal; font-size:12px; color:var(--apple-blue); } .n-qt-grid output { min-height:40px; display:flex; align-items:center; color:var(--apple-text); font-weight:600; }
+    .n-rec { display:flex; align-items:center; gap:16px; } .n-rec b { display:block; font-size:15px; color:var(--apple-text); } .n-rec small { color:var(--n-dim); font-size:13px; } .n-recbtn { width:64px; height:64px; flex:none; border-radius:50%; border:0; background:#2563eb; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; } .n-recbtn.on { background:#dc2626; animation:nPulse 1.4s infinite; } @keyframes nPulse { 50% { box-shadow:0 0 0 10px rgba(220,38,38,.18); } }
+    #qt-list { display:flex; flex-direction:column; gap:10px; } .n-vt { border:1px solid var(--apple-border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; } .n-vt > input { font-weight:600; } .n-vt-r { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .n-vt-r select { flex:1 1 120px; }
+    .n-note { border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.5; background:var(--n-infobg); color:var(--n-info); } .n-note.warn { background:var(--n-warnbg); color:var(--n-warn); }
+    .v38 #dyn-modal .sheet-title { font-size:18px; } .v38 #dyn-modal .sheet-header { gap:12px; } .v38 #dyn-modal .sheet-header .n-seg { margin-left:auto; } .v38 #dyn-modal .sheet-body { gap:14px; }
+    .n-guide { list-style:none; display:flex; flex-direction:column; gap:14px; } .n-guide b { display:block; font-size:15px; } .n-guide span { font-size:14px; color:var(--n-dim); line-height:1.5; }
+    /* detail tugas */
+    .v38 .notion-side-drawer { width:min(500px,100vw); border-radius:0; top:0; bottom:0; height:auto; } .v38 .notion-side-drawer:not(.open) { right:-540px; visibility:hidden; } .v38 .notion-side-drawer.open { right:0; } .v38 .drawer-content { padding:18px 20px 40px; } .n-td { display:flex; flex-direction:column; gap:18px; font-size:14px; color:var(--apple-text); } .v38 .n-td input.n-td-title:not([type=checkbox]):not(.live-input) { border-color:transparent; font-size:20px; font-weight:700; padding:4px 6px; margin:0 -6px; width:calc(100% + 12px); background:none; } .n-td-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:-8px; } .n-td h3 { font-size:15px; font-weight:600; margin-bottom:10px; } .n-td h3 small { color:var(--n-dim); font-weight:500; font-size:13px; margin-left:6px; }
+    .n-box { background:var(--apple-card-subtle); border:1px solid var(--apple-border); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; font-size:14px; line-height:1.5; } .n-box.warn { background:var(--n-warnbg); color:var(--n-warn); border-color:transparent; } .n-box.ok { background:var(--n-okbg); color:var(--n-ok); border-color:transparent; } .n-box.bad { background:var(--n-badbg); color:var(--n-bad); border-color:transparent; } .n-box .n-dim { color:inherit; } .n-btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .n-cl { font-size:13px; display:flex; gap:4px 14px; flex-wrap:wrap; align-items:center; } .n-cl span { flex:1 1 100%; } .n-box .n-link { color:inherit; text-decoration:underline; } .n-file { display:inline-flex; align-items:center; gap:6px; font-weight:600; color:inherit; }
+    .n-td-props { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .n-td-props label { display:flex; flex-direction:column; gap:5px; min-width:0; } .n-td-props span { font-size:13px; color:var(--n-dim); } .n-td-props :is(select,input,button) { width:100%; }
+    .n-msg { display:flex; gap:10px; margin-bottom:14px; } .n-msg > div { min-width:0; flex:1; } .n-msg p { font-size:14px; } .n-msg small { color:var(--n-dim); font-size:12px; margin-left:4px; } .n-msg-t { font-size:14px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere; } .n-msg-t a, .n-hist a, .n-box p a { color:var(--apple-blue); } .n-at { color:var(--apple-blue); font-weight:600; }
+    .n-compose { position:relative; display:flex; flex-direction:column; gap:8px; align-items:flex-end; } .n-ment { position:absolute; bottom:100%; left:0; right:0; display:flex; flex-direction:column; background:var(--apple-card); border-radius:12px; box-shadow:0 8px 28px rgba(15,23,42,.18); overflow:hidden; z-index:3; } .n-ment button { display:flex; gap:10px; align-items:center; border:0; background:none; min-height:40px; padding:0 12px; font-size:14px; color:var(--apple-text); cursor:pointer; text-align:left; } .n-ment button:hover { background:var(--sb-hover); }
+    .n-hist { list-style:none; display:flex; flex-direction:column; } .n-hist li { position:relative; padding:0 0 16px 22px; display:flex; flex-direction:column; gap:2px; font-size:14px; } .n-hist li::before { content:''; position:absolute; left:2px; top:6px; width:10px; height:10px; border-radius:50%; background:#94a3b8; } .n-hist li.ok::before { background:#16a34a; } .n-hist li.warn::before { background:#d97706; } .n-hist li.info::before { background:#2563eb; } .n-hist li:not(:last-child)::after { content:''; position:absolute; left:6px; top:20px; bottom:-2px; width:2px; background:var(--apple-border); } .n-hist small { color:var(--n-dim); font-size:12.5px; }
+    .n-more summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--n-dim); min-height:32px; } .n-old { display:flex; flex-direction:column; gap:14px; padding-top:10px; }
+    /* kotak masuk */
+    .n-tabs { display:flex; gap:4px; flex-wrap:wrap; border-bottom:1px solid var(--apple-border); } .n-tabs button { border:0; background:none; min-height:44px; padding:0 14px; font-size:14px; color:var(--n-dim); font-weight:500; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; } .n-tabs button.on { color:var(--apple-blue); border-color:var(--apple-blue); font-weight:600; }
+    .n-ib-cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px; align-items:start; } .n-ib-list { overflow:hidden; } .n-ibi { display:flex; gap:12px; align-items:center; width:100%; border:0; border-bottom:1px solid var(--apple-border); background:none; padding:12px 16px; min-height:64px; text-align:left; cursor:pointer; } .n-ibi:last-child { border-bottom:0; } .n-ibi b { font-weight:500; } .n-ibi.un b { font-weight:700; } .n-ibi:hover { background:var(--apple-card-subtle); } .n-ibi.on { background:var(--sb-active-card); } .n-new { width:9px; height:9px; border-radius:50%; background:#2563eb; flex:none; } .n-ib-det > header { padding:0 !important; } .v38 #view-client .ch-hash, .v38 .sb-theme-switcher { display:none; } .v38 #sb-user { padding:10px 8px 10px 10px; } .n-ib-det { padding:18px 20px; display:flex; flex-direction:column; gap:14px; color:var(--apple-text); font-size:14px; } .n-ibh { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; } .n-ibh p { color:var(--n-dim); font-size:13px; margin-top:3px; }
+    /* garansi */
+    .n-gcs { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; } .n-gc { background:var(--apple-card); border:2px solid var(--apple-border); border-radius:14px; padding:14px 16px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:8px; color:var(--apple-text); } .n-gc.on { border-color:#2563eb; } .n-gc > span:first-child { display:flex; justify-content:space-between; gap:8px; align-items:center; } .n-gc b { font-size:15px; font-weight:600; } .n-gc small { font-size:13px; color:var(--n-dim); } .n-steps { display:flex; gap:5px; } .n-steps i { flex:1; height:5px; border-radius:3px; background:var(--n-mute); } .n-steps i.on { background:#2563eb; }
+    .n-gbs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:26px 0 18px; } .n-gb { text-align:center; font-size:14px; } .n-gb small { display:block; color:var(--n-dim); font-size:13px; margin-top:2px; } .n-gb-a { position:relative; height:215px; border-bottom:1px solid var(--apple-border-strong); margin-bottom:10px; } .n-gb-b { position:absolute; bottom:0; left:50%; translate:-50% 0; width:min(84px,60%); background:#bfd3f5; border-radius:8px 8px 0 0; } .n-gb-b b { position:absolute; bottom:10px; left:50%; translate:-50% 0; white-space:nowrap; font-size:13px; color:#0f172a; } .n-gb-b.now { background:#2563eb; } .n-gb-b.now b { color:#fff; } .n-gb-b.est { background:none; border:2px dashed var(--apple-border-strong); border-bottom:0; } .n-gb-b.est b { color:var(--apple-text); } .n-gb-t { position:absolute; left:0; right:0; border-top:2px solid var(--apple-text); } .n-gb-t span { position:absolute; bottom:3px; right:0; font-size:12px; color:var(--n-dim); background:var(--apple-card); padding:0 4px; }
+    .n-cover { display:flex; justify-content:space-between; gap:6px 14px; flex-wrap:wrap; border-top:1px solid var(--apple-border); padding-top:14px; font-size:14px; } .n-cover.bad b { color:var(--n-bad); } .n-cover.ok b { color:var(--n-ok); } .n-cover span { color:var(--n-dim); } .n-foot { display:flex; flex-wrap:wrap; gap:8px; padding:14px 18px; border-top:1px solid var(--apple-border); } .n-pad .n-box { margin-top:12px; } .n-pad .n-box p { font-size:14px; }
+    /* laporan */
+    .n-cols.rp fieldset { border:0; margin:14px 0 6px; } .n-cols.rp legend { font-weight:600; font-size:14px; margin-bottom:6px; } .n-cols.rp section { display:flex; flex-direction:column; gap:10px; } .n-rep { background:#fff; color:#0f172a; border:1px solid var(--apple-border); border-radius:14px; padding:26px 28px; max-width:720px; font-size:14px; line-height:1.55; } .n-rep header { display:flex; gap:12px; align-items:center; } .n-rep header small { display:block; color:#52606d; font-size:13px; } .n-logo { width:40px; height:40px; border-radius:10px; background:#2563eb; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; } .n-rep h2 { font-size:22px; margin:18px 0 12px; } .n-rep h3 { font-size:15px; margin:18px 0 6px; } .n-rep ul { padding-left:20px; } .n-rep-k { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } .n-rep-k div { background:#f1f5f9; border-radius:12px; padding:12px 14px; } .n-rep-k span, .n-rep-k small { display:block; font-size:13px; color:#475569; } .n-rep-k b { font-size:21px; } .n-rep blockquote { margin-top:18px; background:#eff6ff; border-radius:12px; padding:14px 16px; white-space:pre-line; } .n-rep cite { display:block; font-style:normal; font-weight:600; margin-top:6px; font-size:13px; }
+    /* otomatisasi */
+    .n-rule { display:flex; align-items:flex-start; gap:14px; } .n-rule.on { border-color:#2563eb; } .n-rule .n-btns { margin-top:6px; gap:6px 14px; } .n-sw { width:46px; height:28px; flex:none; border:0; border-radius:14px; background:#94a3b8; padding:3px; cursor:pointer; display:flex; } .n-sw i { width:22px; height:22px; border-radius:50%; background:#fff; } .n-sw.on { background:#2563eb; justify-content:flex-end; } .n-wa { background:#e7f6e5; color:#0f2a17; border-radius:12px; padding:12px 14px; white-space:pre-line; font-size:14px; line-height:1.5; overflow-wrap:anywhere; } #view-auto section { gap:10px; } #view-auto section.n-pad:not(.n-rule) { display:flex; flex-direction:column; gap:12px; }
+    /* klien baru */
+    .n-nc { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px !important; } .n-nc .n-stack { gap:14px; } .n-pk { border:2px solid var(--apple-border); background:var(--apple-card); border-radius:12px; padding:12px; text-align:left; cursor:pointer; color:var(--apple-text); } .n-pk b { display:block; font-size:14px; } .n-pk span { font-size:13px; color:var(--n-dim); } .n-pk.on { border-color:#2563eb; } .n-nclist { min-width:0; } .n-nch { display:flex; gap:4px 12px; flex-wrap:wrap; align-items:baseline; margin-bottom:6px; } .n-nch b { font-size:15px; } .n-ncr { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:3px 10px; align-items:center; min-height:44px; padding:8px 0; border-top:1px solid var(--apple-border); cursor:pointer; font-size:14px; color:var(--apple-text); } .n-ncr .n-who { grid-column:2; font-size:13px; color:var(--n-dim); } .n-ncr small { font-size:13px; color:var(--n-dim); text-align:right; } .n-ncr.off > span:first-of-type { text-decoration:line-through; color:var(--n-dim); } .n-te { display:flex; gap:8px; align-items:center; } .n-te > input { flex:1; } .n-te label { display:flex; gap:6px; align-items:center; font-size:13px; white-space:nowrap; } .n-te label input { width:68px; }
+    /* klien & tim */
+    .n-ch { display:flex; flex-direction:column; gap:14px; } .n-pills { display:flex; gap:8px; flex-wrap:wrap; } .n-pills button { display:flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid var(--apple-border-strong); border-radius:20px; background:var(--apple-card); color:var(--apple-text); font-size:14px; cursor:pointer; } .n-pills button.on { border-color:#2563eb; background:var(--n-infobg); color:var(--n-info); font-weight:600; } .n-pills .add { border-style:dashed; color:var(--apple-blue); font-weight:600; } .n-gline { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 18px; } .n-gline .n-row-m { flex:1 1 280px; }
+    .v38 .ch-name-big { font-size:22px; } .v38 .ch-header .hint-text { font-size:13px; } .v38 .ch-tabs button { font-size:14px; min-height:44px; }
+    .n-ppl { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; } .n-pp { display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer; text-align:left; } .n-pp:hover { border-color:var(--apple-blue); } .n-pp small { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; } .n-pp-a { position:relative; display:flex; } .n-pp-a i { position:absolute; right:-2px; bottom:-2px; width:12px; height:12px; border-radius:50%; border:2px solid var(--apple-card); }
+    .n-onb { background:var(--n-infobg); border-color:transparent; } .n-onb header { justify-content:flex-start !important; } .n-onb header .n-link { margin-left:auto; } .n-onb ol { list-style:none; padding:0 18px 14px; display:flex; flex-direction:column; gap:4px; } .n-onb li { display:flex; align-items:center; gap:12px; min-height:52px; } .n-onb li > span:nth-child(2) { flex:1; } .n-onb b { display:block; font-size:14px; } .n-onb small { font-size:13px; color:var(--n-dim); } .n-step { width:28px; height:28px; flex:none; border-radius:50%; background:var(--apple-card); color:var(--apple-blue); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; } .n-onb li.ok .n-step { background:#16a34a; color:#fff; }
+    .n-dock { display:none; } .n-stage summary { display:flex; justify-content:space-between; padding:14px 16px; cursor:pointer; font-size:15px; color:var(--apple-text); }
+    .v38[data-tab="flow"] .apple-canvas-content { padding-bottom:16px; }
+    @media (max-width:1100px) { .n-cols, .n-cols.rp, .n-ib-cols { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:860px) {
+      .v38 .apple-sidebar-frame { width:264px; } .v38 .apple-navbar-header { padding:8px 12px; min-height:60px; } .v38 .apple-search-wrap, .n-newtask, .n-lang { display:none !important; } .v38 .nav-left { flex:0 0 auto !important; } .v38 .nav-right { margin-left:auto; } .v38 .mobile-menu-btn { width:44px; height:44px; justify-content:center; }
+      .v38 .apple-canvas-content { padding:16px 14px 96px !important; } .n-title h1, .n-head h1 { font-size:22px; } .n-stats { gap:8px; } .n-stat { padding:12px; } .n-stat span { font-size:13px; } .n-stat b { font-size:24px; } .n-row { padding:10px 14px; flex-wrap:wrap; } .n-row-m { flex-basis:60%; } .n-views { margin-left:0; } .n-hide-m { display:none; }
+      .n-dock { display:flex; gap:8px; position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--apple-card); border-top:1px solid var(--apple-border); z-index:25; } .locked .n-dock { display:none; } .n-dock-t { flex:1; min-height:46px; border:1px solid var(--apple-border-strong); border-radius:12px; background:var(--apple-card-subtle); color:var(--n-dim); font-size:15px; text-align:left; padding:0 14px; } .n-dock .n-btn { min-height:46px; width:52px; padding:0; }
+      .v38 .persistence-badge { bottom:78px; } .n-nc { grid-template-columns:minmax(0,1fr) !important; } .n-rep { padding:18px; } .n-rep-k { grid-template-columns:1fr; } .n-form :is(input,select,textarea), .n-td :is(input,select,textarea), .n-compose textarea { font-size:16px !important; } .n-te { flex-wrap:wrap; } .n-te > input { flex-basis:100%; } .n-tabs { flex-wrap:nowrap; overflow-x:auto; } .n-tabs button { white-space:nowrap; padding:0 10px; } .v38[data-tab="client"] .n-dock { display:none; }
+    }
+    @media (max-width:560px) { .n-gbs { gap:8px; } .n-grid3 { grid-template-columns:1fr; } .n-qt-grid, .n-td-props { grid-template-columns:1fr 1fr; } }
+    @media print { .n-dock { display:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .n-recbtn.on { animation:none; } }
   </style>
 </head>
 <body>
@@ -2220,9 +2323,9 @@
       abd: { label: "ABD", short: "ABD", color: "#16a34a" }
     };
     const KANBAN_STATUSES = [
-      { id: "backlog", title: "Backlog / Brief", titleId: "Antrean / Brief", badgeClass: "badge-backlog", wipLimit: 99 },
-      { id: "in_progress", title: "In Progress", titleId: "Sedang Dikerjakan", badgeClass: "badge-progress", wipLimit: 3 },
-      { id: "review", title: "Review & QA", titleId: "Tinjauan & QA", badgeClass: "badge-review", wipLimit: 99 },
+      { id: "backlog", title: "Backlog", titleId: "Antrean", badgeClass: "badge-backlog", wipLimit: 99 },
+      { id: "in_progress", title: "In progress", titleId: "Dikerjakan", badgeClass: "badge-progress", wipLimit: 3 },
+      { id: "review", title: "Review", titleId: "Review", badgeClass: "badge-review", wipLimit: 99 },
       { id: "done", title: "Done", titleId: "Selesai", badgeClass: "badge-done", wipLimit: 99 }
     ];
     function statusTitle(id) { const s = KANBAN_STATUSES.find(k => k.id === id); return s ? L(s.titleId, s.title) : id; }
@@ -2563,7 +2666,7 @@
         r.dept = APP_STATE.settings.departments[r.dept] ? r.dept : deptKeys()[0];
         r.pic = String(r.pic || names[0]);
         r.duration = String(r.duration || '2 jam');
-        r.freq = r.freq === 'monthly' ? 'monthly' : 'weekly';
+        r.freq = ['monthly', 'daily'].includes(r.freq) ? r.freq : 'weekly';
         r.weekday = Math.min(7, Math.max(1, parseInt(r.weekday) || 1));
         r.monthDay = Math.min(28, Math.max(1, parseInt(r.monthDay) || 1));
         r.dueTime = /^\d{2}:\d{2}$/.test(String(r.dueTime || '')) ? r.dueTime : '17:00';
@@ -6015,11 +6118,13 @@
       { title: 'Review performa iklan', dept: 'performance', duration: '2 jam', freq: 'weekly', weekday: 5, monthDay: 1, dueTime: '15:00', leadDays: 1, checklist: ['Cek ROAS & CPA per campaign', 'Matikan iklan yang boncos', 'Catat insight untuk klien'] }
     ];
     function recurLabel(r) {
+      if (r.freq === 'daily') return L(`Setiap hari kerja, ${r.dueTime}`, `Every workday, ${r.dueTime}`);
       return r.freq === 'monthly' ? L(`Tiap tanggal ${r.monthDay}, ${r.dueTime}`, `Monthly on day ${r.monthDay}, ${r.dueTime}`) : L(`Tiap ${WEEKDAYS_ID[r.weekday - 1]}, ${r.dueTime}`, `Every ${WEEKDAYS_EN[r.weekday - 1]}, ${r.dueTime}`);
     }
     function recurDueDates(r, today) {
       const dues = [];
-      if (r.freq === 'weekly') {
+      if (r.freq === 'daily') { for (let i = 0; i < 4 && dues.length < 2; i++) { const d = addDays(today, i); if (d.getDay() % 6) dues.push(d); } }
+      else if (r.freq === 'weekly') {
         const monday = addDays(today, -((today.getDay() + 6) % 7));
         for (let w = 0; w < 2; w++) dues.push(addDays(monday, 7 * w + (r.weekday - 1)));
       } else {
@@ -6094,8 +6199,8 @@
             <div class="sheet-field-group"><label class="sheet-field-label">PIC</label><select class="sheet-select" onchange="RECUR_EDIT.draft.pic=this.value">${memberOptions(d.pic)}</select></div>
           </div>
           <div class="form-grid-2">
-            <div class="sheet-field-group"><label class="sheet-field-label">${L('Frekuensi', 'Frequency')}</label><select class="sheet-select" onchange="RECUR_EDIT.draft.freq=this.value; renderRecurringModal();"><option value="weekly" ${d.freq === 'weekly' ? 'selected' : ''}>${L('Mingguan', 'Weekly')}</option><option value="monthly" ${d.freq === 'monthly' ? 'selected' : ''}>${L('Bulanan', 'Monthly')}</option></select></div>
-            ${d.freq === 'weekly' ? `<div class="sheet-field-group"><label class="sheet-field-label">${L('Hari deadline', 'Due day')}</label><select class="sheet-select" onchange="RECUR_EDIT.draft.weekday=parseInt(this.value)">${WEEKDAYS_ID.map((w, i) => `<option value="${i + 1}" ${d.weekday === i + 1 ? 'selected' : ''}>${escAttr(L(w, WEEKDAYS_EN[i]))}</option>`).join('')}</select></div>`
+            <div class="sheet-field-group"><label class="sheet-field-label">${L('Frekuensi', 'Frequency')}</label><select class="sheet-select" onchange="RECUR_EDIT.draft.freq=this.value; renderRecurringModal();"><option value="weekly" ${d.freq === 'weekly' ? 'selected' : ''}>${L('Mingguan', 'Weekly')}</option><option value="monthly" ${d.freq === 'monthly' ? 'selected' : ''}>${L('Bulanan', 'Monthly')}</option><option value="daily" ${d.freq === 'daily' ? 'selected' : ''}>${L('Setiap hari kerja', 'Every workday')}</option></select></div>
+            ${d.freq === 'daily' ? '' : d.freq === 'weekly' ? `<div class="sheet-field-group"><label class="sheet-field-label">${L('Hari deadline', 'Due day')}</label><select class="sheet-select" onchange="RECUR_EDIT.draft.weekday=parseInt(this.value)">${WEEKDAYS_ID.map((w, i) => `<option value="${i + 1}" ${d.weekday === i + 1 ? 'selected' : ''}>${escAttr(L(w, WEEKDAYS_EN[i]))}</option>`).join('')}</select></div>`
             : `<div class="sheet-field-group"><label class="sheet-field-label">${L('Tanggal deadline (1–28)', 'Due date (1–28)')}</label><input type="number" min="1" max="28" class="sheet-text-input" value="${d.monthDay}" oninput="RECUR_EDIT.draft.monthDay=parseInt(this.value)||1"></div>`}
           </div>
           <div class="form-grid-3">
@@ -6266,6 +6371,7 @@
       clearTimeout(SYNC.pushTimer);
       SYNC.pushTimer = setTimeout(syncPush, 1200);
     }
+    function syncColReady(col) { const need = { flows: 'flows', fitems: 'flows', files: 'files', comments: 'comments', reports: 'reports' }[col]; return !need || !!(SYNC.features && SYNC.features[need]); }
     async function syncPush() {
       if (!SYNC.enabled) return;
       if (SYNC.pushing) { SYNC.pendingPush = true; return; }
@@ -6274,6 +6380,7 @@
       SYNC_COLLECTIONS.forEach(col => {
         const b = SYNC.base[col] || {}, l = flat[col];
         Object.keys(l).forEach(id => { if (b[id] !== l[id]) changes.push({ col, id, data: l[id] }); });
+        if (!syncColReady(col)) return; // server belum diketahui mendukung koleksi ini: jangan dianggap terhapus
         Object.keys(b).forEach(id => { if (!(id in l)) deletes.push({ col, id }); });
       });
       if (!changes.length && !deletes.length) return;
@@ -6285,7 +6392,7 @@
         SYNC.error = null; SYNC.lastOkAt = Date.now();
         applyRemote(res);
         SYNC.retryMs = 0;
-        if (res && res.rejected && res.rejected.length) triggerToast(L('Sebagian perubahan dibatalkan: hanya admin yang bisa mengubah pengaturan tim atau menghapus klien/proyek', 'Some changes were undone: only admins can change team settings or delete clients/projects'));
+        if (res && res.rejected && res.rejected.length) triggerToast(L('Sebagian perubahan dibatalkan: hanya admin yang bisa mengubah pengaturan tim atau menghapus klien', 'Some changes were undone: only admins can change team settings or delete clients/projects'));
       } catch (e) {
         SYNC.error = String(e.message || e);
         // coba kirim ulang otomatis (15 dtk → maks 2 mnt); perubahan tetap aman di browser ini
@@ -6326,7 +6433,7 @@
     function syncPendingCount() { // jumlah perubahan yang belum sampai ke Google Sheet
       if (!SYNC.enabled) return 0;
       const flat = flattenState(); let n = 0;
-      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); Object.keys(b).forEach(id => { if (!(id in l)) n++; }); });
+      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); if (syncColReady(col)) Object.keys(b).forEach(id => { if (!(id in l)) n++; }); });
       return n;
     }
     async function initSync() {
@@ -6893,7 +7000,7 @@
       const pIdx = projectIndexById(p.id);
       const open = p.actions.filter(a => !a.done).length;
       const fbOpen = APP_STATE.feedback.filter(f => f.projectId === p.id && feedbackStatus(f) !== 'confirmed').length;
-      const tabs = [['activity', L('Aktivitas', 'Activity'), 0], ['tasks', 'Deliverable', open], ['feedback', 'Feedback', fbOpen], ['funnel', 'Funnel', 0]];
+      const tabs = [['tasks', L('Pekerjaan', 'Work'), open], ['feedback', 'Feedback', fbOpen], ['funnel', L('Funnel & iklan', 'Funnel & ads'), 0], ['activity', L('Aktivitas', 'Activity'), 0]];
       const tab = tabs.some(t => t[0] === APP_STATE.channelTab) ? APP_STATE.channelTab : 'activity';
       let body = '';
       if (tab === 'activity') body = channelActivityHTML(p);
@@ -7638,8 +7745,8 @@
       const overdue = !a.done && a.deadlineISO && new Date(a.deadlineISO) < new Date();
       const meta = [a.pic || '', flDeadlineShort(a.deadlineISO)].filter(Boolean).join('  •  ');
       s += `<text x="${x + 16}" y="${y + h - 28}" font-size="10.5" fill="${overdue ? '#ef4444' : sub}" font-family="${FL_FONT}">${flEsc(flWrap(meta, w - 32, 10.5, false, 1)[0] || '')}</text>`;
-      const chipY = y + h - 21, stTxt = statusTitle(a.status), stW = flMeasure(stTxt, 9.5, true) + 14;
-      s += `<rect x="${x + 16}" y="${chipY}" width="${stW}" height="15" rx="7.5" fill="${col}"/><text x="${x + 16 + stW / 2}" y="${chipY + 10.8}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff" font-family="${FL_FONT}">${flEsc(stTxt)}</text>`;
+      const chipY = y + h - 21, stTxt = typeof cardChip === 'function' ? cardChip(a) : statusTitle(a.status), stW = flMeasure(stTxt, 9.5, true) + 14;
+      s += `<rect x="${x + 16}" y="${chipY}" width="${stW}" height="15" rx="7.5" fill="${a.blocked && !a.done ? '#dc2626' : col}"/><text x="${x + 16 + stW / 2}" y="${chipY + 10.8}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff" font-family="${FL_FONT}">${flEsc(stTxt)}</text>`;
       let chip = null;
       if (!a.done && dep.open > 0) chip = (a.status === 'backlog')
         ? { t: L(`Menunggu ${dep.open}`, `Waiting ${dep.open}`), f: dark ? '#4a3a0c' : '#fef3c7', c: dark ? '#fcd34d' : '#b45309' }
@@ -8961,7 +9068,7 @@
     function flBulkPic(name) { if (!name) return; const list = flSelTasks(); if (!list.length) return; list.forEach(x => { x.hit.act.pic = name; }); notifySync(); renderAllViews(); triggerToast(L(`PIC → ${name}`, `PIC → ${name}`)); }
     // Opening a live board: fit the width (lanes side by side), start at the top; phones keep a readable minimum zoom.
     // Papan live: palet bentuk disembunyikan secara default (kanvas lebih lebar -> teks kartu lebih besar); bisa dinyalakan dari menu ⋯
-    function flPalOn(f) { f = f || curFlow(); return f && f.live ? lsGet('agency_flow_pal_live') === '1' : FL.pal; }
+    function flPalOn(f) { f = f || curFlow(); return f && f.live ? lsGet('agency_flow_pal_live') !== '0' && !window.matchMedia('(max-width: 1100px)').matches : FL.pal; }
     function flFitWidth() {
       const f = curFlow(), st = flStage(); if (!f || !st) return;
       const bb = flBBox(f, 30), W = st.clientWidth || 800; if (!bb) return;
@@ -9916,9 +10023,757 @@
       if (anyModal) return;
       if (e.key === '/') { e.preventDefault(); const si = $('global-search-input'); if (si) si.focus(); }
       else if (e.key === 'f' || e.key === 'F') toggleFocusMode();
-      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openSheetModal(); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openQuickTask(); }
     });
     window.addEventListener('click', () => { hideContextMenu(); hideAppMenu(); });
+
+
+    // =====================================================================
+    // v38 — TAMPILAN SEDERHANA: 5 menu, Beranda, Tugas (papan/tabel/kalender), tugas dari kalimat & suara,
+    // persetujuan + diskusi, kotak masuk, garansi KPI, laporan klien, otomatisasi
+    // =====================================================================
+    const CLIENT_PAGE = 'https://clicktostartagency.github.io/task-tracker/klien.html';
+    const NI = {
+      home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.500 12.500l2.500 2.500 4.500-5"/>',
+      client: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      team: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/>', bell: '<path d="M18 9a6 6 0 0 0-12 0c0 6-2.500 8-2.500 8h17S18 15 18 9"/><path d="M13.700 20a2 2 0 0 1-3.400 0"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', board: '<rect x="3" y="4" width="7" height="6" rx="1.500"/><rect x="14" y="14" width="7" height="6" rx="1.500"/><path d="M10 7h7.500v7"/>',
+      table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+      down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M5.600 18.400l2.200-2.200M16.200 7.800l2.200-2.200"/>',
+      bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>', doc: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
+    };
+    function nIco(k, s = 18) { return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${NI[k] || ''}</svg>`; }
+    function nAv(name, s = 28) { const m = teamMember(name); return `<span class="n-av" style="width:${s}px;height:${s}px;background:${safeHex((m || {}).color, '#475569')}">${escAttr(initialsOf(name))}</span>`; }
+    function nPill(txt, cls) { return `<span class="n-pill ${cls || ''}">${escAttr(txt)}</span>`; }
+    function meName() { return (isLoggedIn() && SYNC.me && SYNC.me.name) || APP_STATE.me || ''; }
+    function eachTask(fn) { APP_STATE.projects.forEach((p, pIdx) => p.actions.forEach((a, aIdx) => fn(a, p, pIdx, aIdx))); }
+    function openTask(id) { const f = findTaskById(id); if (!f) { triggerToast(L('Tugas ini sudah dihapus', 'This task was deleted')); return; } openSidePeek(f.pIdx, f.aIdx); }
+    function isToday(iso) { return ymd(iso) === ymd(new Date()); }
+    function isLate(a) { return !a.done && Date.parse(a.deadlineISO) < Date.now(); }
+    function dueText(iso) {
+      const d = new Date(iso), diff = Math.round((startOfDay(d) - startOfDay(new Date())) / DAY_MS), t = `${pad2(d.getHours())}.${pad2(d.getMinutes())}`;
+      if (diff === 0) return L('Hari ini ', 'Today ') + t; if (diff === 1) return L('Besok ', 'Tomorrow ') + t; if (diff === -1) return L('Kemarin', 'Yesterday');
+      return fmtDay(d);
+    }
+    function lateText(a) { const n = Math.max(0, Math.round((startOfDay(new Date()) - startOfDay(new Date(a.deadlineISO))) / DAY_MS)); return n ? L(`Telat ${n} hari`, `${n} day${n > 1 ? 's' : ''} late`) : L('Lewat jamnya', 'Past due'); }
+    function dueCls(a) { return a.done ? 'ok' : isLate(a) ? 'bad' : isToday(a.deadlineISO) ? 'warn' : ''; }
+    function agoText(iso) { const d = new Date(iso), diff = Math.round((startOfDay(new Date()) - startOfDay(d)) / DAY_MS), t = `${pad2(d.getHours())}.${pad2(d.getMinutes())}`; return diff <= 0 ? L('Hari ini, ', 'Today, ') + t : diff === 1 ? L('Kemarin, ', 'Yesterday, ') + t : `${d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}, ${t}`; }
+
+    // ---------- Pengaturan otomatisasi (disimpan di server, sama untuk semua orang) ----------
+    const CFG_DEFAULT = { appr: true, calGuests: 'off', tpl: null, rules: [{ id: 'r1', when: 'review', to: 'lead', mode: 'auto', on: true }, { id: 'r2', when: 'blocked', to: 'admin', mode: 'auto', on: true }, { id: 'r3', when: 'done', to: 'client', mode: 'ask', on: true }] };
+    function hubCfg() { return (SYNC.features && SYNC.features.cfg) || CFG_DEFAULT; }
+    async function cfgSave(patch) {
+      const next = Object.assign(clone(hubCfg()), patch);
+      try { const r = await apiCall('cfgSet', { cfg: next }); SYNC.features = Object.assign({}, SYNC.features, { cfg: r.cfg }); lsSet('agency_features', JSON.stringify(SYNC.features)); renderAllViews(); return true; }
+      catch (e) { triggerToast(e.message === 'unknown_action' ? L('Server belum versi terbaru', 'The server is not up to date yet') : e.message); return false; }
+    }
+
+    // ---------- Data baru: komentar/riwayat & laporan ----------
+    SYNC_COLLECTIONS.push('comments', 'reports');
+    SK.comments = 'agency_hub_v38_comments'; SK.reports = 'agency_hub_v38_reports';
+    APP_STATE.comments = []; APP_STATE.reports = [];
+    const _flattenState = flattenState; flattenState = function () {
+      const f = _flattenState();
+      if (syncColReady('comments')) APP_STATE.comments.forEach(x => { f.comments[x.id] = stableStringify(x); });
+      if (syncColReady('reports')) APP_STATE.reports.forEach(x => { f.reports[x.id] = stableStringify(x); });
+      return f;
+    };
+    const _inflateState = inflateState; inflateState = function (flat) {
+      _inflateState(flat);
+      const get = (o) => Object.values(o || {}).map(s => safeParse(s, null)).filter(x => x && x.id);
+      if (syncColReady('comments')) APP_STATE.comments = get(flat.comments).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+      if (syncColReady('reports')) APP_STATE.reports = get(flat.reports);
+    };
+    const _saveNow = saveNow; saveNow = function () {
+      if (!document.body.classList.contains('locked')) { lsSet(SK.comments, JSON.stringify(APP_STATE.comments.slice(-1500))); lsSet(SK.reports, JSON.stringify(APP_STATE.reports)); }
+      return _saveNow();
+    };
+    const _loadSavedState = loadSavedState; loadSavedState = function () {
+      const arr = (k) => { const v = safeParse(lsGet(k), []); return Array.isArray(v) ? v.filter(x => x && x.id) : []; };
+      APP_STATE.comments = arr(SK.comments); APP_STATE.reports = arr(SK.reports);
+      if (authSavedSession()) SYNC.features = safeParse(lsGet('agency_features'), null);
+      _loadSavedState();
+    };
+    const _applyRemote = applyRemote; applyRemote = function (res, opt) {
+      if (res && res.features) lsSet('agency_features', JSON.stringify(res.features));
+      const before = JSON.stringify((SYNC.features || {}).cfg || null), r = _applyRemote(res, opt);
+      if (!r && before !== JSON.stringify((SYNC.features || {}).cfg || null)) safeRender();
+      openHashTask(); return r;
+    };
+    const _exportPayload = exportPayload; exportPayload = function () { return Object.assign(_exportPayload(), { comments: APP_STATE.comments, reports: APP_STATE.reports }); };
+    const _applyPayload = applyPayload; applyPayload = function (d) { _applyPayload(d); if (Array.isArray(d.comments)) APP_STATE.comments = clone(d.comments); if (Array.isArray(d.reports)) APP_STATE.reports = clone(d.reports); };
+    function openHashTask() {
+      const m = /#t=([\w-]+)/.exec(location.hash || ''); if (!m || document.body.classList.contains('locked')) return;
+      if (!findTaskById(m[1])) return;
+      history.replaceState(null, '', location.pathname); setTimeout(() => openTask(m[1]), 60);
+    }
+    window.addEventListener('hashchange', openHashTask);
+
+    // ---------- Persetujuan: anggota menyelesaikan tugas → Review; lead/admin/klien yang memindahkan ke Selesai ----------
+    function canApprove(p) { return !isLoggedIn() || isAdmin() || (p && p.lead === meName()); }
+    function commentsOf(id) { return APP_STATE.comments.filter(c => c.taskId === id); }
+    function taskLog(id) { return commentsOf(id).filter(c => c.type !== 'msg'); }
+    function taskVersion(id) { return taskLog(id).filter(c => c.type === 'submit').length; }
+    function lastDecision(id) { return taskLog(id).filter(c => c.type !== 'submit').pop() || null; }
+    function addComment(taskId, type, text, extra) {
+      const c = Object.assign({ id: uid('cm'), taskId, by: meName() || 'Tim', at: new Date().toISOString(), type, text: String(text || '').slice(0, 3000) }, extra || {});
+      APP_STATE.comments.push(c); return c;
+    }
+    let SUBMIT_INFO = null; // catatan & link yang ikut saat mengirim versi
+    const _setTaskStatus = setTaskStatus; setTaskStatus = function (act, st) {
+      const f = findTaskById(act.id), from = act.status;
+      if (f && st === 'done' && from !== 'done' && hubCfg().appr && !canApprove(f.proj)) {
+        st = 'review';
+        setTimeout(() => triggerToast(from === 'review' ? L(`Masih menunggu persetujuan ${firstName(f.proj.lead)} atau klien`, `Still waiting for approval from ${firstName(f.proj.lead)} or the client`) : L(`Dikirim ke Review. ${firstName(f.proj.lead)} atau klien perlu menyetujui dulu`, `Sent to Review. ${firstName(f.proj.lead)} or the client approves first`)), 60);
+      }
+      _setTaskStatus(act, st);
+      if (!f || from === st) return;
+      if (st === 'review') { const last = taskLog(act.id).pop(); if (!(last && last.type === 'submit' && Date.now() - Date.parse(last.at) < 120000)) addComment(act.id, 'submit', (SUBMIT_INFO || {}).text || '', { v: taskVersion(act.id) + 1, url: (SUBMIT_INFO || {}).url || '' }); }
+      else if (st === 'done' && from === 'review') addComment(act.id, 'approve', '', { v: taskVersion(act.id) || 1 });
+    };
+    function cardChip(a) {
+      if (a.done) return L('Selesai', 'Done');
+      if (a.blocked) return L('Terblokir', 'Blocked');
+      if (a.status === 'review') { const v = taskVersion(a.id); return L('Menunggu persetujuan', 'Awaiting approval') + (v > 1 ? ' v' + v : ''); }
+      const d = a.status === 'in_progress' ? lastDecision(a.id) : null;
+      if (d && d.type === 'revise') return L('Revisi ke-', 'Revision ') + taskLog(a.id).filter(c => c.type === 'revise').length;
+      return statusTitle(a.status);
+    }
+    function chipCls(a) { return a.done ? 'ok' : a.blocked ? 'bad' : a.status === 'review' ? 'warn' : a.status === 'in_progress' ? 'info' : ''; }
+
+    // ---------- Kerangka: 5 menu, bar atas, tampilan baru ----------
+    ALL_TABS.push('beranda', 'table', 'cal', 'inbox', 'garansi', 'laporan', 'auto');
+    (function () {
+      const host = $('view-flow').parentNode, before = $('view-overview');
+      ['beranda', 'inbox', 'garansi', 'laporan', 'auto', 'table', 'cal'].forEach(k => { const d = document.createElement('div'); d.id = 'view-' + k; d.className = 'view-module n-view'; d.style.cssText = 'display:none; flex-direction:column;'; host.insertBefore(d, before); });
+      const h = document.createElement('div'); h.id = 'tasks-head'; h.className = 'n-head'; host.insertBefore(h, $('view-beranda'));
+      const nav = document.createElement('nav'); nav.id = 'n-nav'; nav.className = 'n-nav'; const sb = $('app-sidebar'); sb.insertBefore(nav, $('sb-active-tray'));
+      const right = document.querySelector('.apple-navbar-header .nav-right');
+      const tools = document.createElement('div'); tools.id = 'n-tools'; tools.className = 'n-tools'; right.insertBefore(tools, right.firstChild);
+      const dock = document.createElement('div'); dock.id = 'n-dock'; dock.className = 'n-dock'; document.body.appendChild(dock);
+      document.body.classList.add('v38');
+    })();
+    const N_NAV = [
+      { k: 'beranda', tabs: ['beranda', 'overview'], icon: 'home', id: 'Beranda', en: 'Home' },
+      { k: 'flow', tabs: ['flow', 'table', 'cal'], icon: 'task', id: 'Tugas', en: 'Tasks' },
+      { k: 'client', tabs: ['client', 'home', 'feedback', 'garansi', 'laporan'], icon: 'client', id: 'Klien', en: 'Clients' },
+      { k: 'timeline', tabs: ['timeline'], icon: 'cal', id: 'Schedule', en: 'Schedule' },
+      { k: 'team', tabs: ['team', 'auto'], icon: 'team', id: 'Tim', en: 'Team' }
+    ];
+    NAV_GROUPS.splice(0, NAV_GROUPS.length, ...N_NAV.map(n => ({ key: n.k, tabs: n.tabs })), { key: 'inbox', tabs: ['inbox', 'activity', 'files'] });
+    const _tabLabel = tabLabel; tabLabel = function (t) { return ({ beranda: L('Beranda', 'Home'), flow: L('Tugas', 'Tasks'), table: L('Tabel tugas', 'Task table'), cal: L('Kalender tugas', 'Task calendar'), timeline: 'Schedule', inbox: L('Kotak masuk', 'Inbox'), garansi: L('Garansi KPI', 'KPI guarantee'), laporan: L('Laporan klien', 'Client report'), auto: L('Otomatisasi', 'Automations'), team: L('Tim', 'Team'), overview: L('Analitik', 'Analytics') })[t] || _tabLabel(t); };
+    function navGo(k) { if (k === 'client') { openChannel(APP_STATE.channel); return; } if (k === 'flow') { const v = lsGet('agency_task_view'); switchTab(['flow', 'table', 'cal'].includes(v) ? v : isMobile() ? 'table' : 'flow'); return; } switchTab(k); }
+    function renderNavGroups() {
+      const t = APP_STATE.activeTab, late = myOpenTasks().filter(isLate).length;
+      $('n-nav').setAttribute('aria-label', L('Menu utama', 'Main menu'));
+      $('n-nav').innerHTML = N_NAV.map(n => `<button class="n-nav-i ${n.tabs.includes(t) ? 'on' : ''}" ${n.tabs.includes(t) ? 'aria-current="page"' : ''} title="${escAttr(L(n.id, n.en))}" onclick="navGo('${n.k}')">${nIco(n.icon, 20)}<span>${escAttr(L(n.id, n.en))}</span>${n.k === 'flow' && late ? `<b class="n-count" title="${escAttr(L('Lewat deadline', 'Overdue'))}">${late}</b>` : ''}</button>`).join('');
+      const un = inboxUnread();
+      $('n-tools').innerHTML = `<div class="n-seg n-lang" role="group" aria-label="${L('Bahasa', 'Language')}"><button class="${APP_STATE.lang === 'id' ? 'on' : ''}" onclick="if(APP_STATE.lang!=='id') toggleLanguage()">ID</button><button class="${APP_STATE.lang !== 'id' ? 'on' : ''}" onclick="if(APP_STATE.lang==='id') toggleLanguage()">EN</button></div>
+        <button class="n-ib ${t === 'inbox' ? 'on' : ''}" onclick="switchTab('inbox')" aria-label="${L('Kotak masuk', 'Inbox')}, ${un} ${L('belum dibaca', 'unread')}" title="${L('Kotak masuk', 'Inbox')}">${nIco('bell')}${un ? `<b>${un > 99 ? '99+' : un}</b>` : ''}</button>
+        <button class="n-btn pri n-newtask" onclick="openQuickTask()" title="N">${nIco('plus')}<span>${L('Tugas baru', 'New task')}</span></button>`;
+      $('n-dock').innerHTML = `<button class="n-dock-t" onclick="openQuickTask()">${L('Tulis tugas baru…', 'Write a new task…')}</button><button class="n-btn pri" onclick="openQuickTask('', true)" aria-label="${L('Bicara', 'Speak')}">${nIco('mic', 20)}</button>`;
+      const isT = ['flow', 'table', 'cal'].includes(t); $('tasks-head').style.display = isT ? 'flex' : 'none'; if (isT) renderTasksHead();
+      document.body.dataset.tab = t;
+    }
+    // Panggilan nama tab lama diarahkan ke layar baru
+    const _switchTab = switchTab; switchTab = function (id, silent) {
+      if (id === 'activity') id = 'inbox';
+      if (id === 'auto' && isLoggedIn() && !isAdmin()) id = 'team';
+      if (['flow', 'table', 'cal'].includes(id)) lsSet('agency_task_view', id);
+      if (id === 'flow') tvSyncBoard();
+      _switchTab(id, silent);
+    };
+    authUserChip = function () {
+      const sw = document.querySelector('.sb-theme-switcher'); if (!sw) return;
+      let c = $('sb-user'); if (!c) { c = document.createElement('div'); c.id = 'sb-user'; sw.parentNode.insertBefore(c, sw); }
+      if (!isLoggedIn()) { c.innerHTML = ''; return; }
+      c.innerHTML = `${nAv(SYNC.me.name, 34)}<div class="sbu-txt"><b>${escAttr(SYNC.me.name)}</b><span>${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}</span></div><button class="n-gear" title="${L('Pengaturan', 'Settings')}" aria-label="${L('Pengaturan', 'Settings')}" onclick="openWorkspaceMenu(event)">${nIco('gear', 18)}</button>`;
+    };
+    openWorkspaceMenu = function (e) {
+      openMenu(e, [
+        isLoggedIn() ? { label: L('Nomor WA saya', 'My WhatsApp number'), hint: normalizeWA((teamMember(meName()) || {}).wa) ? '✓' : L('belum diisi', 'not set'), act: askMyWa } : null,
+        { label: L('Cara pakai singkat', 'Short guide'), act: openGuide },
+        { label: L('Pintasan keyboard', 'Keyboard shortcuts'), hint: '?', act: openShortcutsHelp },
+        { divider: true },
+        { label: L('Tim, bagian & data', 'Team, departments & data'), act: () => openSettingsModal() },
+        isAdmin() ? { label: L('Otomatisasi', 'Automations'), act: () => switchTab('auto') } : null,
+        isAdmin() ? { label: L('WhatsApp & backend', 'WhatsApp & backend'), act: () => openSettingsModal('backend') } : null,
+        { label: L('Direktori file', 'File directory'), act: () => switchTab('files') },
+        { divider: true },
+        { label: L('Tema gelap', 'Dark theme'), checked: !!APP_STATE.isDark, act: () => setThemeMode(!APP_STATE.isDark) },
+        { label: APP_STATE.isMuted ? L('Suara: mati', 'Sound: off') : L('Suara: aktif', 'Sound: on'), act: toggleAudio },
+        isLoggedIn() ? { label: L('Keluar', 'Sign out'), danger: true, act: authLogout } : null
+      ], { width: 250 });
+    };
+
+    // ---------- Beranda ----------
+    let HOME_SCOPE = lsGet('agency_home_scope') || '';
+    function homeAll() { return HOME_SCOPE ? HOME_SCOPE === 'all' : (isAdmin() && !myOpenTasks().length); }
+    function myOpenTasks() { const me = meName(), out = []; eachTask((a, p) => { if (!a.done && a.pic === me) out.push(a); }); return out; }
+    function setHomeScope(s) { HOME_SCOPE = s; lsSet('agency_home_scope', s); renderAllViews(); }
+    function taskLine(a, p, right) {
+      return `<button class="n-row" onclick="openTask('${a.id}')"><span class="n-row-m"><b>${escAttr(a.text)}</b><small>${escAttr(p.clientName)}${homeAll() ? ' · ' + escAttr(firstName(a.pic)) : ''}</small></span>${right || nPill(isLate(a) ? lateText(a) : dueText(a.deadlineISO), dueCls(a)) + nPill(cardChip(a), chipCls(a))}</button>`;
+    }
+    function gHealth(c) { // status garansi satu klien untuk daftar ringkas
+      const G = gData(c); return { tag: G.tag, cls: G.cls, sub: G.sub };
+    }
+    function renderBeranda() {
+      const el = $('view-beranda'), me = meName(), all = homeAll(), h = new Date().getHours(), mine = [], att = [];
+      eachTask((a, p) => {
+        if (a.done) return;
+        if (all || a.pic === me) mine.push([a, p]);
+        const lead = p.lead === me, rel = all || a.pic === me || lead;
+        if (!rel) return;
+        if (a.status === 'review' && (all || lead)) att.push([0, a, p, L('menunggu persetujuan', 'waiting for approval') + (lead ? L('mu', ' from you') : ''), L('Tinjau', 'Review'), 'warn']);
+        else if (a.blocked) att.push([1, a, p, L('terblokir', 'blocked'), '', 'bad']);
+        else if (isLate(a)) att.push([2, a, p, lateText(a).toLowerCase(), '', 'bad']);
+      });
+      const fb = APP_STATE.feedback.filter(f => feedbackStatus(f) === 'new' && (all || (projectById(f.projectId) || {}).lead === me));
+      const byDue = (x, y) => Date.parse(x[0].deadlineISO) - Date.parse(y[0].deadlineISO); mine.sort(byDue); att.sort((x, y) => x[0] - y[0] || Date.parse(x[1].deadlineISO) - Date.parse(y[1].deadlineISO));
+      const today = mine.filter(x => isToday(x[0].deadlineISO)), late = mine.filter(x => isLate(x[0]) && !isToday(x[0].deadlineISO)), rev = []; eachTask((a, p) => { if (a.status === 'review' && (all || p.lead === me || a.pic === me)) rev.push(a); });
+      const greet = h < 11 ? L('Selamat pagi', 'Good morning') : h < 15 ? L('Selamat siang', 'Good afternoon') : h < 18 ? L('Selamat sore', 'Good afternoon') : L('Selamat malam', 'Good evening');
+      const stat = (lab, n, cls, go) => `<button class="n-stat" onclick="${go}"><span>${escAttr(lab)}</span><b class="${n && cls ? cls : ''}">${n}</b></button>`;
+      const clients = APP_STATE.projects.filter(p => all || p.lead === me || p.actions.some(a => a.pic === me)).slice(0, 12);
+      el.innerHTML = `
+        <div class="n-title"><div><h1>${greet}${me ? ', ' + escAttr(firstName(me)) : ''}</h1><p>${escAttr(new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))} · ${today.length ? (all ? L(`${today.length} tugas tim jatuh tempo hari ini`, `${today.length} team tasks due today`) : L(`kamu punya ${today.length} tugas untuk hari ini`, `you have ${today.length} tasks today`)) : L('tidak ada deadline hari ini', 'no deadlines today')}</p></div>
+          <div class="n-seg" role="group"><button class="${all ? '' : 'on'}" onclick="setHomeScope('me')">${L('Saya', 'Me')}</button><button class="${all ? 'on' : ''}" onclick="setHomeScope('all')">${L('Semua tim', 'Whole team')}</button></div></div>
+        ${onboardHTML()}
+        <div class="n-stats">${stat(L('Jatuh tempo hari ini', 'Due today'), today.length, '', "navGo('flow')")}${stat(L('Lewat deadline', 'Overdue'), late.length, 'bad', "navGo('flow')")}${stat(L('Menunggu review', 'Waiting for review'), rev.length, 'warn', "switchTab('inbox')")}</div>
+        <div class="n-cols">
+          <section class="n-card"><header><h2>${all ? L('Tugas tim terdekat', 'Next team tasks') : L('Tugas saya', 'My tasks')}</h2><button class="n-link" onclick="tvSet({mine:${!all}}); navGo('flow')">${L('Lihat semua', 'See all')}</button></header>
+            ${mine.length ? mine.slice(0, 8).map(([a, p]) => taskLine(a, p)).join('') : `<div class="n-empty"><b>${all ? L('Belum ada tugas aktif', 'No open tasks') : L('Belum ada tugas untukmu', 'No tasks for you yet')}</b><span>${L('Tugas baru akan muncul di sini, dan kamu dapat notifikasi di lonceng.', 'New tasks show up here, and the bell lets you know.')}</span><button class="n-btn" onclick="openQuickTask()">${nIco('plus')}${L('Tugas baru', 'New task')}</button></div>`}</section>
+          <div class="n-stack">
+            <section class="n-card"><header><h2>${L('Perlu perhatian', 'Needs attention')}</h2>${att.length + fb.length ? `<span class="n-dim">${att.length + fb.length}</span>` : ''}</header>
+              ${att.slice(0, 6).map(([, a, p, why, btn, cls]) => `<button class="n-row" onclick="openTask('${a.id}')"><span class="n-row-m"><b>${escAttr(a.text)}</b><small>${escAttr(p.clientName)} · ${escAttr(firstName(a.pic))}</small></span>${btn ? `<span class="n-btn sm">${btn}</span>` : nPill(why, cls)}</button>`).join('')}
+              ${fb.slice(0, 3).map(f => `<button class="n-row" onclick="openFeedbackFor('${f.projectId}')"><span class="n-row-m"><b>${L('Feedback belum jadi tugas', 'Feedback without tasks')}</b><small>${escAttr((projectById(f.projectId) || {}).clientName || '')}</small></span>${nPill(L('Olah', 'Process'), 'info')}</button>`).join('')}
+              ${att.length + fb.length ? '' : `<div class="n-empty sm"><span>${L('Semua aman. Tidak ada yang telat atau menunggu.', 'All clear. Nothing late or waiting.')}</span></div>`}</section>
+            <section class="n-card"><header><h2>${L('Klien', 'Clients')}</h2><button class="n-link" onclick="switchTab('garansi')">${L('Garansi KPI', 'KPI guarantee')}</button></header>
+              ${clients.length ? clients.map(p => { const c = getClientOfProject(p), g = c ? gHealth(c) : { tag: L('Belum ada angka', 'No numbers'), cls: '', sub: p.projectName }; return `<button class="n-row" onclick="openChannel('${p.id}')"><span class="n-dot" style="background:${p.brandHex}"></span><span class="n-row-m"><b>${escAttr(p.clientName)}</b><small>${escAttr(g.sub)}</small></span>${nPill(g.tag, g.cls)}</button>`; }).join('') : `<div class="n-empty sm"><span>${L('Belum ada klien.', 'No clients yet.')}</span><button class="n-btn" onclick="openNewClientModal()">${nIco('plus')}${L('Klien baru', 'New client')}</button></div>`}</section>
+          </div>
+        </div>
+        ${isAdmin() || !isLoggedIn() ? `<button class="n-link self" onclick="switchTab('overview')">${L('Buka analitik lengkap (omset, iklan, ROAS semua klien)', 'Open full analytics (revenue, ads and ROAS for all clients)')}</button>` : ''}`;
+    }
+    function onboardHTML() {
+      if (!isLoggedIn() || lsGet('agency_onboard_v38') === 'x') return '';
+      const m = teamMember(meName()); if (!m) return '';
+      const wa = !!normalizeWA(m.wa), help = lsGet('agency_help_seen') === '1', n = 1 + wa + help; if (n === 3) return '';
+      const step = (ok, i, t, d, btn) => `<li class="${ok ? 'ok' : ''}"><span class="n-step">${ok ? '✓' : i}</span><span><b>${t}</b><small>${d}</small></span>${ok ? '' : btn}</li>`;
+      return `<section class="n-card n-onb"><header><h2>${L('Mulai di sini', 'Start here')}</h2><span class="n-dim">${L(`${n} dari 3 selesai`, `${n} of 3 done`)}</span><button class="n-link" onclick="lsSet('agency_onboard_v38','x'); renderAllViews()">${L('Sembunyikan', 'Hide')}</button></header><ol>
+        ${step(true, 1, L('Masuk ke tracker', 'Sign in'), L('Kamu sudah masuk dengan nama dan kode login.', 'You are signed in with your name and login code.'))}
+        ${step(wa, 2, L('Isi nomor WhatsApp', 'Add your WhatsApp number'), L('Supaya digest pagi dan pengingat deadline sampai ke WA kamu.', 'So the morning digest and deadline reminders reach you.'), `<button class="n-btn sm" onclick="askMyWa()">${L('Isi nomor', 'Add number')}</button>`)}
+        ${step(help, 3, L('Baca cara pakai singkat', 'Read the short guide'), L('Satu menit: menu, tugas, persetujuan, dan pintasan.', 'One minute: menus, tasks, approval and shortcuts.'), `<button class="n-btn sm" onclick="openGuide()">${L('Buka', 'Open')}</button>`)}</ol></section>`;
+    }
+    function askMyWa() {
+      openFormModal({ title: L('Nomor WhatsApp kamu', 'Your WhatsApp number'), fields: [{ key: 'wa', label: L('Nomor WA', 'WhatsApp number'), value: (teamMember(meName()) || {}).wa || '', placeholder: '0812...' }],
+        onSave: async (v) => { try { await apiCall('myWa', { wa: v.wa.trim() }); await syncPull(); authUserChip(); renderAllViews(); triggerToast(L('Nomor WA disimpan', 'WhatsApp number saved')); } catch (e) { triggerToast(e.message); } } });
+    }
+    function openGuide() {
+      lsSet('agency_help_seen', '1');
+      const li = (t, d) => `<li><b>${t}</b><span>${d}</span></li>`;
+      openDynModal(`${dynHeader(L('Cara pakai singkat', 'Short guide'))}<div class="sheet-body"><ul class="n-guide">
+        ${li(L('Beranda', 'Home'), L('Tugasmu hari ini dan yang perlu perhatian. Mulai hari dari sini.', "Today's tasks and what needs attention. Start your day here."))}
+        ${li(L('Tugas', 'Tasks'), L('Papan: geser kartu ke kolom lain untuk mengubah status. Bisa juga dilihat sebagai tabel atau kalender.', 'Board: drag a card to another column to change its status. Also available as a table or calendar.'))}
+        ${li(L('Tugas baru', 'New task'), L('Tulis biasa saja, misalnya "Kirim laporan setiap Jumat 16:00 @Budi #Lumina". Atau tekan Bicara.', 'Write naturally, e.g. "Send report every Friday 16:00 @Budi #Lumina". Or press Speak.'))}
+        ${li(L('Selesai = disetujui', 'Done = approved'), L('Tugas yang kamu selesaikan masuk Review dulu. Lead atau klien menyetujui, atau meminta revisi.', 'Finished tasks go to Review first. The lead or client approves or asks for changes.'))}
+        ${li(L('Diskusi', 'Discussion'), L('Buka kartu dan tulis komentar. Ketik @nama supaya orangnya dapat notifikasi di lonceng.', 'Open a card and comment. Type @name so that person is notified in the bell.'))}
+        ${li(L('Pintasan', 'Shortcuts'), L('N tugas baru, Ctrl+K cari, ? daftar pintasan.', 'N new task, Ctrl+K search, ? all shortcuts.'))}</ul></div>`, { onClose: () => renderAllViews() });
+    }
+
+    // ---------- Tugas: kepala halaman, saringan, tabel, kalender ----------
+    const TV = { mine: lsGet('agency_tv_mine') === '1', client: 'ALL', sort: 'due', dir: 1, off: 0, done: false };
+    function tvSet(o) { Object.assign(TV, o); lsSet('agency_tv_mine', TV.mine ? '1' : '0'); tvSyncBoard(); renderAllViews(); if (APP_STATE.activeTab === 'flow') setTimeout(() => { if (curFlow() && curFlow().live) flFitWidth(); }, 30); }
+    function tvSyncBoard() {
+      if (!TV.mine) { if (TV._pic) { APP_STATE.picFilter = 'ALL'; TV._pic = false; } } else if (meName()) { APP_STATE.picFilter = meName(); TV._pic = true; }
+      const want = TV.client === 'ALL' ? FL_ALL_ID : flLiveId(TV.client), cur = curFlow();
+      if (Array.isArray(APP_STATE.flows)) flEnsureBoards();
+      if ((!cur || cur.live) && FL.id !== want && (APP_STATE.flows || []).some(f => f.id === want)) { FL.id = want; lsSet('agency_flow_cur', want); FL.sel = new Set(); FL.hover = ''; FL.editing = null; }
+    }
+    // Memilih papan lewat menu papan ikut mengubah pilihan klien di kepala halaman
+    const _flOpen = flOpen; flOpen = function (id) { const f = (APP_STATE.flows || []).find(x => x.id === id); if (f && f.live) TV.client = flIsAll(f) ? 'ALL' : f.projectId; _flOpen(id); if ($('tasks-head').style.display !== 'none') renderTasksHead(); };
+    function renderTasksHead() {
+      const t = APP_STATE.activeTab, v = (k, lab, ic) => `<button class="${t === k ? 'on' : ''}" ${t === k ? 'aria-current="page"' : ''} onclick="switchTab('${k}')">${nIco(ic, 15)}${escAttr(lab)}</button>`;
+      if (TV.client !== 'ALL' && !projectById(TV.client)) TV.client = 'ALL';
+      $('tasks-head').innerHTML = `<h1>${L('Tugas', 'Tasks')}</h1>
+        <div class="n-seg" role="group"><button class="${TV.mine ? '' : 'on'}" onclick="tvSet({mine:false})">${L('Semua', 'All')}</button><button class="${TV.mine ? 'on' : ''}" onclick="tvSet({mine:true})">${L('Tugas saya', 'My tasks')}</button></div>
+        <label class="n-sel"><span>${L('Klien', 'Client')}</span><select onchange="tvSet({client:this.value})">${projectOptions(TV.client, true)}</select></label>
+        <div class="n-seg n-views" role="group" aria-label="${L('Tampilan', 'View')}">${v('flow', L('Papan', 'Board'), 'board')}${v('table', isMobile() ? L('Daftar', 'List') : L('Tabel', 'Table'), 'table')}${v('cal', L('Kalender', 'Calendar'), 'cal')}</div>`;
+    }
+    function tvTasks() { const out = []; eachTask((a, p) => { if ((TV.client === 'ALL' || p.id === TV.client) && (!TV.mine || a.pic === meName()) && matchTaskFilters(a, p)) out.push([a, p]); }); return out; }
+    function tvSort(k) { if (TV.sort === k) TV.dir *= -1; else { TV.sort = k; TV.dir = 1; } renderAllViews(); }
+    function taskExtra(a) { const r = a.recurringId ? APP_STATE.recurring.find(x => x.id === a.recurringId) : null, n = commentsOf(a.id).filter(c => c.type === 'msg').length; return [r ? recurLabel(r) : '', n ? L(`${n} komentar`, `${n} comments`) : '', a.blocked && !a.done ? L('Terblokir', 'Blocked') : ''].filter(Boolean).join(' · '); }
+    function tvRows() {
+      const ord = { backlog: 0, in_progress: 1, review: 2, done: 3 }, key = { title: x => x[0].text.toLowerCase(), client: x => x[1].clientName.toLowerCase(), pic: x => x[0].pic.toLowerCase(), status: x => ord[x[0].status], due: x => Date.parse(x[0].deadlineISO) }[TV.sort];
+      return tvTasks().filter(x => TV.done || !x[0].done).sort((x, y) => { const a = key(x), b = key(y); return (a < b ? -1 : a > b ? 1 : 0) * TV.dir || Date.parse(x[0].deadlineISO) - Date.parse(y[0].deadlineISO); });
+    }
+    function renderTableView() {
+      const rows = tvRows(), nDone = tvTasks().filter(x => x[0].done).length;
+      if (isMobile()) { // di HP: daftar per tahap, lebih mudah dibaca daripada tabel lebar
+        const all = TV.client === 'ALL';
+        $('view-table').innerHTML = KANBAN_STATUSES.map(st => { const l = tvTasks().filter(x => x[0].status === st.id).sort((x, y) => Date.parse(x[0].deadlineISO) - Date.parse(y[0].deadlineISO)); if (!l.length) return ''; const body = (st.id === 'done' ? l.reverse().slice(0, 20) : l).map(([a, p]) => `<button class="n-row" onclick="openTask('${a.id}')"><span class="n-row-m"><b>${escAttr(a.text)}</b><small>${all ? escAttr(p.clientName) + ' · ' : ''}${escAttr(firstName(a.pic))}</small></span>${a.done ? '' : nPill(isLate(a) ? lateText(a) : dueText(a.deadlineISO), dueCls(a))}${a.blocked || a.status === 'review' ? nPill(cardChip(a), chipCls(a)) : ''}</button>`).join(''); return `<details class="n-card n-stage" ${st.id === 'done' ? '' : 'open'}><summary><b>${escAttr(statusTitle(st.id))}</b><span class="n-dim">${l.length}</span></summary>${body}</details>`; }).join('') || `<div class="n-empty"><b>${L('Tidak ada tugas', 'No tasks')}</b></div>`;
+        return;
+      }
+      const th = (k, lab) => `<th aria-sort="${TV.sort === k ? (TV.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button onclick="tvSort('${k}')">${escAttr(lab)}<i>${TV.sort === k ? (TV.dir > 0 ? '↑' : '↓') : '↕'}</i></button></th>`;
+      $('view-table').innerHTML = `<div class="n-bar"><span class="n-dim">${L(`${rows.length} tugas`, `${rows.length} tasks`)}</span><label class="n-check"><input type="checkbox" ${TV.done ? 'checked' : ''} onchange="TV.done=this.checked; renderAllViews()"> ${L(`Tampilkan yang selesai (${nDone})`, `Show done (${nDone})`)}</label><button class="n-btn" style="margin-left:auto" onclick="tvExport()">${nIco('down')}${L('Ekspor ke Excel', 'Export to Excel')}</button></div>
+        <div class="n-card n-tablewrap"><table class="n-table"><thead><tr>${th('title', L('Tugas', 'Task'))}${th('client', L('Klien', 'Client'))}${th('pic', 'PIC')}${th('status', 'Status')}${th('due', 'Deadline')}<th>${L('Pengulangan dan catatan', 'Repeat and notes')}</th></tr></thead><tbody>
+        ${rows.map(([a, p]) => { const f = findTaskById(a.id); return `<tr><td><button class="n-tlink" onclick="openTask('${a.id}')">${escAttr(a.text)}</button></td><td>${escAttr(p.clientName)}</td><td><span class="n-who">${nAv(a.pic, 24)}${escAttr(firstName(a.pic))}</span></td><td><select class="n-stsel ${chipCls(a)}" aria-label="Status" onchange="updateTaskStatusSelect(${f.pIdx}, ${f.aIdx}, this.value)">${KANBAN_STATUSES.map(s => `<option value="${s.id}" ${a.status === s.id ? 'selected' : ''}>${escAttr(statusTitle(s.id))}</option>`).join('')}</select></td><td>${nPill(isLate(a) ? fmtDay(a.deadlineISO) + ' · ' + lateText(a) : dueText(a.deadlineISO), dueCls(a))}</td><td class="n-dim">${escAttr(taskExtra(a))}</td></tr>`; }).join('') || `<tr><td colspan="6"><div class="n-empty sm"><span>${L('Tidak ada tugas yang cocok.', 'No matching tasks.')}</span></div></td></tr>`}
+        </tbody></table></div>`;
+    }
+    function tvExport() {
+      const head = L('Tugas,Klien,PIC,Bagian,Status,Mulai,Deadline,Pengulangan dan catatan', 'Task,Client,PIC,Department,Status,Start,Deadline,Repeat and notes').split(',');
+      const dt = (d) => { const x = new Date(d); return `${ymd(x)} ${pad2(x.getHours())}:${pad2(x.getMinutes())}`; };
+      const rows = tvRows().map(([a, p]) => [a.text, p.clientName, a.pic, getDept(a.department).label, statusTitle(a.status), a.startDate, dt(a.deadlineISO), taskExtra(a)]);
+      downloadBlob('\ufeff' + [head, ...rows].map(r => r.map(csvCell).join(';')).join('\r\n'), 'text/csv;charset=utf-8', `Tugas CTS ${ymd(new Date())}.csv`);
+      triggerToast(L(`${rows.length} tugas diekspor (buka dengan Excel atau Google Sheets)`, `${rows.length} tasks exported (open in Excel or Google Sheets)`));
+    }
+    let CAL_DRAG = null;
+    function calDrop(e, day) {
+      e.preventDefault(); const f = CAL_DRAG && findTaskById(CAL_DRAG); CAL_DRAG = null; if (!f) return;
+      const old = new Date(f.act.deadlineISO), d = parseYMD(day); d.setHours(old.getHours(), old.getMinutes(), 0, 0); if (ymd(old) === day) return;
+      pushUndo(L('pindah deadline', 'move deadline')); f.act.deadlineISO = d.toISOString(); if (parseYMD(f.act.startDate) > startOfDay(d)) f.act.startDate = ymd(d);
+      playAppleSound('done'); notifySync(); renderAllViews(); triggerToast(L(`Deadline → ${fmtDay(d)}`, `Deadline → ${fmtDay(d)}`), true);
+    }
+    function renderCalView() {
+      const today = startOfDay(new Date()), start = addDays(today, -((today.getDay() + 6) % 7) + TV.off * 28), days = Array.from({ length: 28 }, (_, i) => addDays(start, i)), by = {};
+      tvTasks().forEach(([a, p]) => { (by[ymd(a.deadlineISO)] = by[ymd(a.deadlineISO)] || []).push([a, p]); });
+      const gh = {}; // tugas berulang yang belum dibuat ditampilkan sebagai garis putus-putus
+      APP_STATE.recurring.forEach(r => { const p = projectById(r.projectId); if (!r.active || !p || (TV.client !== 'ALL' && p.id !== TV.client) || (TV.mine && r.pic !== meName())) return; days.forEach(d => { if (d < today) return; const wd = ((d.getDay() + 6) % 7) + 1; if (r.freq === 'weekly' ? wd !== r.weekday : r.freq === 'daily' ? wd > 5 : d.getDate() !== r.monthDay) return; const k = ymd(d); if ((r.generated || []).includes(k)) return; (gh[k] = gh[k] || []).push([r, p]); }); });
+      const wd = Array.from({ length: 7 }, (_, i) => days[i].toLocaleDateString(locale(), { weekday: 'short' })), mode = hubCfg().calGuests, dm = (d) => d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
+      $('view-cal').innerHTML = `<div class="n-bar"><b class="n-range">${escAttr(dm(days[0]))} ${L('sampai', 'to')} ${escAttr(dm(days[27]))}</b><button class="n-ib" onclick="TV.off--; renderAllViews()" aria-label="${L('Sebelumnya', 'Previous')}">‹</button><button class="n-ib" onclick="TV.off++; renderAllViews()" aria-label="${L('Berikutnya', 'Next')}">›</button>${TV.off ? `<button class="n-btn" onclick="TV.off=0; renderAllViews()">${L('Hari ini', 'Today')}</button>` : ''}<span class="n-dim n-hide-m">${L('Geser tugas ke tanggal lain untuk mengubah deadline.', 'Drag a task to another date to change its deadline.')}</span></div>
+        <div class="n-calwrap"><div class="n-cal">${wd.map(d => `<div class="n-cal-h">${escAttr(d)}</div>`).join('')}${days.map(d => { const k = ymd(d), list = (by[k] || []).sort((x, y) => x[0].deadlineISO.localeCompare(y[0].deadlineISO)), g = gh[k] || []; return `<div class="n-cal-d ${k === ymd(today) ? 'today' : ''} ${d < today ? 'past' : ''}" ondragover="event.preventDefault()" ondrop="calDrop(event,'${k}')"><span class="n-cal-n">${d.getDate() === 1 ? escAttr(d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' })) : d.getDate()}</span>${list.slice(0, 4).map(([a, p]) => `<button class="n-ev ${chipCls(a)} ${isLate(a) ? 'bad' : ''} ${a.done ? 'done' : ''}" draggable="true" ondragstart="CAL_DRAG='${a.id}'" onclick="openTask('${a.id}')" title="${escAttr(a.text + ' · ' + p.clientName + ' · ' + a.pic)}"><b>${escAttr(a.text)}</b><small>${escAttr(firstName(a.pic))} · ${escAttr(p.clientName)}</small></button>`).join('')}${list.length > 4 ? `<button class="n-link" onclick="tvSet({done:true}); switchTab('table')">+${list.length - 4} ${L('lagi', 'more')}</button>` : ''}${g.slice(0, 2).map(([r, p]) => `<button class="n-ev ghost" onclick="openRecurringModal('${p.id}')" title="${escAttr(recurLabel(r))}"><b>${escAttr(r.title)}</b><small>${L('Berulang', 'Repeats')} · ${escAttr(firstName(r.pic))}</small></button>`).join('')}</div>`; }).join('')}</div></div>
+        <section class="n-card n-gcal"><div>${nIco('cal', 22)}</div><div class="n-row-m"><b>${L('Deadline di Google Calendar masing-masing', 'Deadlines in each person\'s Google Calendar')}</b><small>${mode === 'off' ? L('Belum aktif. Kalau dinyalakan admin, setiap tugas muncul di kalender PIC-nya dan ikut berubah dalam satu jam.', 'Off. Once an admin turns it on, each task shows in its PIC\'s calendar and updates within an hour.') : L('Aktif. Setiap tugas muncul di kalender PIC-nya dan ikut berubah dalam satu jam.', 'On. Each task shows in its PIC\'s calendar and updates within an hour.')}</small></div>${isAdmin() ? `<button class="n-btn" onclick="switchTab('auto')">${L('Atur', 'Set up')}</button>` : ''}</section>`;
+    }
+
+    // ---------- Tugas baru dari kalimat / suara ----------
+    const NUM_ID = { satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10, sebelas: 11, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+    const RE_ESC = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function parseSmart(raw, voice) {
+      let s = ' ' + String(raw || '').replace(/\s+/g, ' ').trim() + ' ', client = null, pic = null, rep = null; const today = startOfDay(new Date());
+      s = s.replace(/\b(jam|pukul|at)\s+dua belas\b/gi, '$1 12').replace(new RegExp(`\\b(jam|pukul|at|tanggal|tgl)\\s+(${Object.keys(NUM_ID).join('|')})\\b`, 'gi'), (m, a, b) => `${a} ${NUM_ID[b.toLowerCase()]}`);
+      s = s.replace(/\bat\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?=[\s,.])/gi, (m, h, mi, ap) => { h = +h; if (ap && /pm/i.test(ap) && h < 12) h += 12; if (ap && /am/i.test(ap) && h === 12) h = 0; return ` jam ${h}:${mi || '00'}`; });
+      // klien: #nama, atau nama brand disebut di kalimat
+      const cl = APP_STATE.projects.map(p => ({ p, n: p.clientName.toLowerCase(), w: p.clientName.toLowerCase().split(/\s+/)[0] }));
+      s = s.replace(/\s#([\w-]+)/g, (m, t) => { const q = t.toLowerCase().replace(/-/g, ' '), c = cl.find(x => x.n.replace(/\s/g, '') === q.replace(/\s/g, '')) || cl.find(x => x.w === q) || cl.find(x => x.n.replace(/\s/g, '').startsWith(q.replace(/\s/g, ''))) || cl.find(x => x.n.split(/\s+/).some(w => w.length > 3 && w.startsWith(q))); if (!c || client) return m; client = c.p; return ' '; });
+      if (!client) for (const x of cl.slice().sort((a, b) => b.n.length - a.n.length)) {
+        const dup = cl.filter(y => y.w === x.w).length > 1, pat = x.w.length > 3 && !dup && !/^(demo|toko|klinik|the)$/.test(x.w) ? `(?:${RE_ESC(x.n)}|${RE_ESC(x.w)})` : RE_ESC(x.n);
+        const re = new RegExp(`\\s(?:(?:untuk|buat|klien|sama|dari|for)\\s+)?${pat}(?=[\\s,.!])`, 'i'); if (re.test(s)) { client = x.p; if (!voice || /\s(untuk|buat|klien|for)\s/i.test((re.exec(s) || [''])[0])) s = s.replace(re, ' '); break; }
+      }
+      // orang: @nama, atau nama depan disebut di kalimat
+      s = s.replace(/\s@([\w.'-]+)/g, (m, t) => { const x = qaMatchMember(t); if (!x) return m; pic = pic || x.name; return ' '; });
+      if (!pic) for (const m of teamActive()) { const f = firstName(m.name); if (f.length < 3) continue; const re = new RegExp(`\\s(?:(?:tolong|minta|oleh|pic|assign|please)\\s+)?${RE_ESC(f)}(?:\\s+tolong)?(?=[\\s,.!])`, voice ? 'i' : ''); if (re.test(s)) { pic = m.name; s = s.replace(re, ' '); break; } }
+      // pengulangan
+      const days = Object.keys(QA_DAYS).concat('minggu').join('|');
+      s = s.replace(/\s(?:setiap|tiap|every)\s+(?:hari kerja|workday|weekday|hari|day)(?=[\s,.])/i, (m) => { rep = { freq: 'daily' }; return ' '; });
+      if (!rep) s = s.replace(new RegExp(`\\s(?:setiap|tiap|every)\\s+(?:hari\\s+)?(${days})(?=[\\s,.])`, 'i'), (m, d) => { const n = QA_DAYS[d.toLowerCase()]; rep = { freq: 'weekly', weekday: n === undefined || n === 0 ? 7 : n }; return ' '; });
+      if (!rep) s = s.replace(/\s(?:setiap|tiap)\s+(?:bulan\s+)?(?:tanggal|tgl\.?)\s*(\d{1,2})(?:\s+(?:tiap|setiap)\s+bulan)?(?=[\s,.])|\severy month on the (\d{1,2})(?:st|nd|rd|th)?(?=[\s,.])/i, (m, a, b) => { rep = { freq: 'monthly', monthDay: Math.min(28, Math.max(1, +(a || b))) }; return ' '; });
+      if (!rep) s = s.replace(/\s(?:setiap|tiap|every)\s+(?:bulan|month)(?=[\s,.])/i, () => { rep = { freq: 'monthly', monthDay: Math.min(28, new Date().getDate()) }; return ' '; });
+      s = s.replace(/\s(?:sebelum|paling lambat|maksimal|deadline(?:nya)?|by|before|on)\s+(?=(?:hari ini|besok|lusa|tgl|tanggal|jam|pukul|today|tomorrow|\d|senin|selasa|rabu|kamis|jum|sabtu|minggu|mon|tue|wed|thu|fri|sat|sun))/gi, ' ');
+      if (voice) s = s.replace(/[.,!?]/g, ' ');
+      const q = parseQuickAdd(s.replace(/,/g, ' '));
+      let title = q.title.replace(/^(?:(?:tolong|terus|lalu|oh ya|oh iya|tadi|jadi|dan|juga|and|please|then|minta)\s+)+/i, '').replace(/\s+(?:sebelum|untuk|buat|ke|sama|di|pada|by|for|at|on|to|before)$/i, '').replace(/\s{2,}/g, ' ').trim();
+      title = title.charAt(0).toUpperCase() + title.slice(1);
+      let due = q.deadline;
+      if (rep) { const t = q.time || [17, 0]; rep.dueTime = `${pad2(t[0])}:${pad2(t[1])}`; due = null; for (let i = 0; i < 40 && !due; i++) { const d = addDays(today, i), wd = ((d.getDay() + 6) % 7) + 1; if (rep.freq === 'weekly' ? wd === rep.weekday : rep.freq === 'daily' ? wd < 6 : d.getDate() === rep.monthDay) { d.setHours(t[0], t[1], 0, 0); if (d > new Date()) due = d; } } }
+      return { title, client, pic, rep, deadline: due, explicit: q.explicitDate || !!rep, dept: q.dept, duration: q.duration, cmd: q.cmd };
+    }
+    const QT = { text: '', voice: false, rec: null, on: false, heard: '', list: [], t0: 0, over: {} };
+    function openQuickTask(text, voice) {
+      if (!APP_STATE.projects.length) { triggerToast(L('Buat klien dulu, lalu tugasnya', 'Create a client first, then its tasks')); openNewClientModal(); return; }
+      Object.assign(QT, { text: text || '', voice: !!voice, heard: '', list: [], over: {}, on: false }); hidePopMenu(); qtRender();
+      if (voice) qtRecord();
+    }
+    function qtDefClient() { if (['client', 'garansi', 'laporan'].includes(APP_STATE.activeTab)) { const p = projectById(APP_STATE.channel); if (p) return p; } if (TV.client !== 'ALL' && projectById(TV.client)) return projectById(TV.client); return APP_STATE.projects.length === 1 ? APP_STATE.projects[0] : null; }
+    function qtParsed() {
+      const q = parseSmart(QT.text), o = QT.over, p = (o.client && projectById(o.client)) || q.client || qtDefClient(), dept = q.dept || suggestDept(q.title);
+      if (o.due) q.deadline = new Date(o.due);
+      return Object.assign(q, { p, dept, who: o.pic || q.pic || (p ? suggestPic(dept, p) : ''), autoPic: !(o.pic || q.pic), autoClient: !(o.client || q.client) });
+    }
+    function qtFieldsHTML() {
+      const q = qtParsed(), ok = !!QT.text.trim();
+      return `<div class="n-qt-prev ${ok ? '' : 'off'}"><small>${L('Tugas yang akan dibuat', 'Task to be created')}</small><b class="n-qt-title">${escAttr(q.title || L('Tulis kalimatnya di atas', 'Write the sentence above'))}</b>
+        <div class="n-qt-grid"><label><span>${L('Klien', 'Client')}</span><select id="qt-client" onchange="QT.over.client=this.value; qtPrev()"><option value="">${L('Pilih klien', 'Pick a client')}</option>${projectOptions(q.p ? q.p.id : '')}</select></label>
+        <label><span>${L('Penanggung jawab', 'Owner')}${q.autoPic && q.who ? ` <i>${L('usulan', 'suggested')}</i>` : ''}</span><select id="qt-pic" onchange="QT.over.pic=this.value; qtPrev()">${picOptions(q.who)}</select></label>
+        <label><span>Deadline${q.explicit || QT.over.due ? '' : ` <i>${L('usulan', 'suggested')}</i>`}</span><input type="datetime-local" id="qt-due" value="${escAttr(toLocalInput(q.deadline))}" ${q.rep ? 'disabled' : ''} onchange="QT.over.due=fromLocalInput(this.value); qtPrev()"></label>
+        <label><span>${L('Pengulangan', 'Repeats')}</span><output>${q.rep ? escAttr(recurLabel(Object.assign({ weekday: 1, monthDay: 1 }, q.rep))) : L('Tidak berulang', 'Does not repeat')}</output></label></div></div>`;
+    }
+    function qtPrev() { const e = $('qt-fields'); if (e) e.innerHTML = qtFieldsHTML(); const b = $('qt-save'); if (b) b.disabled = !QT.text.trim(); }
+    function qtRender() {
+      const ex = [[L('Kirim laporan setiap Jumat 16:00', 'Send report every Friday 16:00')], [L('Revisi caption besok jam 3 sore', 'Fix caption tomorrow at 3 pm')], [L('Cek stok toko setiap tanggal 1', 'Check stock every month on the 1st')]];
+      const sup = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      const body = QT.voice ? `
+        ${sup ? '' : `<div class="n-note warn">${L('Browser ini tidak mendukung suara. Pakai Chrome atau Edge, atau ketik saja.', 'This browser does not support voice. Use Chrome or Edge, or just type.')}</div>`}
+        <div class="n-rec"><button class="n-recbtn ${QT.on ? 'on' : ''}" onclick="${QT.on ? 'qtStop()' : 'qtRecord()'}" ${sup ? '' : 'disabled'} aria-label="${QT.on ? L('Berhenti', 'Stop') : L('Mulai bicara', 'Start speaking')}">${nIco('mic', 26)}</button><div><b>${QT.on ? L('Mendengarkan…', 'Listening…') : QT.heard ? L('Selesai mendengarkan', 'Done listening') : L('Tekan lalu bicara', 'Press and speak')}</b><small>${L('Bisa beberapa tugas sekaligus. Beri jeda atau bilang "terus" di antara tugas.', 'Several tasks at once is fine. Pause or say "then" between them.')}</small></div></div>
+        <label class="n-f"><span>${L('Yang terdengar (bisa diperbaiki)', 'What was heard (you can fix it)')}</span><textarea id="qt-heard" rows="3" oninput="QT.heard=this.value; qtSplit(); qtList()">${escAttr(QT.heard)}</textarea></label><div id="qt-list"></div>`
+        : `<label class="n-f"><span class="n-sr">${L('Tulis tugas', 'Write the task')}</span><textarea id="qt-text" class="big" rows="2" placeholder="${escAttr(L('Mis. Kirim laporan setiap Jumat jam 16:00 #Lumina @Budi', 'E.g. Send report every Friday at 16:00 #Lumina @Budi'))}" oninput="QT.text=this.value; qtPrev()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); qtSave();}">${escAttr(QT.text)}</textarea></label>
+        <div class="n-chips"><span>${L('Coba:', 'Try:')}</span>${ex.map(([e]) => `<button onclick="QT.text=this.textContent; QT.over={}; $('qt-text').value=QT.text; qtPrev()">${escAttr(e)}</button>`).join('')}</div>
+        <div id="qt-fields">${qtFieldsHTML()}</div>
+        <p class="n-dim"><b>#</b> ${L('untuk klien,', 'for the client,')} <b>@</b> ${L('untuk orang. Tanggal, jam, dan pengulangan cukup ditulis biasa.', 'for a person. Dates, times and repeats are read from normal words.')}</p>`;
+      openDynModal(`<div class="sheet-header"><span class="sheet-title">${L('Tugas baru', 'New task')}</span><div class="n-seg"><button class="${QT.voice ? '' : 'on'}" onclick="qtStop(true); QT.voice=false; qtRender()">${L('Ketik', 'Type')}</button><button class="${QT.voice ? 'on' : ''}" onclick="QT.voice=true; qtRender()">${L('Bicara', 'Speak')}</button></div><button class="apple-pill-btn" onclick="closeDynModal()" aria-label="${L('Tutup', 'Close')}">✕</button></div>
+        <div class="sheet-body n-form">${body}</div><div class="sheet-footer"><button class="n-link" style="margin-right:auto" onclick="closeDynModal(true); openSheetModal(${Math.max(0, projectIndexById((qtDefClient() || {}).id))})">${L('Isi formulir lengkap', 'Use the full form')}</button><button class="n-btn" onclick="closeDynModal()">${L('Batal', 'Cancel')}</button><button class="n-btn pri" id="qt-save" onclick="qtSave()" ${QT.voice ? (QT.list.length ? '' : 'disabled') : (QT.text.trim() ? '' : 'disabled')}>${QT.voice ? L(`Simpan ${QT.list.length || ''} tugas`, `Save ${QT.list.length || ''} tasks`) : L('Simpan tugas', 'Save task')}</button></div>`, { onClose: () => qtStop(true) });
+      if (QT.voice) qtList(); else setTimeout(() => { const t = $('qt-text'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30);
+    }
+    function qtRecord() {
+      const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) { qtRender(); return; }
+      const rec = new R(); QT.rec = rec; rec.lang = APP_STATE.lang === 'id' ? 'id-ID' : 'en-US'; rec.continuous = true; rec.interimResults = true; const base = QT.heard ? QT.heard.trim() + '. ' : ''; let fin = '';
+      rec.onresult = (e) => { let mid = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript.trim(); if (e.results[i].isFinal) fin += t.replace(/[.]*$/, '') + '. '; else mid += t + ' '; } QT.heard = (base + fin + mid).trim(); const h = $('qt-heard'); if (h) h.value = QT.heard; qtSplit(); qtList(); };
+      rec.onerror = (e) => { QT.on = false; triggerToast(e.error === 'not-allowed' ? L('Izinkan mikrofon di browser dulu', 'Allow the microphone in your browser first') : e.error === 'no-speech' ? L('Tidak ada suara terdengar', 'No speech heard') : L('Suara gagal dibaca: ', 'Voice failed: ') + e.error); };
+      rec.onend = () => { if (QT.rec === rec) { QT.on = false; QT.rec = null; if ($('dyn-modal').classList.contains('active') && QT.voice) qtRender(); } };
+      try { rec.start(); QT.on = true; } catch (e) { QT.on = false; } qtRender();
+    }
+    function qtStop(kill) { const r = QT.rec; if (r) { if (kill) QT.rec = null; try { r.stop(); } catch (e) {} } QT.on = false; }
+    function qtSplit() {
+      let ctx = null;
+      QT.list = QT.heard.split(/[.!?\n]+|,?\s+(?:terus|lalu|kemudian|habis itu|setelah itu|and then|then)\s+/i).map(x => x.trim()).filter(Boolean).map(x => {
+        const q = parseSmart(x, true); if (q.client) ctx = q.client; q.p = q.client || ctx || qtDefClient() || null; return q;
+      }).filter(q => q.title.split(' ').length > 1 && !/^(?:tadi\s+)?(?:habis|selesai|barusan|just had|abis)\b/i.test(q.title));
+      QT.list.forEach(q => { q.dept = q.dept || suggestDept(q.title); q.who = q.pic || (q.p ? suggestPic(q.dept, q.p) : teamNames()[0]); });
+    }
+    function qtList() {
+      const e = $('qt-list'); if (!e) return;
+      e.innerHTML = QT.list.length ? `<small>${L(`${QT.list.length} tugas terbaca`, `${QT.list.length} tasks found`)}</small>` + QT.list.map((q, i) => `<div class="n-vt"><input value="${escAttr(q.title)}" aria-label="${L('Judul tugas', 'Task title')}" oninput="QT.list[${i}].title=this.value"><div class="n-vt-r"><select onchange="QT.list[${i}].p=projectById(this.value)" aria-label="${L('Klien', 'Client')}"><option value="">${L('Pilih klien', 'Pick a client')}</option>${projectOptions(q.p ? q.p.id : '')}</select><select onchange="QT.list[${i}].who=this.value" aria-label="PIC">${picOptions(q.who)}</select>${q.rep ? `<span class="n-pill info">${escAttr(recurLabel(Object.assign({ weekday: 1, monthDay: 1 }, q.rep)))}</span>` : `<input type="datetime-local" value="${escAttr(toLocalInput(q.deadline))}" onchange="QT.list[${i}].deadline=new Date(this.value)" aria-label="Deadline">`}<button class="n-link" onclick="QT.list.splice(${i},1); qtList()">${L('Buang', 'Remove')}</button></div></div>`).join('') : '';
+      const b = $('qt-save'); if (b) { b.disabled = !QT.list.length; b.textContent = L(`Simpan ${QT.list.length || ''} tugas`, `Save ${QT.list.length || ''} tasks`).replace('  ', ' '); }
+    }
+    function makeTask(q) { // dipakai kotak ketik, suara, dan kotak cepat di halaman klien
+      const p = q.p, dept = APP_STATE.settings.departments[q.dept] ? q.dept : deptKeys()[0], dur = q.duration ? parseDurationSpec(q.duration).cleanText : '2 jam';
+      if (q.rep) {
+        const r = Object.assign({ id: uid('rec'), projectId: p.id, title: q.title, dept, pic: q.who, duration: dur, weekday: 1, monthDay: 1, dueTime: '17:00', leadDays: { daily: 0, weekly: 6, monthly: 7 }[q.rep.freq], checklist: [], active: true, generated: [] }, q.rep);
+        APP_STATE.recurring.push(r); generateRecurringTasks(true); return null;
+      }
+      const dl = q.deadline || addDays(new Date(), 1), act = { id: uid('act'), text: q.title, notes: '', duration: dur, startDate: startOfDay(new Date()) > startOfDay(dl) ? ymd(dl) : ymd(new Date()), deadlineISO: new Date(dl).toISOString(), pic: q.who, department: dept, done: false, status: 'backlog', blocked: false, adFreq: null, trackedSeconds: 0, subtasks: [], completedAt: null, createdAt: new Date().toISOString() };
+      p.actions.push(act); return act;
+    }
+    function qtSave() {
+      const list = QT.voice ? QT.list.filter(q => q.title.trim()) : [qtParsed()];
+      if (!list.length || !list[0].title) { triggerToast(L('Tulis tugasnya dulu', 'Write the task first')); return; }
+      if (!QT.voice && list[0].cmd === 'feedback') { closeDynModal(true); openFeedbackFor((list[0].p || {}).id); return; }
+      if (list.some(q => !q.p)) { triggerToast(L('Pilih kliennya dulu', 'Pick the client first')); const s = $('qt-client'); if (s) s.focus(); return; }
+      pushUndo(L('tambah tugas', 'add tasks')); list.forEach(makeTask);
+      closeDynModal(true); playAppleSound('done'); notifySync(); renderAllViews();
+      triggerToast(list.length > 1 ? L(`${list.length} tugas dibuat`, `${list.length} tasks created`) : list[0].rep ? L(`Tugas berulang dibuat untuk ${firstName(list[0].who)}`, `Repeating task created for ${firstName(list[0].who)}`) : L(`Tugas untuk ${firstName(list[0].who)} · ${dueText(list[0].deadline)}`, `Task for ${firstName(list[0].who)} · ${dueText(list[0].deadline)}`), true);
+    }
+
+    // =====================================================================
+    // v38 — detail tugas (persetujuan, diskusi, riwayat), kotak masuk
+    // =====================================================================
+    const TD = { draft: {}, ask: null, note: '', sub: null, subNote: '', subUrl: '' };
+    function richText(t) { return escAttr(t).replace(/(^|\s)@([\w.'-]+)/g, (m, a, n) => qaMatchMember(n) ? `${a}<b class="n-at">@${n}</b>` : m).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+    function mentionsOf(t) { return [...new Set([...String(t).matchAll(/(?:^|\s)@([\w.'-]+)/g)].map(m => (qaMatchMember(m[1]) || {}).name).filter(Boolean))]; }
+    function msgHTML(c) { const cl = c.via === 'client'; return `<div class="n-msg">${cl ? `<span class="n-av" style="width:28px;height:28px;background:#0f766e">${escAttr(initialsOf(c.by))}</span>` : nAv(c.by)}<div><p><b>${escAttr(cl ? c.by : firstName(c.by))}</b> <small>${escAttr(agoText(c.at))}</small></p><div class="n-msg-t">${richText(c.text)}</div></div></div>`; }
+    function rerenderTask() { renderAllViews(); if (APP_STATE.activePeek) renderSidePeekContent(); }
+    function sendComment(id) {
+      const t = (TD.draft[id] || '').trim(); if (!t) return;
+      addComment(id, 'msg', t, { ment: mentionsOf(t) }); TD.draft[id] = ''; playAppleSound('pop'); notifySync();
+      if (document.activeElement) document.activeElement.blur(); rerenderTask(); const i = $('td-in'); if (i) i.focus();
+    }
+    function mentionPick(id, name) { TD.draft[id] = (TD.draft[id] || '').replace(/@([\w.'-]*)$/, '@' + name + ' '); const i = $('td-in'); if (i) { i.value = TD.draft[id]; i.focus(); } $('td-ment').innerHTML = ''; }
+    function mentionType(id, v) {
+      TD.draft[id] = v; const m = /(?:^|\s)@([\w.'-]*)$/.exec(v), b = $('td-ment'); if (!b) return;
+      b.innerHTML = m ? teamActive().filter(x => x.name !== meName() && x.name.toLowerCase().includes(m[1].toLowerCase())).slice(0, 6).map(x => `<button onmousedown="event.preventDefault(); mentionPick('${id}', this.dataset.n)" data-n="${escAttr(firstName(x.name))}">${nAv(x.name, 20)}${escAttr(x.name)}</button>`).join('') : '';
+    }
+    function approveTask(id) {
+      const f = findTaskById(id); if (!f) return; if (!canApprove(f.proj)) { triggerToast(L('Hanya lead, admin, atau klien yang bisa menyetujui', 'Only the lead, an admin or the client can approve')); return; }
+      pushUndo(L('setujui tugas', 'approve task')); setTaskStatus(f.act, 'done'); playAppleSound('done'); notifySync(); rerenderTask(); triggerToast(L('Disetujui. Tugas masuk Selesai', 'Approved. Task moved to Done'), true);
+    }
+    function reviseTask(id) {
+      const f = findTaskById(id), note = TD.note.trim(); if (!f) return; if (!note) { triggerToast(L('Tulis dulu apa yang perlu diubah', 'Write what needs to change first')); return; }
+      addComment(id, 'revise', note, { v: taskVersion(id) || 1, ment: mentionsOf(note) }); setTaskStatus(f.act, 'in_progress'); TD.ask = null; TD.note = ''; notifySync(); rerenderTask();
+      triggerToast(L(`Revisi diminta. ${firstName(f.act.pic)} dapat notifikasi`, `Changes requested. ${firstName(f.act.pic)} is notified`));
+    }
+    function submitTask(id) {
+      const f = findTaskById(id); if (!f) return; SUBMIT_INFO = { text: TD.subNote.trim(), url: safeUrl(TD.subUrl.trim()) || '' };
+      f.act.blocked = false; setTaskStatus(f.act, 'review'); SUBMIT_INFO = null; Object.assign(TD, { sub: null, subNote: '', subUrl: '' }); playAppleSound('done'); notifySync(); rerenderTask();
+      triggerToast(L(`Versi ${taskVersion(id)} dikirim ke ${firstName(f.proj.lead)}`, `Version ${taskVersion(id)} sent to ${firstName(f.proj.lead)}`));
+    }
+    async function clientLink(id, how) {
+      const f = findTaskById(id); if (!f) return; if (!isLoggedIn()) { triggerToast(L('Masuk dulu supaya link bisa dibuka klien', 'Sign in first so the client can open the link')); return; }
+      const w = how === 'wa' ? window.open('', '_blank') : null; if (!f.act.apprKey) f.act.apprKey = randomKey(22); saveNow(); await syncPush();
+      const link = `${CLIENT_PAGE}#t=${id}&k=${f.act.apprKey}`, p = f.proj, msg = `Halo ${p.clientContact || 'Kak'}, *${f.act.text}* sudah siap dicek.\n\nLihat dan setujui di sini (tanpa login):\n${link}`;
+      if (SYNC.error) triggerToast(L('Belum terkirim ke server, coba lagi sebentar', 'Not on the server yet, try again shortly'));
+      if (how === 'wa') { const u = `https://wa.me/${normalizeWA(p.clientWA)}?text=${encodeURIComponent(msg)}`; if (w) w.location = u; else openWA(p.clientWA, msg); } else if (how === 'open') window.open(link, '_blank'); else copyText(link);
+    }
+    function clientDoneMsg(a, p) { return `Halo ${p.clientContact || 'Kak'}, *${a.text}* sudah selesai. Terima kasih! 🙏`; }
+    function sendClientDone(id) { const f = findTaskById(id); if (!f) return; if (!normalizeWA(f.proj.clientWA)) { triggerToast(L('Nomor WA klien belum diisi', "Client WA number isn't set")); editProjectLinks(f.pIdx); return; } openWA(f.proj.clientWA, clientDoneMsg(f.act, f.proj)); f.act.cuAt = new Date().toISOString(); notifySync(); rerenderTask(); }
+    function approvalBox(f) {
+      const a = f.act, p = f.proj, id = a.id, v = taskVersion(id) || 1, can = canApprove(p), sub = taskLog(id).filter(c => c.type === 'submit').pop() || {};
+      const file = sub.url ? `<a class="n-file" href="${escAttr(sub.url)}" target="_blank" rel="noopener">${nIco('link', 15)}${L('Buka file versi ', 'Open file, version ')}${v}</a>` : '';
+      if (a.status === 'review') return `<section class="n-box warn"><b>${L(`Versi ${v} menunggu persetujuan`, `Version ${v} is waiting for approval`)}</b>${sub.text ? `<p>${richText(sub.text)}</p>` : ''}${file}
+        ${TD.ask === id ? `<textarea id="td-rev" rows="3" placeholder="${L('Apa yang perlu diubah?', 'What needs to change?')}" oninput="TD.note=this.value">${escAttr(TD.note)}</textarea><div class="n-btns"><button class="n-btn pri" onclick="reviseTask('${id}')">${L('Kirim revisi', 'Send changes')}</button><button class="n-btn" onclick="TD.ask=null; renderSidePeekContent()">${L('Batal', 'Cancel')}</button></div>`
+        : can ? `<div class="n-btns"><button class="n-btn pri" onclick="approveTask('${id}')">${L('Setujui', 'Approve')}</button><button class="n-btn" onclick="TD.ask='${id}'; renderSidePeekContent(); $('td-rev').focus()">${L('Minta revisi', 'Ask for changes')}</button></div>` : `<p class="n-dim">${L(`${escAttr(firstName(p.lead))} (lead) atau klien yang menyetujui.`, `${escAttr(firstName(p.lead))} (lead) or the client approves.`)}</p>`}
+        <div class="n-cl"><span>${L('Minta klien menyetujui lewat link, tanpa login:', 'Let the client approve by link, no login:')}</span><button class="n-link" onclick="clientLink('${id}')">${L('Salin link', 'Copy link')}</button><button class="n-link" onclick="clientLink('${id}','wa')">${L('Kirim WA', 'Send on WA')}</button><button class="n-link" onclick="clientLink('${id}','open')">${L('Lihat', 'View')}</button></div></section>`;
+      if (a.done) return `<section class="n-box ok"><b>✓ ${L('Selesai', 'Done')}${a.completedAt ? ' · ' + escAttr(agoText(a.completedAt)) : ''}</b>${can ? `<div class="n-btns"><button class="n-btn" onclick="sendClientDone('${id}')">${a.cuAt ? L('Kabari klien lagi', 'Update the client again') : L('Kabari klien lewat WA', 'Update the client on WA')}</button></div>` : ''}</section>`;
+      const d = lastDecision(id), rev = d && d.type === 'revise' && a.status === 'in_progress' ? `<p><b>${L('Revisi dari', 'Changes from')} ${escAttr(firstName(d.by))}:</b> ${richText(d.text)}</p>` : '';
+      return `<section class="n-box">${rev}${TD.sub === id ? `<label class="n-f"><span>${L('Link hasil (opsional)', 'Link to the work (optional)')}</span><input value="${escAttr(TD.subUrl)}" placeholder="https://drive.google.com/…" oninput="TD.subUrl=this.value"></label><label class="n-f"><span>${L('Catatan (opsional)', 'Note (optional)')}</span><textarea rows="2" oninput="TD.subNote=this.value">${escAttr(TD.subNote)}</textarea></label><div class="n-btns"><button class="n-btn pri" onclick="submitTask('${id}')">${L('Kirim', 'Send')}</button><button class="n-btn" onclick="TD.sub=null; renderSidePeekContent()">${L('Batal', 'Cancel')}</button></div>`
+        : `<div class="n-btns">${a.status === 'backlog' ? `<button class="n-btn pri" onclick="updateTaskStatusSelect(${f.pIdx}, ${f.aIdx}, 'in_progress')">${L('Mulai kerjakan', 'Start working')}</button>` : ''}<button class="n-btn ${a.status === 'backlog' ? '' : 'pri'}" onclick="TD.sub='${id}'; renderSidePeekContent()">${L('Kirim untuk direview', 'Send for review')}</button></div>`}</section>`;
+    }
+    function historyHTML(id) {
+      const log = taskLog(id).slice().reverse(); if (!log.length) return '';
+      const lab = { submit: [L('dikirim', 'sent'), 'info'], approve: [L('disetujui', 'approved'), 'ok'], revise: [L('diminta revisi', 'needs changes'), 'warn'] };
+      return `<section><h3>${L('Riwayat revisi', 'Revision history')}</h3><ol class="n-hist">${log.map(c => `<li class="${(lab[c.type] || ['', ''])[1]}"><b>${L('Versi', 'Version')} ${c.v || 1} ${(lab[c.type] || [c.type])[0]}</b>${c.text ? `<span>${richText(c.text)}</span>` : ''}${c.url ? `<a href="${escAttr(c.url)}" target="_blank" rel="noopener">${L('Buka file', 'Open file')}</a>` : ''}<small>${escAttr(c.via === 'client' ? c.by + ' (' + L('klien', 'client') + ')' : c.by)} · ${escAttr(agoText(c.at))}</small></li>`).join('')}</ol></section>`;
+    }
+    const _renderSidePeek = renderSidePeekContent; renderSidePeekContent = function () {
+      if (!APP_STATE.activePeek) return;
+      const f = findTaskById(APP_STATE.activePeek.taskId); if (!f) { closeSidePeek(true); return; }
+      const { pIdx, aIdx, act: a, proj: p } = f, id = a.id, host = $('drawer-body-content'), top = host.parentNode.scrollTop, more = !!(host.querySelector('.n-more') || {}).open;
+      _renderSidePeek(); // rincian lama (timer, SLA, checklist) tetap ada, dilipat di bawah
+      const old = document.createElement('div'); old.className = 'n-old'; while (host.firstChild) old.appendChild(host.firstChild);
+      const chk = [...old.children].find(e => e.querySelector('.subtask-list-wrap')); if (old.firstElementChild) old.firstElementChild.remove(); const call = old.querySelector('.notion-callout-box'); if (call) call.remove();
+      setText('drawer-client-tag', p.clientName);
+      const msgs = commentsOf(id).filter(c => c.type === 'msg');
+      host.innerHTML = `<div class="n-td"><input class="n-td-title" value="${escAttr(a.text)}" aria-label="${L('Judul tugas', 'Task title')}" oninput="updateTaskText(${pIdx}, ${aIdx}, this.value)">
+        <div class="n-td-chips">${nPill(cardChip(a), chipCls(a))}${nPill(isLate(a) ? lateText(a) : dueText(a.deadlineISO), dueCls(a))}${a.recurringId ? nPill(L('Berulang', 'Repeats'), '') : ''}${a.feedbackId ? nPill(L('Dari feedback klien', 'From client feedback'), '') : ''}</div>
+        ${approvalBox(f)}
+        <div class="n-td-props"><label><span>Status</span><select onchange="updateTaskStatusSelect(${pIdx}, ${aIdx}, this.value)">${KANBAN_STATUSES.map(s => `<option value="${s.id}" ${a.status === s.id ? 'selected' : ''}>${escAttr(statusTitle(s.id))}</option>`).join('')}</select></label>
+          <label><span>PIC</span><select onchange="updateTaskPic(${pIdx}, ${aIdx}, this.value)">${picOptions(a.pic)}</select></label>
+          <label><span>Deadline</span><input type="datetime-local" value="${escAttr(toLocalInput(a.deadlineISO))}" onchange="updateTaskDeadline(${pIdx}, ${aIdx}, this.value)"></label>
+          <label><span>${L('Terblokir?', 'Blocked?')}</span><button class="n-btn ${a.blocked ? 'bad' : ''}" onclick="toggleBlocker(${pIdx}, ${aIdx})">${a.blocked ? L('Ya, lepas', 'Yes, clear') : L('Tidak, tandai', 'No, flag it')}</button></label></div>
+        <label class="n-f"><span>${L('Catatan', 'Notes')}</span><textarea rows="2" oninput="updateTaskNotes(${pIdx}, ${aIdx}, this.value)">${escAttr(a.notes)}</textarea></label>
+        <div id="td-chk"></div>
+        <section><h3>${L('Diskusi', 'Discussion')} ${msgs.length ? `<small>${L(`${msgs.length} komentar`, `${msgs.length} comments`)}</small>` : ''}</h3>${msgs.map(msgHTML).join('') || `<p class="n-dim">${L('Belum ada komentar.', 'No comments yet.')}</p>`}
+          <div class="n-compose"><div id="td-ment" class="n-ment"></div><textarea id="td-in" rows="2" placeholder="${L('Tulis komentar. Ketik @ untuk menyebut orang', 'Write a comment. Type @ to mention someone')}" oninput="mentionType('${id}', this.value)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); sendComment('${id}');}">${escAttr(TD.draft[id] || '')}</textarea><button class="n-btn pri" onclick="sendComment('${id}')">${L('Kirim', 'Send')}</button></div></section>
+        ${historyHTML(id)}
+        <details class="n-more" ${more ? 'open' : ''}><summary>${L('Rincian lain: timer, estimasi, bagian, Google Calendar, hapus', 'More: timer, estimate, department, Google Calendar, delete')}</summary></details></div>`;
+      if (chk) $('td-chk').appendChild(chk);
+      host.querySelector('.n-more').appendChild(old);
+      host.parentNode.scrollTop = top;
+    };
+
+    // ---------- Kotak masuk (dihitung dari data, status dibaca disimpan di browser ini) ----------
+    const IB = { tab: 'all', cur: null }; let IB_READ = safeParse(lsGet('agency_inbox_v38'), null) || { all: Date.now() - 2 * DAY_MS, ids: {} };
+    function ibSave() { const k = Object.keys(IB_READ.ids); if (k.length > 400) k.sort((a, b) => IB_READ.ids[a] - IB_READ.ids[b]).slice(0, 200).forEach(x => delete IB_READ.ids[x]); lsSet('agency_inbox_v38', JSON.stringify(IB_READ)); }
+    function inboxItems() {
+      const me = meName(), out = [], since = Date.now() - 14 * DAY_MS, now = Date.now(); if (!me) return out;
+      const put = (id, k, at, by, text, a, p, x) => { const t = typeof at === 'number' ? at : Date.parse(at); if (t > since || k === 'ok') out.push(Object.assign({ id, k, at: t, by, text, a, p, need: k === 'ok' }, x)); };
+      const byTask = {}; APP_STATE.comments.forEach(c => { (byTask[c.taskId] = byTask[c.taskId] || []).push(c); });
+      const ask = hubCfg().rules.some(r => r.on && r.when === 'done' && r.to === 'client' && r.mode === 'ask');
+      eachTask((a, p) => {
+        const cs = byTask[a.id] || [], mine = a.pic === me, lead = p.lead === me, inTalk = cs.some(c => c.by === me && c.type === 'msg');
+        if (a.status === 'review' && lead && !mine) { const s = cs.filter(c => c.type === 'submit').pop(); put('ok-' + a.id + '-' + ((s || {}).v || 1), 'ok', s ? s.at : a.createdAt || now, (s || {}).by || a.pic, L(`${firstName((s || {}).by || a.pic)} minta persetujuanmu untuk versi ${(s || {}).v || 1}`, `${firstName((s || {}).by || a.pic)} asks you to approve version ${(s || {}).v || 1}`), a, p); }
+        cs.forEach(c => {
+          if (c.by === me && c.via !== 'client') return; const n = c.via === 'client' ? c.by : firstName(c.by);
+          if ((c.ment || []).includes(me)) put(c.id, 'at', c.at, c.by, L(`${n} menyebut kamu: "${shortText(c.text, 70)}"`, `${n} mentioned you: "${shortText(c.text, 70)}"`), a, p);
+          else if (c.type === 'msg' && (mine || lead || inTalk)) put(c.id, 'msg', c.at, c.by, L(`${n}: "${shortText(c.text, 80)}"`, `${n}: "${shortText(c.text, 80)}"`), a, p);
+          else if (c.type === 'revise' && (mine || lead)) put(c.id, 'rv', c.at, c.by, L(`${n} minta revisi: "${shortText(c.text, 60)}"`, `${n} asked for changes: "${shortText(c.text, 60)}"`), a, p);
+          else if (c.type === 'approve' && (mine || (lead && c.via === 'client'))) put(c.id, 'ap', c.at, c.by, L(`${n} menyetujui versi ${c.v || 1}`, `${n} approved version ${c.v || 1}`), a, p);
+        });
+        if (a.done) { if (lead && ask && !a.cuAt && a.completedAt && now - Date.parse(a.completedAt) < 3 * DAY_MS) put('cu-' + a.id, 'cu', a.completedAt, '', L('Selesai. Kabari klien?', 'Done. Update the client?'), a, p); return; }
+        if (mine && a.asgAt && a.asgBy && a.asgBy !== me && !a.recurringId) put('as-' + a.id + '-' + a.asgAt, 'as', a.asgAt, a.asgBy, L(`${firstName(a.asgBy)} memberimu tugas`, `${firstName(a.asgBy)} gave you a task`), a, p);
+        if (mine && isToday(a.deadlineISO)) { const d = startOfDay(new Date()); d.setHours(7); put('du-' + a.id + '-' + ymd(d), 'du', Math.min(now, d.getTime()), '', L(`Jatuh tempo ${dueText(a.deadlineISO).toLowerCase()}`, `Due ${dueText(a.deadlineISO).toLowerCase()}`), a, p); }
+        else if ((mine || lead) && isLate(a)) put('ov-' + a.id + '-' + ymd(a.deadlineISO), 'ov', a.deadlineISO, '', L(`Lewat deadline (${firstName(a.pic)})`, `Past its deadline (${firstName(a.pic)})`), a, p);
+        if (a.blocked && (lead || isAdmin()) && a.blockedAt && now - Date.parse(a.blockedAt) > DAY_MS) put('bl-' + a.id + '-' + a.blockedAt, 'bl', Date.parse(a.blockedAt) + DAY_MS, '', L('Terblokir lebih dari 24 jam', 'Blocked for more than 24 hours'), a, p);
+      });
+      APP_STATE.feedback.forEach(fb => { const p = projectById(fb.projectId); if (p && p.lead === me) put('fb-' + fb.id, 'fb', fb.createdAt, '', fb.taskIds.length ? L(`Feedback ${p.clientName} sudah jadi ${fb.taskIds.length} tugas`, `${p.clientName} feedback became ${fb.taskIds.length} tasks`) : L(`Feedback baru dari ${p.clientName}`, `New feedback from ${p.clientName}`), null, p, { fb }); });
+      out.forEach(n => { n.un = !(IB_READ.ids[n.id] || n.at <= IB_READ.all) || (n.need && !IB_READ.ids[n.id]); });
+      return out.sort((x, y) => y.at - x.at);
+    }
+    function inboxUnread() { return inboxItems().filter(n => n.un).length; }
+    function ibOpen(id) { IB.cur = id; IB_READ.ids[id] = Date.now(); ibSave(); renderAllViews(); const d = $('ib-detail'); if (d && isMobile()) d.scrollIntoView({ block: 'start' }); }
+    function ibReadAll() { inboxItems().forEach(n => { IB_READ.ids[n.id] = Date.now(); }); IB_READ.all = Date.now(); ibSave(); renderAllViews(); }
+    function renderInbox() {
+      const all = inboxItems(), pass = (n) => IB.tab === 'all' || (IB.tab === 'new' && (n.un || n.id === IB.cur)) || (IB.tab === 'at' && n.k === 'at') || (IB.tab === 'ok' && n.need), list = all.filter(pass), un = all.filter(n => n.un).length, need = all.filter(n => n.need).length;
+      const cur = list.find(n => n.id === IB.cur) || (isMobile() ? null : list[0]) || null, tabs = [['all', L('Semua', 'All')], ['new', L('Belum dibaca', 'Unread') + (un ? ` (${un})` : '')], ['at', L('Menyebut saya', 'Mentions')], ['ok', L('Perlu persetujuan', 'Needs approval') + (need ? ` (${need})` : '')], ['team', L('Aktivitas tim', 'Team activity')]];
+      const el = $('view-inbox'); let main;
+      if (IB.tab === 'team') main = `<div class="n-card" style="padding:16px">${feedHTML(buildActivity(null, 30), { showClient: true, empty: L('Belum ada aktivitas.', 'No activity yet.') })}</div>`;
+      else {
+        let det = `<div class="n-empty"><span>${L('Pilih notifikasi untuk melihat isinya.', 'Pick a notification to see it.')}</span></div>`;
+        if (cur && cur.a) { const id = cur.a.id, msgs = commentsOf(id).filter(c => c.type === 'msg').slice(-6);
+          det = `<header class="n-ibh"><div><h2>${escAttr(cur.a.text)}</h2><p>${escAttr(cur.p.clientName)} · ${escAttr(firstName(cur.a.pic))} · ${escAttr(isLate(cur.a) ? lateText(cur.a) : dueText(cur.a.deadlineISO))}</p></div><button class="n-btn" onclick="openTask('${id}')">${L('Buka tugas', 'Open task')}</button></header>
+            ${cur.a.status === 'review' && canApprove(cur.p) ? `<div class="n-box warn"><b>${L(`Versi ${taskVersion(id) || 1} menunggu persetujuanmu`, `Version ${taskVersion(id) || 1} is waiting for you`)}</b>${(() => { const s = taskLog(id).filter(c => c.type === 'submit').pop() || {}; return (s.text ? `<p>${richText(s.text)}</p>` : '') + (s.url ? `<a class="n-file" href="${escAttr(s.url)}" target="_blank" rel="noopener">${nIco('link', 15)}${L('Buka file', 'Open file')}</a>` : ''); })()}<div class="n-btns"><button class="n-btn pri" onclick="approveTask('${id}')">${L('Setujui', 'Approve')}</button><button class="n-btn" onclick="TD.ask='${id}'; openTask('${id}'); $('td-rev').focus()">${L('Minta revisi', 'Ask for changes')}</button></div></div>` : ''}
+            ${cur.k === 'cu' ? `<div class="n-box ok"><b>${L('Pesan untuk klien', 'Message for the client')}</b><p>${escAttr(clientDoneMsg(cur.a, cur.p))}</p><div class="n-btns"><button class="n-btn pri" onclick="sendClientDone('${id}')">${L('Kirim lewat WA', 'Send on WA')}</button><button class="n-btn" onclick="findTaskById('${id}').act.cuAt='-'; notifySync(); renderAllViews()">${L('Tidak perlu', 'Not needed')}</button></div></div>` : ''}
+            ${msgs.map(msgHTML).join('') || `<p class="n-dim">${L('Belum ada komentar di tugas ini.', 'No comments on this task yet.')}</p>`}
+            <div class="n-compose"><textarea rows="2" placeholder="${L('Balas di tugas ini', 'Reply on this task')}" oninput="TD.draft['${id}']=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); sendComment('${id}');}">${escAttr(TD.draft[id] || '')}</textarea><button class="n-btn pri" onclick="sendComment('${id}')">${L('Kirim', 'Send')}</button></div>`;
+        } else if (cur && cur.fb) det = `<header class="n-ibh"><div><h2>${L('Feedback', 'Feedback')} ${escAttr(cur.p.clientName)}</h2><p>${escAttr(fmtDay(cur.fb.date))}</p></div><button class="n-btn" onclick="openFeedbackFor('${cur.p.id}')">${L('Buka feedback', 'Open feedback')}</button></header><p style="white-space:pre-line">${escAttr(cur.fb.raw)}</p>`;
+        main = `<div class="n-ib-cols"><div class="n-card n-ib-list">${list.map(n => `<button class="n-ibi ${n === cur ? 'on' : ''} ${n.un ? 'un' : ''}" onclick="ibOpen('${escAttr(n.id)}')">${n.by && teamMember(n.by) ? nAv(n.by, 32) : `<span class="n-av sys" style="width:32px;height:32px">${nIco({ du: 'cal', ov: 'cal', fb: 'client', bl: 'bolt', cu: 'client' }[n.k] || 'bell', 16)}</span>`}<span class="n-row-m"><b>${escAttr(n.text)}</b><small>${n.a ? escAttr(n.a.text) + ' · ' : ''}${escAttr(n.p.clientName)} · ${escAttr(agoText(new Date(n.at)))}</small></span>${n.un ? `<i class="n-new" title="${L('Belum dibaca', 'Unread')}"></i>` : ''}</button>`).join('') || `<div class="n-empty"><b>${L('Kosong', 'Nothing here')}</b><span>${L('Tidak ada notifikasi di bagian ini.', 'No notifications in this tab.')}</span></div>`}</div><div class="n-card n-ib-det" id="ib-detail">${det}</div></div>`;
+      }
+      el.innerHTML = `<div class="n-title"><h1>${L('Kotak masuk', 'Inbox')}</h1>${un ? `<button class="n-btn" onclick="ibReadAll()">${L('Tandai semua dibaca', 'Mark all as read')}</button>` : ''}</div><div class="n-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${IB.tab === k}" class="${IB.tab === k ? 'on' : ''}" onclick="IB.tab='${k}'; IB.cur=null; renderAllViews()">${escAttr(l)}</button>`).join('')}</div>${main}`;
+    }
+
+    // =====================================================================
+    // v38 — Garansi KPI (berlaku di bulan ke-3), laporan klien, otomatisasi, klien baru
+    // =====================================================================
+    const FEE = { 20: 20e6, 30: 30e6 };
+    function gStart(c) { const s = (c.guarantee || {}).start; if (/^\d{4}-\d{2}$/.test(s || '')) return s; return Object.keys(c.periods || {}).sort()[0] || ymKey(); }
+    function gData(c) {
+      const g = c.guarantee || {}, start = gStart(c), nowYm = ymKey(), months = [0, 1, 2].map(i => shiftYM(start, i)), kpi = g.kpi;
+      if (!kpi || kpi === 'none' || !(g.target > 0)) return { none: true, tag: L('Belum diatur', 'Not set'), cls: '', sub: L('KPI garansi belum diatur', 'Guaranteed KPI not set'), months };
+      const ms = Array.isArray(g.ms) && g.ms.length === 2 ? g.ms : [0.7, 0.85].map(x => kpi === 'roas' ? Math.round(g.target * x * 10) / 10 : Math.round(g.target * x)), t = [ms[0], ms[1], g.target];
+      let at = months.indexOf(nowYm) + 1; const past = nowYm > months[2]; if (past) at = 3; if (nowYm < start) at = 0;
+      const lab = kpi === 'roas' ? 'ROAS' : kpi === 'omset' ? L('Omset', 'Revenue') : L('Konversi', 'Conversions'), M = months.map(ym => clientMetrics(c, ym)), prog = monthProgress(nowYm);
+      const val = (m) => !m || !(m.spend || m.rev || m.conv) ? null : kpi === 'roas' ? m.roas : kpi === 'omset' ? m.rev : m.conv, act = M.map(val);
+      const run = act.map((v, i) => v === null ? null : (kpi !== 'roas' && months[i] === nowYm && prog > 0 ? v / prog : v)); // bulan berjalan diproyeksikan ke akhir bulan
+      const known = run.map((v, i) => [v, i]).filter(x => x[0] !== null), est = [null, null, null];
+      if (known.length) { const last = known[known.length - 1], step = known.length > 1 ? (last[0] - known[0][0]) / (last[1] - known[0][1]) : 0; for (let i = last[1] + 1; i < 3; i++) est[i] = Math.max(0, last[0] + step * (i - last[1])); }
+      const i = Math.max(0, at - 1), cur = run[i], fin = run[2] !== null ? run[2] : est[2], F = (v) => fmtKpiVal(kpi, v);
+      let tag, cls, head, text; const dl = new Date(+months[2].slice(0, 4), +months[2].slice(5), 0), left = Math.round((startOfDay(dl) - startOfDay(new Date())) / DAY_MS);
+      if (at === 0) { tag = L('Belum mulai', 'Not started'); cls = ''; head = L('Belum mulai.', 'Not started yet.'); text = L(`Hitungan dimulai ${monthLabel(start)}.`, `Counting starts in ${monthLabel(start)}.`); }
+      else if (cur === null) { tag = L('Isi angka', 'Add numbers'); cls = ''; head = L('Angka bulan ini belum diisi.', "This month's numbers are missing."); text = L('Isi omset dan biaya iklan di Funnel supaya garansi bisa dipantau.', 'Fill in revenue and ad spend in Funnel so the guarantee can be tracked.'); }
+      else {
+        const r = cur / t[i]; cls = r >= 1 ? 'ok' : r >= 0.9 ? 'warn' : 'bad'; tag = r >= 1 ? L('Aman', 'On track') : r >= 0.9 ? L('Waspada', 'Watch') : L('Berisiko', 'At risk');
+        head = r >= 1 ? L('Sesuai jalur.', 'On track.') : r >= 0.9 ? L('Kurang sedikit lagi.', 'Almost there.') : L('Perlu tindakan sekarang.', 'Act now.');
+        const m = M[i]; if (r < 1 && kpi === 'roas' && m) text = L(`Dengan biaya iklan sekarang, butuh omset sekitar ${formatRupiahShort(Math.max(0, t[i] * m.spend - m.rev))} lagi supaya ROAS mencapai ${F(t[i])}.`, `At the current ad spend, about ${formatRupiahShort(Math.max(0, t[i] * m.spend - m.rev))} more revenue brings ROAS to ${F(t[i])}.`);
+        else if (r < 1) text = L(`Dengan laju sekarang, bulan ini sekitar ${F(cur)}, di bawah target ${F(t[i])}.`, `At this pace the month ends around ${F(cur)}, below the ${F(t[i])} target.`);
+        else text = at < 3 && fin !== null ? L(`Target bulan ini tercapai. Kalau trennya sama, bulan ke-3 sekitar ${F(fin)} dari target ${F(g.target)}.`, `This month's target is met. If the trend holds, month 3 is around ${F(fin)} against ${F(g.target)}.`) : L('Target bulan ini tercapai.', "This month's target is met.");
+      }
+      return { t, act, run, est, months, at, past, lab, F, tag, cls, head, text, M, sub: at ? L(`Bulan ${at} dari 3 · ${lab} ${cur === null ? '-' : F(act[i])} / ${F(t[i])}`, `Month ${at} of 3 · ${lab} ${cur === null ? '-' : F(act[i])} / ${F(t[i])}`) : L(`Mulai ${monthLabel(start)}`, `Starts ${monthLabel(start)}`), due: past ? L('Masa garansi sudah lewat', 'Guarantee period has ended') : L(`Jatuh tempo ${fmtDay(dl)}${left >= 0 ? `, ${left} hari lagi` : ''}`, `Due ${fmtDay(dl)}${left >= 0 ? `, ${left} days left` : ''}`) };
+    }
+    function gEdit(pid) {
+      const p = projectById(pid), c = getClientOfProject(p); if (!c) { createFunnelForProject(projectIndexById(pid)); return; }
+      const g = c.guarantee || {}, G = gData(c), raw = (v) => v === undefined || v === null ? '' : g.kpi === 'roas' ? String(v).replace('.', APP_STATE.lang === 'id' ? ',' : '.') : String(v);
+      openDynModal(`${dynHeader(L(`Garansi KPI: ${p.clientName}`, `KPI guarantee: ${p.clientName}`))}<div class="sheet-body n-form"><div class="n-grid2">
+        <label class="n-f"><span>${L('KPI yang digaransi', 'Guaranteed KPI')}</span><select id="ge-kpi">${Object.keys(KPI_TYPES).map(k => `<option value="${k}" ${g.kpi === k ? 'selected' : ''}>${escAttr(L(KPI_TYPES[k].id, KPI_TYPES[k].en))}</option>`).join('')}</select></label>
+        <label class="n-f"><span>${L('Bulan mulai kerja', 'First month')}</span><input type="month" id="ge-start" value="${gStart(c)}"></label></div><div class="n-grid3">
+        <label class="n-f"><span>${L('Target bulan 1', 'Month 1 target')}</span><input id="ge-1" value="${escAttr(raw((g.ms || (G.t || []))[0]))}"></label><label class="n-f"><span>${L('Target bulan 2', 'Month 2 target')}</span><input id="ge-2" value="${escAttr(raw((g.ms || (G.t || []))[1]))}"></label><label class="n-f"><span>${L('Garansi bulan 3', 'Month 3 guarantee')}</span><input id="ge-3" value="${escAttr(raw(g.target || ''))}" placeholder="2,5 / 45 jt"></label></div>
+        <label class="n-f"><span>${L('Fee CTS per bulan (untuk cek omset menutup iklan + fee)', 'CTS monthly fee (to check revenue covers ads + fee)')}</span><input id="ge-fee" value="${escAttr(formatRupiahShort(c.fee || 20e6))}"></label>
+        <p class="n-dim">${L('Target bulan 1 dan 2 boleh dikosongkan: dihitung 70% dan 85% dari garansi.', 'Leave months 1 and 2 empty to use 70% and 85% of the guarantee.')}</p></div>
+        <div class="sheet-footer"><button class="n-btn" onclick="closeDynModal()">${L('Batal', 'Cancel')}</button><button class="n-btn pri" onclick="gSave('${pid}')">${L('Simpan', 'Save')}</button></div>`);
+    }
+    function gNum(kpi, v) { v = String(v || '').trim(); if (!v) return 0; return kpi === 'roas' ? parseFloat(v.replace(/[^\d.,]/g, '').replace(',', '.')) || 0 : kpi === 'omset' ? parseNumericRupiah(v) : parseInt(v.replace(/\D/g, '')) || 0; }
+    function gSave(pid) {
+      const c = getClientOfProject(projectById(pid)), kpi = $('ge-kpi').value, t = gNum(kpi, $('ge-3').value), a = gNum(kpi, $('ge-1').value), b = gNum(kpi, $('ge-2').value);
+      if (kpi !== 'none' && !(t > 0)) { triggerToast(L('Isi target garansi bulan 3', 'Fill in the month 3 guarantee')); return; }
+      pushUndo(L('ubah garansi', 'change guarantee')); c.guarantee = Object.assign({ kpi, target: t }, $('ge-start').value ? { start: $('ge-start').value } : {}, a > 0 && b > 0 ? { ms: [a, b] } : {}); const fee = parseNumericRupiah($('ge-fee').value); if (fee > 0) c.fee = fee;
+      closeDynModal(true); notifySync(); renderAllViews(); triggerToast(L('Garansi disimpan', 'Guarantee saved'), true);
+    }
+    function renderGaransi() {
+      const el = $('view-garansi'), list = APP_STATE.projects.map(p => ({ p, c: getClientOfProject(p) })).filter(x => x.c); if (!list.length) { el.innerHTML = `<div class="n-title"><h1>${L('Garansi KPI', 'KPI guarantee')}</h1></div><div class="n-empty"><span>${L('Belum ada klien.', 'No clients yet.')}</span><button class="n-btn pri" onclick="openNewClientModal()">${L('Klien baru', 'New client')}</button></div>`; return; }
+      const cur = list.find(x => x.p.id === APP_STATE.channel) || list[0], G = gData(cur.c), p = cur.p, c = cur.c;
+      const max = G.none ? 1 : Math.max(...G.t, ...G.act.map(v => v || 0), ...G.est.map(v => v || 0)) * 1.12, px = (v) => Math.round((v || 0) / max * 190);
+      const bars = G.none ? '' : G.months.map((ym, i) => { const isE = G.act[i] === null && G.est[i] !== null, v = isE ? G.est[i] : G.act[i], now = ym === ymKey(), ok = G.run[i] !== null && G.run[i] >= G.t[i]; return `<div class="n-gb"><div class="n-gb-a"><div class="n-gb-b ${isE ? 'est' : now ? 'now' : ''}" style="height:${px(v)}px">${v ? `<b>${isE ? '± ' : ''}${escAttr(G.F(v))}</b>` : ''}</div><div class="n-gb-t" style="bottom:${px(G.t[i])}px"><span>${L('Target', 'Target')} ${escAttr(G.F(G.t[i]))}</span></div></div><b>${escAttr(monthLabel(ym))}</b><small>${G.act[i] === null ? (isE ? L('Perkiraan', 'Estimate') : L('Belum ada angka', 'No numbers')) : now ? L('Sampai hari ini', 'So far') : ok ? L('Tercapai', 'Met') : L('Terlewat', 'Missed')}</small></div>`; }).join('');
+      const m = !G.none && G.at ? G.M[G.at - 1] : null, fee = c.fee || 20e6, need = m ? m.spend + fee : 0, tasks = p.actions.filter(a => !a.done).sort((x, y) => (y.blocked - x.blocked) || Date.parse(x.deadlineISO) - Date.parse(y.deadlineISO)).slice(0, 6);
+      el.innerHTML = `<div class="n-title"><div><h1>${L('Garansi KPI', 'KPI guarantee')}</h1><p>${L('Berlaku di bulan ke-3. Bulan 1 dan 2 punya target antara.', 'Applies in month 3. Months 1 and 2 have stepping-stone targets.')}</p></div></div>
+        <div class="n-gcs">${list.map(x => { const g = gData(x.c); return `<button class="n-gc ${x === cur ? 'on' : ''}" onclick="APP_STATE.channel='${x.p.id}'; lsSet('agency_channel','${x.p.id}'); renderAllViews()"><span><b>${escAttr(x.p.clientName)}</b>${nPill(g.tag, g.cls)}</span><small>${escAttr(g.sub)}</small><span class="n-steps">${[1, 2, 3].map(n => `<i class="${n <= (g.at || 0) ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>
+        <div class="n-cols"><section class="n-card n-pad"><header><h2>${escAttr(p.clientName)}</h2><button class="n-btn" onclick="gEdit('${p.id}')">${L('Atur target', 'Set targets')}</button></header>
+          ${G.none ? `<div class="n-empty"><b>${L('KPI garansi belum diatur', 'Guaranteed KPI not set')}</b><span>${L('Pilih satu KPI dan targetnya supaya bisa dipantau.', 'Pick one KPI and its target to track it.')}</span><button class="n-btn pri" onclick="gEdit('${p.id}')">${L('Atur sekarang', 'Set it now')}</button></div>` : `<p class="n-dim">${L('Garansi:', 'Guarantee:')} ${escAttr(G.lab)} ${escAttr(G.F(G.t[2]))} ${L('di bulan ke-3', 'in month 3')} · ${escAttr(G.due)}</p><div class="n-box ${G.cls}"><b>${escAttr(G.head)}</b><p>${escAttr(G.text)}</p></div><div class="n-gbs" role="img" aria-label="${escAttr(G.months.map((ym, i) => `${monthLabel(ym)}: ${G.act[i] === null ? '-' : G.F(G.act[i])}, target ${G.F(G.t[i])}`).join('; '))}">${bars}</div>
+          ${m ? `<div class="n-cover ${m.rev >= need ? 'ok' : 'bad'}"><b>${m.rev >= need ? '✓ ' : ''}${L('Omset vs iklan + fee', 'Revenue vs ads + fee')}</b><span>${escAttr(formatRupiahShort(m.rev))} ${L('dari', 'of')} ${escAttr(formatRupiahShort(need))} (${L('iklan', 'ads')} ${escAttr(formatRupiahShort(m.spend))} + fee ${escAttr(formatRupiahShort(fee))})</span></div>` : ''}`}</section>
+          <section class="n-card"><header><h2>${L('Tugas yang mendorong KPI ini', 'Tasks moving this KPI')}</h2></header>${tasks.map(a => `<button class="n-row" onclick="openTask('${a.id}')"><span class="n-row-m"><b>${escAttr(a.text)}</b><small>${escAttr(firstName(a.pic))}</small></span>${nPill(isLate(a) ? lateText(a) : cardChip(a), isLate(a) ? 'bad' : chipCls(a))}</button>`).join('') || `<div class="n-empty sm"><span>${L('Tidak ada tugas aktif.', 'No open tasks.')}</span></div>`}
+          <div class="n-foot"><button class="n-btn pri" onclick="TV.client='${p.id}'; openQuickTask()">${nIco('plus')}${L('Tambah tugas perbaikan', 'Add a fix task')}</button><button class="n-btn" onclick="openLaporan('${p.id}')">${L('Buat laporan bulanan', 'Make monthly report')}</button><button class="n-btn" onclick="openChannel('${p.id}','funnel')">${L('Isi angka funnel', 'Enter funnel numbers')}</button></div></section></div>`;
+    }
+
+    // ---------- Laporan bulanan lewat link ----------
+    const RP = { pid: null, ym: ymKey(), done: true, next: true, memo: true, note: '', key: '' };
+    function openLaporan(pid, ym) { APP_STATE.channel = pid; lsSet('agency_channel', pid); const d = new Date(); RP.ym = ym || (d.getDate() <= 7 ? shiftYM(ymKey(), -1) : ymKey()); RP.key = ''; switchTab('laporan'); }
+    openMonthlyReport = (function (o) { return function (pid, ym) { if (ym === 'pdf') o(pid, RP.ym); else openLaporan(pid, ym); }; })(openMonthlyReport);
+    function rpId() { return `rep-${APP_STATE.channel}-${RP.ym}`; }
+    function rpData() {
+      const p = projectById(APP_STATE.channel), R = buildReport(p.id, RP.ym), { m, pm } = R, c = getClientOfProject(p), nextYm = shiftYM(RP.ym, 1), ml = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      const cmp = (a, b) => { if (!pm || !b) return ''; const d = Math.round((a / b - 1) * 100); return `${d > 0 ? 'naik' : d < 0 ? 'turun' : 'sama dengan'}${d ? ' ' + Math.abs(d) + '% dari' : ''} ${prevLabel(R)}`; }, dec = (n) => (Math.round(n * 100) / 100).toLocaleString('id-ID');
+      const g = c && c.guarantee && c.guarantee.kpi === 'roas' ? c.guarantee.target : 0, cur = RP.ym === ymKey();
+      return { client: p.clientName, agency: agencyName(), month: ml(RP.ym), next: ml(nextYm).split(' ')[0], asOf: cur ? `Angka sampai ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}` : `Angka satu bulan penuh`, lead: p.lead,
+        kpis: m && (m.rev || m.spend) ? [['Omset', formatRupiahShort(m.rev), cmp(m.rev, (pm || {}).rev)], ['Biaya iklan', formatRupiahShort(m.spend), cmp(m.spend, (pm || {}).spend)], ['ROAS', dec(m.roas), [pm && pm.roas ? `${prevLabel(R)} ${dec(pm.roas)}` : '', g ? `target ${dec(g)}` : ''].filter(Boolean).join(', ')]] : [],
+        done: RP.done ? R.doneTasks.map(a => a.text) : [], plan: RP.next ? R.nextTasks.map(a => a.text) : [], note: RP.memo ? RP.note : '' };
+    }
+    function reportCard(d) {
+      const ul = (t, l) => l.length ? `<h3>${escAttr(t)}</h3><ul>${l.map(x => `<li>${escAttr(x)}</li>`).join('')}</ul>` : '';
+      return `<div class="n-rep"><header><span class="n-logo">CTS</span><div><b>${escAttr(d.agency)}</b><small>${escAttr(d.asOf)}</small></div></header><h2>${escAttr(d.client)}, ${escAttr(d.month)}</h2>${d.kpis.length ? `<div class="n-rep-k">${d.kpis.map(k => `<div><span>${escAttr(k[0])}</span><b>${escAttr(k[1])}</b><small>${escAttr(k[2])}</small></div>`).join('')}</div>` : `<p class="n-dim">${L('Angka bulan ini belum diisi di Funnel, jadi tidak ditampilkan.', "This month's numbers are not filled in Funnel, so they are left out.")}</p>`}${d.note ? `<blockquote>${escAttr(d.note)}<cite>${escAttr(d.lead)}</cite></blockquote>` : ''}${ul('Yang sudah selesai', d.done)}${ul('Rencana ' + d.next, d.plan)}</div>`;
+    }
+    function rpPrev() { const e = $('rp-prev'); if (e) e.innerHTML = reportCard(rpData()); }
+    function renderLaporan() {
+      const el = $('view-laporan'), p = projectById(APP_STATE.channel) || APP_STATE.projects[0]; if (!p) { switchTab('beranda'); return; } APP_STATE.channel = p.id;
+      const id = rpId(), rec = APP_STATE.reports.find(r => r.id === id); if (RP.key !== id) { RP.key = id; RP.note = (rec && rec.data.note) || ''; }
+      const chk = (k, l) => `<label class="n-check"><input type="checkbox" ${RP[k] ? 'checked' : ''} onchange="RP['${k}']=this.checked; rpPrev()"> ${escAttr(l)}</label>`;
+      el.innerHTML = `<div class="n-title"><div><button class="n-link" onclick="openChannel('${p.id}')">← ${escAttr(p.clientName)}</button><h1>${L('Laporan', 'Report')} ${escAttr(monthLabel(RP.ym))}</h1></div><div class="n-btns"><button class="n-ib" onclick="RP.ym=shiftYM(RP.ym,-1); renderAllViews()" aria-label="${L('Bulan sebelumnya', 'Previous month')}">‹</button><button class="n-ib" onclick="RP.ym=shiftYM(RP.ym,1); renderAllViews()" aria-label="${L('Bulan berikutnya', 'Next month')}">›</button>${nPill(rec && rec.sentAt ? L('Terkirim ', 'Sent ') + agoText(rec.sentAt) : L('Draf, belum dikirim', 'Draft, not sent'), rec && rec.sentAt ? 'ok' : 'warn')}</div></div>
+        <div class="n-cols rp"><section class="n-card n-pad n-form"><p>${L('Laporan ini tersusun sendiri dari tugas yang selesai dan angka iklan. Periksa, tambahkan catatan, lalu kirim.', 'This report is built from finished tasks and ad numbers. Check it, add a note, then send.')}</p><fieldset><legend>${L('Yang ditampilkan', 'What to show')}</legend>${chk('done', L('Yang sudah selesai', 'Finished work'))}${chk('next', L('Rencana bulan depan', "Next month's plan"))}${chk('memo', L('Catatan dari lead', 'Note from the lead'))}</fieldset>
+          <label class="n-f"><span>${L('Catatan untuk klien', 'Note for the client')}</span><textarea rows="5" oninput="RP.note=this.value; rpPrev()" placeholder="${L('Mis. apa yang berhasil bulan ini dan fokus bulan depan', 'E.g. what worked this month and the focus for next month')}">${escAttr(RP.note)}</textarea></label>
+          <button class="n-btn pri" onclick="rpSend('wa')">${L('Kirim link lewat WA', 'Send link on WA')}</button><button class="n-btn" onclick="rpSend('copy')">${L('Salin link', 'Copy link')}</button><button class="n-btn" onclick="rpSend('open')">${L('Lihat seperti klien', 'View as the client')}</button><button class="n-link" onclick="openMonthlyReport('${p.id}','pdf')">${L('Versi lengkap untuk dicetak / PDF', 'Full version to print / PDF')}</button><p class="n-dim">${L('Klien membuka laporan lewat link, tanpa login. Isinya sesuai saat link dikirim.', 'The client opens it by link, no login. It shows the state when sent.')}</p></section>
+          <div id="rp-prev">${reportCard(rpData())}</div></div>`;
+    }
+    async function rpSend(how) {
+      const p = projectById(APP_STATE.channel), id = rpId(); if (!isLoggedIn()) { triggerToast(L('Masuk dulu supaya link bisa dibuka klien', 'Sign in first so the client can open the link')); return; }
+      if (how === 'wa' && !normalizeWA(p.clientWA)) { triggerToast(L('Nomor WA klien belum diisi', "Client WA number isn't set")); editProjectLinks(projectIndexById(p.id)); return; }
+      const w = how === 'copy' ? null : window.open('', '_blank'); let r = APP_STATE.reports.find(x => x.id === id); if (!r) { r = { id, projectId: p.id, ym: RP.ym, key: randomKey(22) }; APP_STATE.reports.push(r); }
+      r.data = rpData(); r.data.note = RP.memo ? RP.note : ''; r.by = meName(); if (how === 'wa') r.sentAt = new Date().toISOString(); saveNow(); await syncPush();
+      const link = `${CLIENT_PAGE}#r=${id}&k=${r.key}`; if (SYNC.error) triggerToast(L('Belum terkirim ke server, coba lagi sebentar', 'Not on the server yet, try again shortly'));
+      if (how === 'copy') copyText(link); else if (w) w.location = how === 'wa' ? `https://wa.me/${normalizeWA(p.clientWA)}?text=${encodeURIComponent(`Halo ${p.clientContact || 'Kak'}, ini laporan *${p.clientName}* bulan ${r.data.month}:\n${link}`)}` : link;
+      renderAllViews();
+    }
+
+    // ---------- Otomatisasi (admin) ----------
+    const AU = { cur: 0, w: 'late', to: 'pic' };
+    const AU_W = { review: ['Kalau tugas masuk Review', 'When a task enters Review'], blocked: ['Kalau tugas terblokir lebih dari 24 jam', 'When a task is blocked for over 24 hours'], done: ['Kalau tugas Selesai', 'When a task is Done'], late: ['Kalau deadline lewat 1 hari', 'When a deadline is 1 day past'], new: ['Kalau ada tugas baru', 'When a task is created'], revise: ['Kalau ada permintaan revisi', 'When changes are requested'] };
+    const AU_T = { pic: ['PIC', 'the PIC'], lead: ['lead klien', 'the client lead'], admin: ['admin', 'admins'], client: ['klien', 'the client'] };
+    const AU_MSG = { review: 'Halo {nama}, *{tugas}* ({klien}) versi {versi} sudah siap dicek.\n\nDikerjakan {pic}, deadline {deadline}.\nSetujui atau minta revisi: {link}', blocked: '⛔ *{tugas}* ({klien}) sudah terblokir lebih dari 24 jam.\nPIC: {pic}, deadline {deadline}.\n{link}', done: 'Halo {nama}, *{tugas}* sudah selesai. Terima kasih! 🙏', late: '⚠️ *{tugas}* ({klien}) sudah lewat deadline ({deadline}). PIC: {pic}.\nBisa selesai kapan? {link}', new: '🆕 Ada tugas baru untuk {pic}: *{tugas}* ({klien}), deadline {deadline}.\n{link}', revise: '✏️ {oleh} minta revisi untuk *{tugas}* ({klien}).\nCatatan: {catatan}\n{link}' };
+    function auRules(fn) { const r = clone(hubCfg().rules); fn(r); return cfgSave({ rules: r }); }
+    function auAdd() { auRules(r => { r.push({ id: 'r' + Date.now().toString(36), when: AU.w, to: AU.to, mode: AU.to === 'client' ? 'ask' : 'auto', on: true }); AU.cur = r.length - 1; }); }
+    function renderAuto() {
+      const el = $('view-auto'), cfg = hubCfg(), wa = SYNC.features && SYNC.features.wa, R = cfg.rules, cur = R[AU.cur] || R[0], sw = (on, act, lab) => `<button class="n-sw ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${escAttr(lab)}" onclick="${act}"><i></i></button>`;
+      const ex = (m) => m.replace(/\{(\w+)\}/g, (a, k) => ({ nama: 'Citra', tugas: 'Video produk', klien: 'Nama klien', pic: 'Dimas', versi: '2', deadline: 'Sab, 2 Jan 17.00', oleh: 'Klien', catatan: '…', link: 'https://…' }[k] || a));
+      el.innerHTML = `<div class="n-title"><div><p>${L('Pengaturan, khusus admin', 'Settings, admins only')}</p><h1>${L('Otomatisasi', 'Automations')}</h1></div></div>
+        ${wa ? '' : `<div class="n-note warn"><b>${L('WhatsApp belum tersambung, jadi belum ada pesan yang terkirim.', 'WhatsApp is not connected, so no messages are sent yet.')}</b> ${L('Sambungkan kirimi.id dulu di Pengaturan.', 'Connect kirimi.id in Settings first.')} <button class="n-link" onclick="openSettingsModal('backend')">${L('Buka pengaturan', 'Open settings')}</button></div>`}
+        <div class="n-cols"><div class="n-stack">${R.map((r, i) => `<section class="n-card n-pad n-rule ${r === cur ? 'on' : ''}"><div class="n-row-m"><b>${escAttr(L(...AU_W[r.when]))}</b><span>${r.to === 'client' && r.mode === 'ask' ? L('Lead diminta mengirim update ke klien', 'The lead is asked to update the client') : L('Kirim WA ke ', 'Send a WA to ') + escAttr(L(...AU_T[r.to]))}</span>
+            <div class="n-btns">${r.to === 'client' ? `<select aria-label="${L('Cara kirim', 'How to send')}" onchange="const v=this.value; auRules(r => { r[${i}].mode=v; })"><option value="ask" ${r.mode === 'ask' ? 'selected' : ''}>${L('Tanya lead dulu', 'Ask the lead first')}</option><option value="auto" ${r.mode === 'auto' ? 'selected' : ''}>${L('Langsung', 'Straight away')}</option></select>` : ''}<button class="n-link" onclick="AU.cur=${i}; renderAllViews()">${L('Lihat pesannya', 'See the message')}</button><button class="n-link" onclick="auRules(r => { r.splice(${i},1); AU.cur=0; })">${L('Hapus', 'Delete')}</button></div></div>${sw(r.on, `auRules(r => { r[${i}].on=${!r.on}; })`, L(...AU_W[r.when]))}</section>`).join('')}
+            <section class="n-card n-pad"><h2>${L('Aturan baru', 'New rule')}</h2><div class="n-btns"><select aria-label="${L('Kalau', 'When')}" onchange="AU.w=this.value">${Object.keys(AU_W).map(k => `<option value="${k}" ${AU.w === k ? 'selected' : ''}>${escAttr(L(...AU_W[k]))}</option>`).join('')}</select><select aria-label="${L('Kirim ke', 'Send to')}" onchange="AU.to=this.value">${Object.keys(AU_T).map(k => `<option value="${k}" ${AU.to === k ? 'selected' : ''}>${L('kirim WA ke ', 'send WA to ')}${escAttr(L(...AU_T[k]))}</option>`).join('')}</select><button class="n-btn pri" onclick="auAdd()">${L('Tambah aturan', 'Add rule')}</button></div></section></div>
+          <div class="n-stack">${cur ? `<section class="n-card n-pad"><h2>${L('Contoh pesan WA', 'WA message sample')}</h2><div class="n-wa">${escAttr(ex(cur.msg || AU_MSG[cur.when])).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div><label class="n-f"><span>${L('Ubah isi pesan', 'Edit the message')}</span><textarea id="au-msg" rows="5">${escAttr(cur.msg || AU_MSG[cur.when])}</textarea></label><p class="n-dim">{nama} {tugas} {klien} {pic} {deadline} {versi} {catatan} {link}</p><div class="n-btns"><button class="n-btn pri" onclick="{ const v=$('au-msg').value; auRules(r => { r[${R.indexOf(cur)}].msg=v; }).then(ok => ok && triggerToast(L('Pesan disimpan','Message saved'))); }">${L('Simpan pesan', 'Save message')}</button><button class="n-btn" onclick="auRules(r => { r[${R.indexOf(cur)}].msg=''; })">${L('Kembalikan', 'Reset')}</button></div></section>` : ''}
+            <section class="n-card n-pad n-rule"><div class="n-row-m"><b>${L('Selesai harus disetujui', 'Done needs approval')}</b><span>${L('Tugas dari anggota masuk Review dulu, lalu disetujui lead, admin, atau klien.', "Members' finished tasks go to Review, then the lead, an admin or the client approves.")}</span></div>${sw(cfg.appr, `cfgSave({ appr: ${!cfg.appr} })`, L('Selesai harus disetujui', 'Done needs approval'))}</section>
+            <section class="n-card n-pad"><h2>${L('Deadline ke Google Calendar anggota', "Deadlines in members' Google Calendar")}</h2><p class="n-dim">${L('Setiap tugas masuk ke kalender PIC lewat email di DATABASE TEAM CTS, tanpa email undangan. Diperbarui tiap jam.', 'Each task is added to the PIC\'s calendar using the email in DATABASE TEAM CTS, without invitation emails. Updated hourly.')}</p><select aria-label="${L('Kalender anggota', 'Member calendars')}" onchange="cfgSave({ calGuests: this.value })"><option value="off" ${cfg.calGuests === 'off' ? 'selected' : ''}>${L('Mati', 'Off')}</option><option value="pic" ${cfg.calGuests === 'pic' ? 'selected' : ''}>${L('Nyala, untuk PIC', 'On, for the PIC')}</option><option value="lead" ${cfg.calGuests === 'lead' ? 'selected' : ''}>${L('Nyala, untuk PIC dan lead klien', 'On, for the PIC and client lead')}</option></select></section></div></div>`;
+    }
+
+    // ---------- Klien baru: paket + tugas langsung terbagi sesuai peran ----------
+    const TPL_AREA = { ads: ['Iklan', 'Ads', 'performance', /ads|advert|iklan|performance|dm|media buyer/i], mp: ['Marketplace', 'Marketplace', 'performance', /market\s*place|e-?commerce|shopee|tiktok shop|toko|admin/i], ct: ['Konten', 'Content', 'creative', /content|konten|copy|social|sosmed|script|creative|kreatif/i], ph: ['Foto', 'Photo', 'creative', /photo|foto|video|editor|design|desain/i], kol: ['KOL', 'KOL', 'creative', /kol|influencer|affiliate/i] };
+    const TPL_DEFAULT = [['Kumpulkan akses akun iklan', 'ads', 1], ['Pasang pixel dan CAPI', 'ads', 3], ['Audit toko Shopee dan TikTok Shop', 'mp', 3], ['Rapikan judul dan foto produk', 'mp', 9], ['Rencana konten bulan pertama', 'ct', 4], ['Produksi konten minggu pertama', 'ct', 10], ['Brief dan jadwal sesi foto', 'ph', 2], ['Sesi foto produk', 'ph', 7], ['Campaign pertama tayang', 'ads', 11], ['Daftar pilihan KOL', 'kol', 8]].map(([t, a, d]) => ({ t, a, d }));
+    let NC = null;
+    function tplList() { const t = hubCfg().tpl; return Array.isArray(t) && t.length ? t : TPL_DEFAULT; }
+    function ncGuess(a) { const saved = (safeParse(lsGet('agency_tpl_roles'), {}) || {})[a], names = teamNames(); if (names.includes(saved)) return saved; const m = teamActive().find(x => TPL_AREA[a][3].test([x.role, x.pos].join(' '))); return m ? m.name : (names.includes(meName()) ? meName() : names[0]); }
+    function ncDue(d) { const x = parseYMD(NC.start); x.setDate(x.getDate() + d); if (x.getDay() === 0) x.setDate(x.getDate() + 1); if (x.getDay() === 6) x.setDate(x.getDate() + 2); x.setHours(17, 0, 0, 0); return x; }
+    function ncRows() { return tplList().filter(t => TPL_AREA[t.a] && (t.a !== 'kol' || NC.pkg === 30)); }
+    openNewClientModal = function () {
+      hidePopMenu(); const s = addDays(new Date(), 1); while (s.getDay() % 6 === 0) s.setDate(s.getDate() + 1);
+      NC = { name: '', pkg: 20, start: ymd(s), lead: teamNames().includes(meName()) ? meName() : teamNames()[0], kpi: 'roas', target: '', wa: '', off: {}, roles: { ads: ncGuess('ads'), mp: ncGuess('mp'), ct: ncGuess('ct'), ph: ncGuess('ph'), kol: ncGuess('kol') } }; ncRender();
+    };
+    function ncListHTML() {
+      const rows = ncRows(), on = rows.filter(r => !NC.off[r.t]), n = new Set(on.map(r => NC.roles[r.a])).size;
+      return `<div class="n-nch"><b>${L('Tugas yang langsung dibuat', 'Tasks created right away')}</b><span class="n-dim">${L(`${on.length} tugas untuk ${n} orang`, `${on.length} tasks for ${n} people`)}</span>${isAdmin() ? `<button class="n-link" onclick="tplEdit()">${L('Ubah template', 'Edit template')}</button>` : ''}</div>${rows.map((r, i) => `<label class="n-ncr ${NC.off[r.t] ? 'off' : ''}"><input type="checkbox" ${NC.off[r.t] ? '' : 'checked'} onchange="NC.off[ncRows()[${i}].t]=!this.checked; ncList()"><span>${escAttr(r.t)}</span>${nPill(L(...TPL_AREA[r.a]), '')}<span class="n-who">${nAv(NC.roles[r.a], 22)}${escAttr(firstName(NC.roles[r.a]))}</span><small>${escAttr(ncDue(r.d).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }))}</small></label>`).join('')}`;
+    }
+    function ncList() { const e = $('nc-list'); if (e) e.innerHTML = ncListHTML(); const b = $('nc-save'); if (b) b.textContent = ncBtn(); }
+    function ncBtn() { const n = ncRows().filter(r => !NC.off[r.t]).length; return L(`Buat klien dan ${n} tugas`, `Create client and ${n} tasks`); }
+    function ncRender() {
+      const role = (a) => `<label class="n-f"><span>${escAttr(L(...TPL_AREA[a]))}</span><select onchange="NC.roles['${a}']=this.value; ncList()">${picOptions(NC.roles[a])}</select></label>`, pk = (v, d) => `<button type="button" class="n-pk ${NC.pkg === v ? 'on' : ''}" aria-pressed="${NC.pkg === v}" onclick="NC.pkg=${v}; ncRender()"><b>Rp${v} ${L('jt per bulan', 'million a month')}</b><span>${d}</span></button>`;
+      openDynModal(`${dynHeader(L('Klien baru', 'New client'))}<div class="sheet-body n-form n-nc"><div class="n-stack"><label class="n-f"><span>${L('Nama brand', 'Brand name')}</span><input id="nc-name" value="${escAttr(NC.name)}" oninput="NC.name=this.value"></label>
+        <div class="n-f"><span>${L('Paket', 'Package')}</span><div class="n-grid2">${pk(20, L('Iklan, marketplace, konten, foto', 'Ads, marketplace, content, photo'))}${pk(30, L('Semua di atas, ditambah KOL', 'All of the above plus KOL'))}</div></div>
+        <div class="n-grid2"><label class="n-f"><span>${L('Mulai kerja', 'Start date')}</span><input type="date" value="${NC.start}" onchange="if(this.value){NC.start=this.value; ncList()}"></label><label class="n-f"><span>${L('Lead klien', 'Client lead')}</span><select onchange="NC.lead=this.value">${picOptions(NC.lead)}</select></label></div>
+        <div class="n-grid2"><label class="n-f"><span>${L('KPI garansi', 'Guaranteed KPI')}</span><select onchange="NC.kpi=this.value">${Object.keys(KPI_TYPES).map(k => `<option value="${k}" ${NC.kpi === k ? 'selected' : ''}>${escAttr(L(KPI_TYPES[k].id, KPI_TYPES[k].en))}</option>`).join('')}</select></label><label class="n-f"><span>${L('Target di bulan ke-3', 'Target in month 3')}</span><input value="${escAttr(NC.target)}" placeholder="2,5 / 45 jt" oninput="NC.target=this.value"></label></div>
+        <label class="n-f"><span>${L('Nomor WA klien (opsional)', 'Client WA number (optional)')}</span><input value="${escAttr(NC.wa)}" placeholder="0812…" inputmode="tel" oninput="NC.wa=this.value"></label>
+        <div class="n-f"><span>${L('Siapa mengerjakan apa', 'Who does what')}</span><div class="n-grid2">${role('ads')}${role('mp')}${role('ct')}${role('ph')}${NC.pkg === 30 ? role('kol') : ''}</div></div></div><div id="nc-list" class="n-nclist">${ncListHTML()}</div></div>
+        <div class="sheet-footer"><button class="n-btn" onclick="closeDynModal()">${L('Batal', 'Cancel')}</button><button class="n-btn pri" id="nc-save" onclick="ncSave()">${ncBtn()}</button></div>`, { wide: true });
+      if (!NC.name) setTimeout(() => $('nc-name') && $('nc-name').focus(), 40);
+    }
+    function ncSave() {
+      const name = NC.name.trim(); if (!name) { triggerToast(L('Isi nama brand dulu', 'Enter a brand name first')); $('nc-name').focus(); return; }
+      const pid = uid('proj'), cid = uid('cli'), hex = ['#2563eb', '#db2777', '#0d9488', '#d97706', '#7c3aed', '#16a34a', '#dc2626', '#0891b2'][APP_STATE.projects.length % 8], now = new Date().toISOString(), D = APP_STATE.settings.departments;
+      const actions = ncRows().filter(r => !NC.off[r.t]).map(r => { const dl = ncDue(r.d); return { id: uid('act'), text: r.t, notes: '', duration: '1 hari', startDate: ymd(addDays(dl, -2)) < NC.start ? NC.start : ymd(addDays(dl, -2)), deadlineISO: dl.toISOString(), pic: NC.roles[r.a], department: D[TPL_AREA[r.a][2]] ? TPL_AREA[r.a][2] : deptKeys()[0], done: false, status: 'backlog', blocked: false, adFreq: null, trackedSeconds: 0, subtasks: [], completedAt: null, createdAt: now }; });
+      pushUndo(L('klien baru', 'new client'));
+      APP_STATE.projects.push({ id: pid, clientId: cid, clientName: name, projectName: `Paket Rp${NC.pkg} jt`, description: '', lead: NC.lead, brandHex: hex, brandVoice: '', links: { sheets: '', forms: '', drive: '', adlib: '' }, isCollapsed: false, stepLabels: DEFAULT_STEP_LABELS.slice(), clientWA: NC.wa.trim(), actions });
+      APP_STATE.homeClients.push({ id: cid, projectId: pid, title: name, lead: NC.lead, beRoas: 2.5, simBoostPct: 20, funnelTitle: `Funnel ${name}`, isCollapsed: false, fee: FEE[NC.pkg], guarantee: { kpi: NC.kpi, target: gNum(NC.kpi, NC.target), start: NC.start.slice(0, 7) }, periods: {} });
+      lsSet('agency_tpl_roles', JSON.stringify(NC.roles)); migrateAll(); closeDynModal(true); playAppleSound('done'); notifySync(); openChannel(pid, 'tasks');
+      triggerToast(L(`${name} dibuat dengan ${actions.length} tugas`, `${name} created with ${actions.length} tasks`), true);
+    }
+    let TE = null;
+    function tplEdit() { TE = clone(tplList()); tplRender(); }
+    function tplRender() {
+      openDynModal(`${dynHeader(L('Template tugas klien baru', 'New client task template'))}<div class="sheet-body n-form"><p class="n-dim">${L('Dipakai semua orang saat membuat klien baru. Hari dihitung dari tanggal mulai kerja.', 'Used by everyone when creating a client. Days count from the start date.')}</p>${TE.map((r, i) => `<div class="n-te"><input value="${escAttr(r.t)}" aria-label="${L('Tugas', 'Task')}" oninput="TE[${i}].t=this.value"><select aria-label="${L('Bagian', 'Area')}" onchange="TE[${i}].a=this.value">${Object.keys(TPL_AREA).map(k => `<option value="${k}" ${r.a === k ? 'selected' : ''}>${escAttr(L(...TPL_AREA[k]))}</option>`).join('')}</select><label>${L('Hari ke-', 'Day ')}<input type="number" min="0" max="90" value="${r.d}" oninput="TE[${i}].d=+this.value"></label><button class="n-link" onclick="TE.splice(${i},1); tplRender()">${L('Hapus', 'Delete')}</button></div>`).join('')}<button class="n-btn" onclick="TE.push({t:'',a:'ads',d:7}); tplRender()">${nIco('plus')}${L('Tambah tugas', 'Add task')}</button></div>
+        <div class="sheet-footer"><button class="n-btn" onclick="NC ? ncRender() : closeDynModal()">${L('Batal', 'Cancel')}</button><button class="n-btn pri" onclick="cfgSave({ tpl: TE }).then(ok => { if (ok) { triggerToast(L('Template disimpan','Template saved')); NC ? ncRender() : closeDynModal(true); } })">${L('Simpan template', 'Save template')}</button></div>`, { wide: true });
+    }
+
+    // ---------- Halaman klien & tim ----------
+    const _renderChannelView = renderChannelView; renderChannelView = function () {
+      if (!['tasks', 'feedback', 'funnel', 'activity'].includes(APP_STATE.channelTab) || !lsGet('agency_v38_ch')) { APP_STATE.channelTab = 'tasks'; lsSet('agency_v38_ch', '1'); }
+      _renderChannelView(); const el = $('view-client'), p = projectById(APP_STATE.channel); if (!p) return;
+      const c = getClientOfProject(p), G = c ? gData(c) : null, head = document.createElement('div'); head.className = 'n-ch';
+      head.innerHTML = `<div class="n-pills" role="group" aria-label="${L('Pilih klien', 'Pick a client')}">${APP_STATE.projects.map(x => `<button class="${x.id === p.id ? 'on' : ''}" onclick="openChannel('${x.id}')"><span class="n-dot" style="background:${x.brandHex}"></span>${escAttr(channelName(x))}</button>`).join('')}<button class="add" onclick="openNewClientModal()">${nIco('plus', 15)}${L('Klien baru', 'New client')}</button></div>
+        ${G ? `<div class="n-card n-gline"><div class="n-row-m"><b>${G.none ? L('Garansi KPI belum diatur', 'KPI guarantee not set') : escAttr(G.head + ' ' + G.text)}</b><small>${G.none ? '' : escAttr(G.sub) + ' · '}Lead ${escAttr(firstName(p.lead))}</small></div>${nPill(G.tag, G.cls)}<button class="n-btn" onclick="switchTab('garansi')">${nIco('shield', 16)}${L('Pantau garansi', 'Track guarantee')}</button><button class="n-btn" onclick="openLaporan('${p.id}')">${nIco('doc', 16)}${L('Laporan bulanan', 'Monthly report')}</button></div>` : ''}`;
+      el.insertBefore(head, el.firstChild);
+    };
+    const _renderTeamView = renderTeamView; renderTeamView = function () {
+      _renderTeamView(); const el = $('view-team'), d = document.createElement('div'); d.className = 'n-stack n-team';
+      const open = {}; eachTask(a => { if (!a.done) open[a.pic] = (open[a.pic] || 0) + 1; });
+      const ppl = teamActive().map(m => { const s = teamLiveStatus(m); return { m, s, r: s ? (s.online ? 0 : 1) : 2 }; }).sort((a, b) => a.r - b.r);
+      d.innerHTML = `<div class="n-title"><div><h1>${L('Tim', 'Team')}</h1><p>${L(`${ppl.length} anggota`, `${ppl.length} members`)}${ppl.some(x => x.s) ? ` · ${ppl.filter(x => x.s && x.s.online).length} online` : ''}</p></div><div class="n-btns">${isAdmin() ? `<button class="n-btn" onclick="switchTab('auto')">${nIco('bolt', 16)}${L('Otomatisasi', 'Automations')}</button>` : ''}<button class="n-btn" onclick="openSettingsModal('team')">${nIco('gear', 16)}${isAdmin() ? L('Anggota & kode login', 'Members & login codes') : L('Daftar anggota', 'Member list')}</button></div></div>
+        <div class="n-ppl">${ppl.map(({ m, s }) => `<button class="n-card n-pp" onclick="TV.client='ALL'; TV.mine=false; APP_STATE.picFilter=this.dataset.n; switchTab('table')" data-n="${escAttr(m.name)}" title="${L('Lihat tugasnya', 'See their tasks')}"><span class="n-pp-a">${nAv(m.name, 36)}${s ? `<i style="${s.hollow ? `border-color:${s.color};background:var(--apple-card)` : `background:${s.color}`}"></i>` : ''}</span><span class="n-row-m"><b>${escAttr(m.name)}</b><small>${escAttr(s ? s.text : (m.role || m.pos || ''))}</small></span><span class="n-dim">${open[m.name] || 0}</span></button>`).join('')}</div>`;
+      el.insertBefore(d, el.firstChild);
+    };
+    Object.assign(VIEW_RENDERERS, { beranda: () => renderBeranda(), inbox: () => renderInbox(), garansi: () => renderGaransi(), laporan: () => renderLaporan(), auto: () => renderAuto(), table: () => renderTableView(), cal: () => renderCalView(), client: () => renderChannelView(), team: () => renderTeamView() });
+    openSheetModal = (function (o) { return function (i, st) { if (!APP_STATE.projects.length) { openNewClientModal(); return; } o(i, st); }; })(openSheetModal);
+    const _renderTimeline = VIEW_RENDERERS.timeline; VIEW_RENDERERS.timeline = () => {
+      _renderTimeline(); const v = $('view-timeline'); let h = $('sch-head'); if (!h) { h = document.createElement('div'); h.id = 'sch-head'; h.className = 'n-title'; v.insertBefore(h, v.firstChild); }
+      h.innerHTML = `<h1>Schedule</h1>`;
+    };
 
     // =====================================================================
     // BOOT
@@ -9928,7 +10783,8 @@
     setThemeMode(APP_STATE.isDark, true);
     maybeAutoSnapshot();
     generateRecurringTasks(true);
-    switchTab(APP_STATE.activeTab, true);
+    { const t = lsGet('agency_app_tab'); APP_STATE.activeTab = lsGet('agency_v38') && ALL_TABS.includes(t) && t !== 'overview' ? t : 'beranda'; lsSet('agency_v38', '1'); }
+    switchTab(APP_STATE.activeTab, true); openHashTask();
     updatePersistBadge(false);
     if (authSavedSession()) { initSync(); authUserChip(); } else showLoginGate(hubUrlFromHash() ? L('Kamu diundang ke workspace tim. Masuk dengan nama dan kode login dari admin.', 'You were invited to the team workspace. Sign in with your name and the login code from your admin.') : '');
     setInterval(() => { if (generateRecurringTasks(true)) safeRender(); }, 30 * 60 * 1000);
