@@ -2771,13 +2771,15 @@
     }
     function handleBadgeClick() { if ($('persist-badge').classList.contains('warn')) exportFullStateJSON(); }
 
+    const isOldSnap = (s) => !!s && /sebelum-login$/.test(s.date || ''); // data sebelum login yang belum diunggah ke tim: jangan pernah tergeser
+    function keepOldSnap(list, n) { const old = list.find(isOldSnap), out = list.slice(0, n); if (old && !out.includes(old)) out[n - 1] = old; return out; }
     function maybeAutoSnapshot() {
       if (document.body.classList.contains('locked')) return;
       const today = ymd(new Date());
       let snaps = safeParse(lsGet(SK.snaps), []) || [];
       if (snaps.length && snaps[0].date === today) return;
       snaps.unshift({ date: today, savedAt: new Date().toISOString(), data: exportPayload() });
-      snaps = snaps.slice(0, 3);
+      snaps = keepOldSnap(snaps, 3);
       if (!lsSet(SK.snaps, JSON.stringify(snaps))) lsSet(SK.snaps, JSON.stringify(snaps.slice(0, 1)));
     }
 
@@ -6372,6 +6374,7 @@
       SYNC.pushTimer = setTimeout(syncPush, 1200);
     }
     function syncColReady(col) { const need = { flows: 'flows', fitems: 'flows', files: 'files', comments: 'comments', reports: 'reports' }[col]; return !need || !!(SYNC.features && SYNC.features[need]); }
+    function isAutoBoard(col, id) { return col === 'flows' && (id === FL_ALL_ID || (id.startsWith('fl-live-') && !!projectById(id.slice(8)))); } // papan otomatis dibuat ulang sendiri; browser yang belum memuatnya tidak boleh menghapus milik tim
     async function syncPush() {
       if (!SYNC.enabled) return;
       if (SYNC.pushing) { SYNC.pendingPush = true; return; }
@@ -6381,7 +6384,7 @@
         const b = SYNC.base[col] || {}, l = flat[col];
         Object.keys(l).forEach(id => { if (b[id] !== l[id]) changes.push({ col, id, data: l[id] }); });
         if (!syncColReady(col)) return; // server belum diketahui mendukung koleksi ini: jangan dianggap terhapus
-        Object.keys(b).forEach(id => { if (!(id in l)) deletes.push({ col, id }); });
+        Object.keys(b).forEach(id => { if (!(id in l) && !isAutoBoard(col, id)) deletes.push({ col, id }); });
       });
       if (!changes.length && !deletes.length) return;
       SYNC.pushing = true; updatePersistBadge(true);
@@ -6433,7 +6436,7 @@
     function syncPendingCount() { // jumlah perubahan yang belum sampai ke Google Sheet
       if (!SYNC.enabled) return 0;
       const flat = flattenState(); let n = 0;
-      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); if (syncColReady(col)) Object.keys(b).forEach(id => { if (!(id in l)) n++; }); });
+      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); if (syncColReady(col)) Object.keys(b).forEach(id => { if (!(id in l) && !isAutoBoard(col, id)) n++; }); });
       return n;
     }
     async function initSync() {
@@ -6459,7 +6462,7 @@
     function saveSnapshotNow(label) {
       let snaps = safeParse(lsGet(SK.snaps), []) || [];
       snaps.unshift({ date: `${ymd(new Date())}-${label}`, savedAt: new Date().toISOString(), data: exportPayload() });
-      snaps = snaps.slice(0, 4);
+      snaps = keepOldSnap(snaps, 4);
       if (!lsSet(SK.snaps, JSON.stringify(snaps))) lsSet(SK.snaps, JSON.stringify(snaps.slice(0, 1)));
     }
     async function connectBackend() {
@@ -9661,9 +9664,11 @@
       const ok = await askConfirm({ title: L('Keluar dari workspace?', 'Sign out of the workspace?'), message: L('Data tim di browser ini dihapus (tetap aman di Google Sheet). Masuk lagi dengan nama dan kode login.', 'Team data is removed from this browser (it stays safe in Google Sheet). Sign in again with your name and login code.'), confirmText: L('Keluar', 'Sign out') });
       if (!ok) return;
       try { if (SYNC.enabled) { clearTimeout(SYNC.pushTimer); await syncPush(); } } catch (e) {}
-      const url = SYNC.url;
+      const url = SYNC.url, oldSnap = (safeParse(lsGet(SK.snaps), []) || []).find(isOldSnap);
       clearInterval(SYNC.pollTimer); clearInterval(TEAMNOW.timer);
       ['projects', 'clients', 'settings', 'status', 'feedback', 'content', 'recurring', 'flows', 'files', 'snaps', 'premig', 'backend', 'syncBase'].forEach(k => { if (SK[k]) lsDel(SK[k]); });
+      if (oldSnap) lsSet(SK.snaps, JSON.stringify([oldSnap]));
+      ['agency_hub_v38_comments', 'agency_hub_v38_reports'].forEach(lsDel);
       lsDel('agency_me'); if (url) lsSet(SK_HUB_URL, url);
       location.reload();
     }
