@@ -10233,7 +10233,7 @@
       const today = mine.filter(x => isToday(x[0].deadlineISO)), late = mine.filter(x => isLate(x[0]) && !isToday(x[0].deadlineISO)), rev = []; eachTask((a, p) => { if (a.status === 'review' && (all || p.lead === me || a.pic === me)) rev.push(a); });
       const greet = h < 11 ? L('Selamat pagi', 'Good morning') : h < 15 ? L('Selamat siang', 'Good afternoon') : h < 18 ? L('Selamat sore', 'Good afternoon') : L('Selamat malam', 'Good evening');
       const stat = (lab, n, cls, go) => `<button class="n-stat" onclick="${go}"><span>${escAttr(lab)}</span><b class="${n && cls ? cls : ''}">${n}</b></button>`;
-      const clients = APP_STATE.projects.filter(p => all || p.lead === me || p.actions.some(a => a.pic === me)).slice(0, 12);
+      const rel = APP_STATE.projects.filter(p => all || p.lead === me || p.actions.some(a => a.pic === me)), clients = (rel.length ? rel : APP_STATE.projects).slice(0, 12);
       el.innerHTML = `
         <div class="n-title"><div><h1>${greet}${me ? ', ' + escAttr(firstName(me)) : ''}</h1><p>${escAttr(new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))} · ${today.length ? (all ? L(`${today.length} tugas tim jatuh tempo hari ini`, `${today.length} team tasks due today`) : L(`kamu punya ${today.length} tugas untuk hari ini`, `you have ${today.length} tasks today`)) : L('tidak ada deadline hari ini', 'no deadlines today')}</p></div>
           <div class="n-seg" role="group"><button class="${all ? '' : 'on'}" onclick="setHomeScope('me')">${L('Saya', 'Me')}</button><button class="${all ? 'on' : ''}" onclick="setHomeScope('all')">${L('Semua tim', 'Whole team')}</button></div></div>
