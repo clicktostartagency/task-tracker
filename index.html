@@ -1566,6 +1566,7 @@
     @media (max-width:560px) { .n-gbs { gap:8px; } .n-grid3 { grid-template-columns:1fr; } .n-qt-grid, .n-td-props { grid-template-columns:1fr 1fr; } }
     @media print { .n-dock { display:none !important; } }
     @media (prefers-reduced-motion:reduce) { .n-recbtn.on { animation:none; } }
+    .lg-google { width:100%; min-height:44px; justify-content:center; margin-top:10px; font-size:14px; }
   </style>
 </head>
 <body>
@@ -9539,6 +9540,9 @@
     const SK_HUB_URL = 'agency_hub_url';
     // Alamat backend (Web App /exec) ditanam di sini supaya layar login cukup Nama + Kode. Alamat ini bukan rahasia: semua akses tetap butuh kode login.
     const HUB_URL = 'https://script.google.com/macros/s/AKfycbzDgxjiFEHVv5wXod7D5ZrntwM-gGeXdFBz7xRbILIF6gYmXdDbomPtseFgXtD5F-wOww/exec';
+    // Pintu admin: hanya bisa dibuka akun Google pemilik script (diperiksa Google, bukan oleh halaman ini)
+    const OWNER_URL = 'https://script.google.com/macros/s/AKfycbznBqDtIMhcflMf1f8XA0cByxRMzZIc1bZNj7ZMd_BTILI1lIms9MVSSsss3H4ouM7muw/exec';
+    function ownerLogin() { location.href = OWNER_URL + '?page=admin&n=' + encodeURIComponent((SYNC.me && SYNC.me.name) || lsGet('agency_me') || ''); }
     const hubFixed = () => /^https?:\/\/\S+$/.test(HUB_URL);
     function isLoggedIn() { return !!(SYNC.token && SYNC.me && !(SYNC.exp && SYNC.exp < Date.now())); }
     function isAdmin() { return isLoggedIn() && SYNC.me.role === 'admin'; }
@@ -9580,6 +9584,7 @@
           <label class="lg-field"><span>${L('Nama', 'Name')}</span><input id="lg-name" class="sheet-text-input" value="${escAttr(lastName)}" placeholder="${L('mis. Andi', 'e.g. Andi')}" autocomplete="username" autocapitalize="words"></label>
           <label class="lg-field"><span>${adminMode ? L('Kode tim (admin)', 'Team code (admin)') : L('Kode login', 'Login code')}</span><input id="lg-pass" class="sheet-text-input lg-code" type="password" placeholder="••••••••" autocomplete="current-password" autocapitalize="characters"></label>
           <button type="submit" class="apple-cta-btn lg-submit" ${AUTH.busy ? 'disabled' : ''}>${AUTH.busy ? L('Memeriksa…', 'Checking…') : L('Masuk', 'Sign in')}</button>
+          ${OWNER_URL ? `<button type="button" class="apple-pill-btn lg-google" onclick="ownerLogin()">${L('Masuk dengan Gmail CTS (admin)', 'Sign in with the CTS Gmail (admin)')}</button>` : ''}
           <div class="lg-foot">
             <button type="button" class="tm-link" onclick="$('login-gate').dataset.admin='${adminMode ? '0' : '1'}'; showLoginGate();">${adminMode ? L('← Masuk sebagai anggota', '← Sign in as member') : L('Masuk sebagai admin', 'Sign in as admin')}</button>
             ${url && adminMode && !hubFixed() ? `<button type="button" class="tm-link" onclick="lsDel('${SK_HUB_URL}'); const c=safeParse(lsGet(SK.backend),null); if(c){c.url=''; lsSet(SK.backend, JSON.stringify(c));} history.replaceState(null,'',location.pathname); showLoginGate();">${L('Ganti backend', 'Change backend')}</button>` : ''}
@@ -9598,15 +9603,16 @@
       const url = (($('lg-url') && $('lg-url').value) || '').trim(), name = (($('lg-name') && $('lg-name').value) || '').trim(), pass = (($('lg-pass') && $('lg-pass').value) || '').trim();
       const admin = ($('login-gate') && $('login-gate').dataset.admin === '1');
       if (!/^https?:\/\/\S+$/.test(url)) return showLoginGate(admin ? L('Link backend belum benar (harus berakhiran /exec).', 'The backend link is not valid (must end with /exec).') : L('Perangkat ini belum terhubung ke workspace. Buka link login yang dikirim admin lewat WA (cukup sekali), lalu isi nama dan kode.', 'This device is not linked to the workspace yet. Open the login link your admin sent on WhatsApp (once), then enter your name and code.'));
-      if (!name || !pass) return showLoginGate(L('Isi nama dan kode login.', 'Enter your name and login code.'));
+      if (!AUTH.gl && (!name || !pass)) return showLoginGate(L('Isi nama dan kode login.', 'Enter your name and login code.'));
       AUTH.busy = true; showLoginGate();
       let res, ping;
       try {
-        res = await apiCall('login', { name, pass, admin }, { url, code: '' });
+        const gl = AUTH.gl; AUTH.gl = '';
+        res = gl ? await apiCall('loginCode', { c: gl }, { url, code: '' }) : await apiCall('login', { name, pass, admin }, { url, code: '' });
         ping = await apiCall('ping', {}, { url, token: res.token });
       } catch (e) {
         AUTH.busy = false;
-        const m = e.message === 'bad_login' ? L('Nama atau kode login salah.', 'Wrong name or login code.') : e.message === 'locked' ? L('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 'Too many attempts. Try again in 15 minutes.') : e.message === 'unknown_action' || e.message === 'Kode tim salah' || e.message === 'Wrong team code' ? L('Backend belum versi terbaru — admin perlu deploy ulang Code.gs v36.', 'Backend is outdated — the admin must redeploy Code.gs v36.') : (e.message || String(e));
+        const m = e.message === 'code_expired' ? L('Link masuknya sudah kedaluwarsa. Tekan "Masuk dengan Gmail CTS" sekali lagi.', 'The sign-in link has expired. Press "Sign in with the CTS Gmail" again.') : e.message === 'bad_login' ? L('Nama atau kode login salah.', 'Wrong name or login code.') : e.message === 'locked' ? L('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 'Too many attempts. Try again in 15 minutes.') : e.message === 'unknown_action' || e.message === 'Kode tim salah' || e.message === 'Wrong team code' ? L('Backend belum versi terbaru — admin perlu deploy ulang Code.gs v36.', 'Backend is outdated — the admin must redeploy Code.gs v36.') : (e.message || String(e));
         const nm = name; showLoginGate(m); if ($('lg-name')) $('lg-name').value = nm; return;
       }
       lsSet(SK_HUB_URL, url);
@@ -10207,6 +10213,7 @@
         { divider: true },
         { label: L('Tema gelap', 'Dark theme'), checked: !!APP_STATE.isDark, act: () => setThemeMode(!APP_STATE.isDark) },
         { label: APP_STATE.isMuted ? L('Suara: mati', 'Sound: off') : L('Suara: aktif', 'Sound: on'), act: toggleAudio },
+        OWNER_URL && isLoggedIn() && !isAdmin() ? { label: L('Masuk sebagai admin (Gmail CTS)', 'Sign in as admin (CTS Gmail)'), act: ownerLogin } : null,
         isLoggedIn() ? { label: L('Keluar', 'Sign out'), danger: true, act: authLogout } : null
       ], { width: 250 });
     };
@@ -10791,7 +10798,9 @@
     { const t = lsGet('agency_app_tab'); APP_STATE.activeTab = lsGet('agency_v38') && ALL_TABS.includes(t) && t !== 'overview' ? t : 'beranda'; lsSet('agency_v38', '1'); }
     switchTab(APP_STATE.activeTab, true); openHashTask();
     updatePersistBadge(false);
-    if (authSavedSession()) { initSync(); authUserChip(); } else showLoginGate(hubUrlFromHash() ? L('Kamu diundang ke workspace tim. Masuk dengan nama dan kode login dari admin.', 'You were invited to the team workspace. Sign in with your name and the login code from your admin.') : '');
+    const glHash = /[#&]gl=([A-Z0-9]{32})\b/.exec(location.hash || '');
+    if (glHash) { history.replaceState(null, '', location.pathname); AUTH.gl = glHash[1]; showLoginGate(); loginSubmit(); }
+    else if (authSavedSession()) { initSync(); authUserChip(); } else showLoginGate(hubUrlFromHash() ? L('Kamu diundang ke workspace tim. Masuk dengan nama dan kode login dari admin.', 'You were invited to the team workspace. Sign in with your name and the login code from your admin.') : '');
     setInterval(() => { if (generateRecurringTasks(true)) safeRender(); }, 30 * 60 * 1000);
     if (APP_STATE._migratedNotice) setTimeout(() => triggerToast(L('Data lama dipindah ke format baru. Salinan aslinya tetap disimpan (menu ⋯ → Tim, departemen & data).', 'Old data migrated to the new format. The original copy is kept (⋯ menu → Team, departments & data).')), 700);
   </script>
