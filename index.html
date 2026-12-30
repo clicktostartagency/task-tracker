@@ -2687,8 +2687,11 @@
       return { app: 'agency-operations-hub', version: '34.0', exportedAt: new Date().toISOString(), projects: APP_STATE.projects, homeClients: APP_STATE.homeClients, teamStatuses: APP_STATE.teamStatuses, settings: APP_STATE.settings, feedback: APP_STATE.feedback, content: APP_STATE.content, recurring: APP_STATE.recurring, flows: (typeof flowsForSave === 'function' ? flowsForSave() : APP_STATE.flows), files: APP_STATE.files };
     }
 
+    // Di alamat resmi tidak ada data contoh: tracker yang kosong memang kosong
+    const noDemo = () => /(^|\.)github\.io$/.test(location.hostname);
+    const EMPTY_SEED = () => ({ projects: [], homeClients: [], feedback: [], content: [], recurring: [] });
     function loadSavedState() {
-      const seed = buildSeedData();
+      const seed = noDemo() ? EMPTY_SEED() : buildSeedData();
       let sp = lsGet(SK.projects), sc = lsGet(SK.clients), st = lsGet(SK.status), sa = lsGet(SK.timer);
       const ss = lsGet(SK.settings);
       const fromLegacy = !sp && !!readFirst(LEGACY.projects);
@@ -3924,13 +3927,13 @@
     async function resetDefaultData() {
       const ok = await askConfirm({
         title: L('Reset semua data?', 'Reset all data?'),
-        message: L('Semua klien, deliverable, funnel, feedback, konten, dan pengaturan tim di browser ini akan diganti data contoh. Sebaiknya Backup JSON dulu. Masih bisa di-undo selama halaman belum ditutup.', 'All clients, deliverables, funnels, feedback, content and team settings in this browser will be replaced with demo data. Back up JSON first. You can undo until you close the page.') + (SYNC.enabled ? L('\n\n⚠ Backend aktif: perubahan ini juga mengganti data TIM di Google Sheet.', '\n\n⚠ Backend is on: this also replaces the TEAM data in Google Sheet.') : ''),
+        message: L('Semua klien, deliverable, funnel, feedback, konten, dan pengaturan tim akan dihapus. Sebaiknya Backup JSON dulu. Masih bisa di-undo selama halaman belum ditutup.', 'All clients, deliverables, funnels, feedback, content and team settings in this browser will be replaced with demo data. Back up JSON first. You can undo until you close the page.') + (SYNC.enabled ? L('\n\n⚠ Backend aktif: perubahan ini juga mengganti data TIM di Google Sheet.', '\n\n⚠ Backend is on: this also replaces the TEAM data in Google Sheet.') : ''),
         confirmText: L('Reset data', 'Reset data'), danger: true, requireText: 'RESET'
       });
       if (!ok) return;
       if (APP_STATE.activeTimer) stopActiveTrayTask(false, true);
       pushUndo(L('reset data', 'data reset'));
-      const seed = buildSeedData();
+      const seed = noDemo() ? EMPTY_SEED() : buildSeedData();
       APP_STATE.projects = seed.projects; APP_STATE.homeClients = seed.homeClients;
       APP_STATE.feedback = seed.feedback; APP_STATE.content = seed.content; APP_STATE.recurring = seed.recurring; APP_STATE.flows = []; APP_STATE.files = [];
       APP_STATE.teamStatuses = clone(DEFAULT_TEAM_STATUSES);
@@ -3941,7 +3944,7 @@
       closeSidePeek(true);
       if ($('settings-modal').classList.contains('active')) closeSettingsModal(true);
       playAppleSound('done'); saveNow(); renderAllViews();
-      triggerToast(L('Data di-reset ke data contoh', 'Data reset to demo data'), true);
+      triggerToast(L('Data di-reset', 'Data reset'), true);
     }
     function csvCell(v) {
       if (typeof v === 'number') return String(Math.round(v * 100) / 100);
@@ -8883,8 +8886,8 @@
 
     // ---------- The view ----------
     function flEmptyHTML() {
-      return `<div class="fl-welcome"><div class="fl-w-ic">${flIcon('layout', 34)}</div><h2>Progress Tracker</h2>
-        <p>${L('Satu papan untuk semua progres: tiap klien punya papan sendiri dengan rantai tahap sprint dan lane Kanban (Backlog → Selesai). Tarik kartu antar lane untuk mengubah status, dan tarik panah antar kartu untuk menandai urutan kerja. Mulai dengan menambah klien.', 'One board for all progress: every client gets its own board with the sprint-stage chain and Kanban lanes (Backlog → Done). Drag a card between lanes to change its status, and draw arrows between cards to set the work order. Start by adding a client.')}</p>
+      return `<div class="fl-welcome"><div class="fl-w-ic">${flIcon('layout', 34)}</div><h2>${L('Belum ada tugas', 'No tasks yet')}</h2>
+        <p>${L('Papan terisi sendiri begitu ada klien dan tugas. Geser kartu ke kolom lain untuk mengubah statusnya.', 'The board fills in once there are clients and tasks. Drag a card to another column to change its status.')}</p>
         <div class="fl-w-b"><button class="apple-pill-btn primary" onclick="openNewClientModal()">${L('Tambah klien', 'Add a client')}</button><button class="apple-pill-btn" onclick="flNewModal()">${L('Buat diagram bebas', 'Create a free diagram')}</button><button class="apple-pill-btn" onclick="flImportJSON()">${L('Impor JSON', 'Import JSON')}</button></div></div>`;
     }
     function renderFlowView() {
@@ -10187,7 +10190,7 @@
     ];
     NAV_GROUPS.splice(0, NAV_GROUPS.length, ...N_NAV.map(n => ({ key: n.k, tabs: n.tabs })), { key: 'inbox', tabs: ['inbox', 'activity', 'files'] });
     const _tabLabel = tabLabel; tabLabel = function (t) { return ({ beranda: L('Beranda', 'Home'), flow: L('Tugas', 'Tasks'), table: L('Tabel tugas', 'Task table'), cal: L('Kalender tugas', 'Task calendar'), timeline: 'Schedule', inbox: L('Kotak masuk', 'Inbox'), garansi: L('Garansi KPI', 'KPI guarantee'), laporan: L('Laporan klien', 'Client report'), auto: L('Otomatisasi', 'Automations'), team: L('Tim', 'Team'), overview: L('Analitik', 'Analytics') })[t] || _tabLabel(t); };
-    function navGo(k) { if (k === 'client') { openChannel(APP_STATE.channel); return; } if (k === 'flow') { const v = lsGet('agency_task_view'); switchTab(['flow', 'table', 'cal'].includes(v) ? v : isMobile() ? 'table' : 'flow'); return; } switchTab(k); }
+    function navGo(k) { if (k === 'client') { if (APP_STATE.projects.length) openChannel(APP_STATE.channel); else switchTab('client'); return; } if (k === 'flow') { const v = lsGet('agency_task_view'); switchTab(['flow', 'table', 'cal'].includes(v) ? v : isMobile() ? 'table' : 'flow'); return; } switchTab(k); }
     function renderNavGroups() {
       const t = APP_STATE.activeTab, late = myOpenTasks().filter(isLate).length;
       $('n-nav').setAttribute('aria-label', L('Menu utama', 'Main menu'));
@@ -10808,6 +10811,7 @@
 
     // ---------- Halaman klien & tim ----------
     const _renderChannelView = renderChannelView; renderChannelView = function () {
+      if (!APP_STATE.projects.length) { $('view-client').innerHTML = `<div class="n-title"><h1>${L('Klien', 'Clients')}</h1></div><div class="n-card n-empty"><b>${L('Belum ada klien', 'No clients yet')}</b><span>${L('Isi nama brand dan paketnya. Tugas awalnya langsung dibuat dan terbagi ke tim.', 'Enter the brand and package. Its first tasks are created and assigned for you.')}</span><button class="n-btn pri" onclick="openNewClientModal()">${nIco('plus')}${L('Klien baru', 'New client')}</button></div>`; return; }
       if (!['tasks', 'feedback', 'funnel', 'activity'].includes(APP_STATE.channelTab) || !lsGet('agency_v38_ch')) { APP_STATE.channelTab = 'tasks'; lsSet('agency_v38_ch', '1'); }
       _renderChannelView(); const el = $('view-client'), p = projectById(APP_STATE.channel); if (!p) return;
       const c = getClientOfProject(p), G = c ? gData(c) : null, head = document.createElement('div'); head.className = 'n-ch';
