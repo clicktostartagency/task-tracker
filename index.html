@@ -1598,6 +1598,23 @@
     @media (max-width:860px) { .vc-bar { bottom:calc(74px + env(safe-area-inset-bottom)); } .vc-live .apple-canvas-content { padding-bottom:168px !important; } .vc-bar .vc-face:nth-child(n+4) { display:none; } }
     .n-gear.out { color:var(--n-bad); margin-left:-6px; } .n-gear.out:hover { background:var(--n-badbg); } .collapsed .n-gear.out { margin-left:0; }
     .kick-l { display:flex; flex-direction:column; gap:4px; max-height:46vh; overflow-y:auto; } .kick-l > div { display:flex; align-items:center; gap:12px; min-height:48px; } .kick-l b { display:block; font-size:14px; } .kick-l small { font-size:12px; color:var(--n-dim); }
+    .vc-stage { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; } .vc-stage[hidden] { display:none; }
+    .vc-tile { border:1px solid var(--apple-border); border-radius:14px; background:var(--apple-card); padding:0; overflow:hidden; cursor:pointer; text-align:left; color:var(--apple-text); } .vc-tile:hover { border-color:var(--apple-blue); } .vc-tile.me { cursor:default; border-color:var(--apple-border); }
+    .vc-scr { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; background:var(--n-mute); } .vc-scr img { width:100%; height:100%; object-fit:contain; } .vc-scr [hidden] { display:none; } .vc-scr em { font-style:normal; font-size:13px; color:var(--n-dim); position:absolute; } .vc-scr video { position:absolute; right:8px; bottom:8px; width:34%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; border:2px solid var(--apple-card); background:#000; } .vc-tile.me .vc-scr video { transform:scaleX(-1); }
+    .vc-cap { display:flex; align-items:center; gap:9px; padding:9px 12px; font-size:14px; } .vc-cap b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .vc-cap > svg { color:var(--n-dim); flex:none; }
+    .vc-faces button { border:0; background:none; padding:0; cursor:pointer; border-radius:50%; display:flex; }
+    .vc-b { border:1px solid var(--apple-border-strong); background:var(--apple-card); color:var(--apple-text); border-radius:12px; min-width:58px; min-height:50px; padding:4px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .vc-b small { font-size:12px; } .vc-b.act { background:var(--n-okbg); color:var(--n-ok); border-color:transparent; }
+    .vc-seen { display:flex; align-items:center; gap:4px; color:var(--n-warn); font-size:13px; font-weight:600; }
+    .vc-view { position:fixed; inset:0; z-index:5000; background:#0b0d12; display:flex; flex-direction:column; } .vc-view[hidden] { display:none; } .vc-view header { display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--apple-card); color:var(--apple-text); } .vc-view header b { font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .vc-view header .n-dim { margin-right:auto; font-size:13px; }
+    .vc-view > div { position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; } .vc-view :is(img,video) { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; } .vc-view img { opacity:.35; } .vc-view.live :is(img,p) { display:none; } .vc-view video { opacity:0; } .vc-view.live video { opacity:1; } .vc-view p { position:relative; color:#fff; font-size:15px; background:rgba(0,0,0,.55); padding:8px 14px; border-radius:10px; }
+    @media (max-width:560px) { .vc-bar { gap:8px; padding:8px; } .vc-bar .vc-faces, .vc-where > svg { display:none; } .vc-b { min-width:54px; } .vc-stage { grid-template-columns:minmax(0,1fr); } }
+    .fc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:18px; }
+    .fc-card { display:flex; flex-direction:column; gap:14px; padding:16px; text-align:left; cursor:pointer; color:var(--apple-text); font-size:14px; } .fc-card:hover { border-color:var(--apple-blue); } .fc-card.solo { cursor:default; border-color:var(--apple-border); }
+    .fc-h { display:flex; align-items:center; gap:10px; } .fc-h b { display:block; font-size:16px; } .fc-h small { font-size:12px; color:var(--n-dim); } .fc-card p { line-height:1.5; margin:0; } .fc-card p.bad { color:var(--n-bad); } .fc-card p.warn { color:var(--n-warn); } .fc-card > .n-link { margin-top:auto; padding:0; }
+    .fc-bars { display:flex; flex-direction:column; gap:7px; } .fc-b { display:grid; grid-template-columns:102px minmax(0,1fr) 58px 44px; align-items:center; gap:10px; font-size:13px; } .fc-b span { color:var(--n-dim); } .fc-b i { height:12px; border-radius:6px; background:var(--n-mute); overflow:hidden; display:block; } .fc-b i b { display:block; height:100%; border-radius:6px; } .fc-b em { font-style:normal; text-align:right; font-variant-numeric:tabular-nums; }
+    .fc-b u { text-decoration:none; font-size:12px; font-weight:600; text-align:right; } .fc-b u.bad { color:var(--n-bad); } .fc-b u.warn { color:var(--n-warn); } .fc-b u.ok { color:var(--n-ok); }
+    .fc-k { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; border-top:1px solid var(--apple-border); padding-top:12px; } .fc-k span { font-size:12px; color:var(--n-dim); } .fc-k b { display:block; font-size:15px; color:var(--apple-text); } .fc-k b.bad { color:var(--n-bad); }
+    @media (max-width:560px) { .fc-grid { grid-template-columns:minmax(0,1fr); } .fc-b { grid-template-columns:92px minmax(0,1fr) 50px 42px; gap:8px; } }
   </style>
 </head>
 <body>
@@ -6415,6 +6432,7 @@
     }
     function syncColReady(col) { const need = { flows: 'flows', fitems: 'flows', files: 'files', comments: 'comments', reports: 'reports' }[col]; return !need || !!(SYNC.features && SYNC.features[need]); }
     function isAutoBoard(col, id) { return col === 'flows' && (id === FL_ALL_ID || (id.startsWith('fl-live-') && !!projectById(id.slice(8)))); } // papan otomatis dibuat ulang sendiri; browser yang belum memuatnya tidak boleh menghapus milik tim
+    function syncNotMine(col, id) { return col === 'meta' && id === 'settings' && !!SYNC.me && SYNC.me.role !== 'admin'; } // pengaturan tim hanya dikirim admin
     async function syncPush() {
       if (!SYNC.enabled) return;
       if (SYNC.pushing) { SYNC.pendingPush = true; return; }
@@ -6422,7 +6440,7 @@
       const changes = [], deletes = [];
       SYNC_COLLECTIONS.forEach(col => {
         const b = SYNC.base[col] || {}, l = flat[col];
-        Object.keys(l).forEach(id => { if (b[id] !== l[id]) changes.push({ col, id, data: l[id] }); });
+        Object.keys(l).forEach(id => { if (b[id] !== l[id] && !syncNotMine(col, id)) changes.push({ col, id, data: l[id] }); });
         if (!syncColReady(col)) return; // server belum diketahui mendukung koleksi ini: jangan dianggap terhapus
         Object.keys(b).forEach(id => { if (!(id in l) && !isAutoBoard(col, id)) deletes.push({ col, id }); });
       });
@@ -6476,7 +6494,7 @@
     function syncPendingCount() { // jumlah perubahan yang belum sampai ke Google Sheet
       if (!SYNC.enabled) return 0;
       const flat = flattenState(); let n = 0;
-      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id]) n++; }); if (syncColReady(col)) Object.keys(b).forEach(id => { if (!(id in l) && !isAutoBoard(col, id)) n++; }); });
+      SYNC_COLLECTIONS.forEach(col => { const b = SYNC.base[col] || {}, l = flat[col]; Object.keys(l).forEach(id => { if (b[id] !== l[id] && !syncNotMine(col, id)) n++; }); if (syncColReady(col)) Object.keys(b).forEach(id => { if (!(id in l) && !isAutoBoard(col, id)) n++; }); });
       return n;
     }
     async function initSync() {
@@ -7043,7 +7061,7 @@
       const pIdx = projectIndexById(p.id);
       const open = p.actions.filter(a => !a.done).length;
       const fbOpen = APP_STATE.feedback.filter(f => f.projectId === p.id && feedbackStatus(f) !== 'confirmed').length;
-      const tabs = [['tasks', L('Pekerjaan', 'Work'), open], ['feedback', 'Feedback', fbOpen], ['funnel', L('Funnel & iklan', 'Funnel & ads'), 0], ['activity', L('Aktivitas', 'Activity'), 0]];
+      const tabs = [['funnel', L('Kondisi funnel', 'Funnel condition'), 0], ['tasks', L('Pekerjaan', 'Work'), open], ['feedback', 'Feedback', fbOpen], ['activity', L('Aktivitas', 'Activity'), 0]];
       const tab = tabs.some(t => t[0] === APP_STATE.channelTab) ? APP_STATE.channelTab : 'activity';
       let body = '';
       if (tab === 'activity') body = channelActivityHTML(p);
@@ -7124,6 +7142,7 @@
           <button class="apple-pill-btn" onclick="switchTab('home')">${L('Buka funnel lengkap', 'Open full funnel')}</button>
           <button class="apple-pill-btn" onclick="openMonthlyReport('${p.id}')">📄 ${L('Laporan bulanan', 'Monthly report')}</button>
         </div></div>
+        ${typeof fnBox === 'function' ? fnBox(c) : ''}
         ${m ? `<div class="mini-stats">
           ${stat(L('Omset', 'Revenue'), formatRupiahShort(m.rev), pm ? `${L('bln lalu', 'last month')} ${formatRupiahShort(pm.rev)}` : '')}
           ${stat('Ad spend', formatRupiahShort(m.spend), '')}
@@ -10223,7 +10242,7 @@
     ];
     NAV_GROUPS.splice(0, NAV_GROUPS.length, ...N_NAV.map(n => ({ key: n.k, tabs: n.tabs })), { key: 'inbox', tabs: ['inbox', 'activity', 'files'] });
     const _tabLabel = tabLabel; tabLabel = function (t) { return ({ beranda: L('Beranda', 'Home'), flow: L('Tugas', 'Tasks'), table: L('Tabel tugas', 'Task table'), cal: L('Kalender tugas', 'Task calendar'), timeline: 'Schedule', inbox: L('Kotak masuk', 'Inbox'), garansi: L('Garansi KPI', 'KPI guarantee'), laporan: L('Laporan klien', 'Client report'), auto: L('Otomatisasi', 'Automations'), team: L('Tim', 'Team'), overview: L('Analitik', 'Analytics') })[t] || _tabLabel(t); };
-    function navGo(k) { if (k === 'client') { if (APP_STATE.projects.length) openChannel(APP_STATE.channel); else switchTab('client'); return; } if (k === 'flow') { const v = lsGet('agency_task_view'); switchTab(['flow', 'table', 'cal'].includes(v) ? v : isMobile() ? 'table' : 'flow'); return; } switchTab(k); }
+    function navGo(k) { if (k === 'client') { CH_ALL = true; switchTab('client'); renderAllViews(); return; } if (k === 'flow') { const v = lsGet('agency_task_view'); switchTab(['flow', 'table', 'cal'].includes(v) ? v : isMobile() ? 'table' : 'flow'); return; } switchTab(k); }
     function renderNavGroups() {
       const t = APP_STATE.activeTab, late = myOpenTasks().filter(isLate).length;
       $('n-nav').setAttribute('aria-label', L('Menu utama', 'Main menu'));
@@ -10843,12 +10862,37 @@
     }
 
     // ---------- Halaman klien & tim ----------
+    // Klien dibuka dari kondisi funnel dulu (semua klien, yang bermasalah paling atas), baru masuk ke rincian satu klien
+    let CH_ALL = true;
+    const _openChannel = openChannel; openChannel = function (pid, tab) { CH_ALL = false; _openChannel(pid, tab || 'funnel'); };
+    function fnCond(c) { // kondisi funnel dari bulan terakhir yang sudah diisi
+      const now = ymKey(), ym = c ? Object.keys(c.periods || {}).filter(y => { const m = clientMetrics(c, y); return y <= now && m && (m.spend || m.rev); }).sort().pop() : null;
+      if (!ym) return { none: true, rank: 3, cls: '', tag: L('Belum diisi', 'Not filled in'), text: L('Angka funnel belum diisi, jadi kondisinya belum bisa dibaca.', 'The funnel numbers are missing, so its condition is unknown.') };
+      const m = clientMetrics(c, ym), st = m.P.funnelStages, drop = [0, 1, 2, 3].map(i => st[i] && st[i + 1] && st[i].val > 0 ? Math.max(0, Math.round((st[i].val - st[i + 1].val) / st[i].val * 100)) : null), lim = FUNNEL_MAX_DROP_BENCHMARKS;
+      const lv = drop.map((d, i) => d === null ? '' : d > lim[i] ? 'bad' : d > lim[i] - 5 ? 'warn' : 'ok'), worst = [0, 1, 2, 3].filter(i => lv[i] === 'bad' || lv[i] === 'warn').sort((a, b) => (drop[b] - lim[b]) - (drop[a] - lim[a]))[0], out = [];
+      if (worst !== undefined) out.push(L(`${lv[worst] === 'bad' ? 'Bocor' : 'Hampir bocor'} di ${st[worst].name} → ${st[worst + 1].name}: turun ${drop[worst]}%, batasnya ${lim[worst]}%.`, `${lv[worst] === 'bad' ? 'Leak' : 'Close to leaking'} at ${st[worst].name} → ${st[worst + 1].name}: ${drop[worst]}% drop-off, limit ${lim[worst]}%.`));
+      if (m.bleeding) out.push(L(`ROAS ${fmtNum(m.roas, 2)}x di bawah titik impas ${fmtNum(c.beRoas, 2)}x.`, `ROAS ${fmtNum(m.roas, 2)}x is below break-even ${fmtNum(c.beRoas, 2)}x.`));
+      const bad = m.bleeding || lv.includes('bad'), warn = lv.includes('warn');
+      return { ym, old: ym !== now, m, st, drop, lim, lv, rank: bad ? 0 : warn ? 1 : 2, cls: bad ? 'bad' : warn ? 'warn' : 'ok', tag: bad ? L('Perlu tindakan', 'Needs action') : warn ? L('Waspada', 'Watch') : L('Sehat', 'Healthy'), text: out.join(' ') || L('Semua tahap di bawah batas dan ROAS di atas titik impas.', 'Every stage is within its limit and ROAS is above break-even.') };
+    }
+    function fnBars(F) { const max = Math.max(1, ...F.st.map(s => s.val)); return `<div class="fc-bars">${F.st.map((s, i) => `<div class="fc-b"><span>${escAttr(s.name)}</span><i><b style="width:${Math.max(2, s.val / max * 100).toFixed(1)}%;background:${safeHex(s.color || '#2563eb')}"></b></i><em>${fmtNum(s.val)}</em><u class="${i ? F.lv[i - 1] : ''}" ${i && F.drop[i - 1] !== null ? `title="${escAttr(L(`Batas turun ${F.lim[i - 1]}%`, `Drop-off limit ${F.lim[i - 1]}%`))}"` : ''}>${i && F.drop[i - 1] !== null ? `${F.drop[i - 1] ? "-" : ""}${F.drop[i - 1]}%` : ''}</u></div>`).join('')}</div>`; }
+    function fnMonth(F) { return F.none ? '' : escAttr(monthLabel(F.ym)) + (F.old ? ` · ${L('bulan ini belum diisi', 'this month not filled in yet')}` : ''); }
+    function fnBox(c) { const F = fnCond(c); if (F.none) return ''; return `<div class="n-card fc-card solo"><div class="fc-h"><span class="n-row-m"><b>${L('Kondisi funnel', 'Funnel condition')}</b><small>${fnMonth(F)}</small></span>${nPill(F.tag, F.cls)}</div>${fnBars(F)}<p class="${F.cls}">${escAttr(F.text)}</p></div>`; }
+    function renderFunnelAll() {
+      const L1 = APP_STATE.projects.map(p => ({ p, F: fnCond(getClientOfProject(p)) })).sort((a, b) => a.F.rank - b.F.rank || (b.F.m ? b.F.m.spend : 0) - (a.F.m ? a.F.m.spend : 0)), n = r => L1.filter(x => x.F.rank === r).length;
+      const sum = [[n(0), L('perlu tindakan', 'need action')], [n(1), L('waspada', 'to watch')], [n(2), L('sehat', 'healthy')], [n(3), L('belum diisi', 'not filled in')]].filter(x => x[0]).map(x => x.join(' ')).join(' · ');
+      $('view-client').innerHTML = `<div class="n-title"><div><h1>${L('Kondisi funnel klien', 'Client funnel condition')}</h1><p>${escAttr(sum)}</p></div><div class="n-btns"><button class="n-btn" onclick="switchTab('home')">${L('Isi angka funnel', 'Enter funnel numbers')}</button><button class="n-btn pri" onclick="openNewClientModal()">${nIco('plus')}${L('Klien baru', 'New client')}</button></div></div>
+        <div class="fc-grid">${L1.map(({ p, F }) => `<button class="n-card fc-card" onclick="openChannel('${p.id}','funnel')"><div class="fc-h"><span class="n-dot" style="background:${p.brandHex}"></span><span class="n-row-m"><b>${escAttr(p.clientName)}</b><small>Lead ${escAttr(firstName(p.lead))}${F.none ? '' : ' · ' + fnMonth(F)}</small></span>${nPill(F.tag, F.cls)}</div>
+          ${F.none ? '' : fnBars(F)}<p class="${F.cls}">${escAttr(F.text)}</p>
+          ${F.none ? '' : `<div class="fc-k"><span>${L('Omset', 'Revenue')}<b>${formatRupiahShort(F.m.rev)}</b></span><span>${L('Iklan', 'Ad spend')}<b>${formatRupiahShort(F.m.spend)}</b></span><span>ROAS<b class="${F.m.bleeding ? 'bad' : ''}">${fmtNum(F.m.roas, 2)}x</b></span></div>`}<span class="n-link">${L('Lihat rincian', 'View details')} →</span></button>`).join('')}</div>`;
+    }
     const _renderChannelView = renderChannelView; renderChannelView = function () {
       if (!APP_STATE.projects.length) { $('view-client').innerHTML = `<div class="n-title"><h1>${L('Klien', 'Clients')}</h1></div><div class="n-card n-empty"><b>${L('Belum ada klien', 'No clients yet')}</b><span>${L('Isi nama brand dan paketnya. Tugas awalnya langsung dibuat dan terbagi ke tim.', 'Enter the brand and package. Its first tasks are created and assigned for you.')}</span><button class="n-btn pri" onclick="openNewClientModal()">${nIco('plus')}${L('Klien baru', 'New client')}</button></div>`; return; }
-      if (!['tasks', 'feedback', 'funnel', 'activity'].includes(APP_STATE.channelTab) || !lsGet('agency_v38_ch')) { APP_STATE.channelTab = 'tasks'; lsSet('agency_v38_ch', '1'); }
+      if (CH_ALL) { renderFunnelAll(); return; }
+      if (!['tasks', 'feedback', 'funnel', 'activity'].includes(APP_STATE.channelTab)) APP_STATE.channelTab = 'funnel';
       _renderChannelView(); const el = $('view-client'), p = projectById(APP_STATE.channel); if (!p) return;
       const c = getClientOfProject(p), G = c ? gData(c) : null, head = document.createElement('div'); head.className = 'n-ch';
-      head.innerHTML = `<div class="n-pills" role="group" aria-label="${L('Pilih klien', 'Pick a client')}">${APP_STATE.projects.map(x => `<button class="${x.id === p.id ? 'on' : ''}" onclick="openChannel('${x.id}')"><span class="n-dot" style="background:${x.brandHex}"></span>${escAttr(channelName(x))}</button>`).join('')}<button class="add" onclick="openNewClientModal()">${nIco('plus', 15)}${L('Klien baru', 'New client')}</button></div>
+      head.innerHTML = `<div class="n-pills" role="group" aria-label="${L('Pilih klien', 'Pick a client')}"><button onclick="navGo('client')">← ${L('Semua klien', 'All clients')}</button>${APP_STATE.projects.map(x => `<button class="${x.id === p.id ? 'on' : ''}" onclick="openChannel('${x.id}')"><span class="n-dot" style="background:${x.brandHex}"></span>${escAttr(channelName(x))}</button>`).join('')}<button class="add" onclick="openNewClientModal()">${nIco('plus', 15)}${L('Klien baru', 'New client')}</button></div>
         ${G ? `<div class="n-card n-gline"><div class="n-row-m"><b>${G.none ? L('Garansi KPI belum diatur', 'KPI guarantee not set') : escAttr(G.head + ' ' + G.text)}</b><small>${G.none ? '' : escAttr(G.sub) + ' · '}Lead ${escAttr(firstName(p.lead))}</small></div>${nPill(G.tag, G.cls)}<button class="n-btn" onclick="switchTab('garansi')">${nIco('shield', 16)}${L('Pantau garansi', 'Track guarantee')}</button><button class="n-btn" onclick="openLaporan('${p.id}')">${nIco('doc', 16)}${L('Laporan bulanan', 'Monthly report')}</button></div>` : ''}`;
       el.insertBefore(head, el.firstChild);
     };
@@ -10898,10 +10942,10 @@
     // v39: RUANG SUARA — suara langsung antar-browser; server hanya mengantar data penyambungan
     // =====================================================================
     const VC_ROOMS = [{ k: 'kerja', id: 'Ruang Kerja', en: 'Work Room' }, { k: 'santai', id: 'Santai', en: 'Lounge' }, { k: 'meeting', id: 'Meeting', en: 'Meeting' }];
-    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {}, byes: {}, srv: { list: [], rooms: {} }, use: 'direct', ice: null, probe: {} };
+    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {}, byes: {}, srv: { list: [], rooms: {} }, use: 'direct', ice: null, probe: {}, cam: null, scr: null, info: {}, thumb: {}, watch: null, seen: new Set() };
     const VC_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
     const VC_MIC = '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
-    function vcIco(k, s = 18) { return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${{ vol: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mic: VC_MIC, off: VC_MIC + '<path d="M4 4l16 16"/>', out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>' }[k]}</svg>`; }
+    function vcIco(k, s = 18) { return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${{ vol: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mic: VC_MIC, off: VC_MIC + '<path d="M4 4l16 16"/>', out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', cam: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/>', camoff: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5M3 3l18 18"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' }[k]}</svg>`; }
     function vcOn() { return isLoggedIn() && !!(SYNC.features && SYNC.features.voice); }
     function vcRoomName(k) { const r = VC_ROOMS.find(x => x.k === k); return r ? L(r.id, r.en) : ''; }
     function vcIn(k) { return VC.people.filter(p => p.r === k); }
@@ -10917,6 +10961,7 @@
       if (!vcOn() || VC.joining) return;
       if (VC.room === k) { switchTab('team'); return; }
       if (!window.RTCPeerConnection) { triggerToast(L('Browser ini belum mendukung ruang suara. Pakai Chrome, Edge, atau Safari terbaru.', 'This browser does not support voice rooms. Use a recent Chrome, Edge or Safari.')); return; }
+      if (!VC.scr && !vcPhone()) { if (!lsGet('agency_vc_scr')) { vcAskScreen(k); return; } VC.joining = k; const ok = await vcScreen(k); VC.joining = null; if (!ok) { vcRender(); return; } }
       VC.joining = k; vcRender();
       try {
         if (VC.room) await vcLeave(true);
@@ -10929,14 +10974,14 @@
         if (mic) { vcTrack().enabled = true; vcMeter('me', VC.stream); }
         else triggerToast(L('Mikrofon tidak diizinkan. Kamu masuk sebagai pendengar.', 'Microphone not allowed. You joined as a listener.'));
         playAppleSound('done'); vcApply(r);
-      } catch (e) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; VC.out = []; triggerToast(e.message === 'room_full' ? L('Ruang ini penuh (maks. 16 orang)', 'This room is full (16 people max)') : L('Gagal masuk ruang: ', 'Could not join: ') + e.message); }
+      } catch (e) { Object.keys(VC.peers).forEach(vcDrop); vcStopAll(); VC.room = null; VC.sid = ''; VC.out = []; triggerToast(e.message === 'room_full' ? L('Ruang ini penuh (maks. 16 orang)', 'This room is full (16 people max)') : L('Gagal masuk ruang: ', 'Could not join: ') + e.message); }
       VC.joining = null; vcRender(); vcSchedule();
     }
     function vcStopMic() { if (VC.stream) VC.stream.getTracks().forEach(t => t.stop()); VC.stream = null; vcUnmeter('me'); }
     async function vcLeave(quiet) {
       if (!VC.room) return;
       const sid = VC.sid; vcTell({ bye: 1 }); VC.room = null; VC.sid = ''; VC.out = [];
-      Object.keys(VC.peers).forEach(vcDrop); vcStopMic();
+      Object.keys(VC.peers).forEach(vcDrop); if (quiet) vcStopMic(); else vcStopAll(); VC.info = {}; VC.thumb = {}; VC.seen.clear(); vcWatch(null);
       VC.people = VC.people.filter(p => p.id !== sid);
       if (!quiet) playAppleSound('click');
       vcRender(); vcStatusChanged();
@@ -10953,32 +10998,41 @@
       const me = vcOf(meName()); if (me) me.m = VC.mute;
       vcTell({ m: VC.mute }); vcRender(); vcTick();
     }
-    function vcSend(p) { // pasang mikrofon ke sambungan tanpa negosiasi ulang
-      const t = p.pc.getTransceivers()[0]; if (!t) return;
-      t.sender.replaceTrack(vcTrack()).catch(() => {});
-      try { const q = t.sender.getParameters(); if (q.encodings && q.encodings[0]) { Object.assign(q.encodings[0], { maxBitrate: 28000, priority: 'high', networkPriority: 'high' }); t.sender.setParameters(q).catch(() => {}); } } catch (e) {}
+    // Tiap sambungan punya 3 jalur tetap: 0 suara, 1 kamera, 2 layar. Menyalakan/mematikan cukup mengganti isinya, tanpa menyambung ulang.
+    function vcPut3(p, n, track, enc) {
+      const t = p.pc.getTransceivers()[n]; if (!t) return;
+      if (t.sender.track !== track) t.sender.replaceTrack(track).catch(() => {});
+      if (track) try { const q = t.sender.getParameters(); if (q.encodings && q.encodings[0]) { Object.assign(q.encodings[0], enc); if (n === 2) q.degradationPreference = 'maintain-resolution'; t.sender.setParameters(q).catch(() => {}); } } catch (e) {}
+    }
+    function vcSend(p) {
+      const n = Object.keys(VC.peers).length;
+      vcPut3(p, 0, vcTrack() || null, { maxBitrate: 28000, priority: 'high', networkPriority: 'high' });
+      vcPut3(p, 1, VC.cam ? VC.cam.getVideoTracks()[0] : null, { maxBitrate: n > 8 ? 110000 : n > 4 ? 180000 : 350000, maxFramerate: 15 });
+      vcPut3(p, 2, VC.scr && VC.seen.has(p.id) ? VC.scr.getVideoTracks()[0] : null, { maxBitrate: 1500000, maxFramerate: 8 }); // layar hanya dikirim ke orang yang sedang membukanya
     }
     function vcPeer(id, a) { // a = nomor percobaan sambungan
       const cur = VC.peers[id], tries = cur ? cur.tries + 1 : 1, alive = q => q && q.st === 'ok' && !q.bad && q.dc && q.dc.readyState === 'open' ? q : null, old = alive(cur) || alive(cur && cur.old); // pindah jalur: yang lama tetap bersuara sampai yang baru tersambung
       if (cur && cur !== old) { if (cur.old === old) cur.old = null; vcKill(cur); }
       const pc = new RTCPeerConnection({ iceServers: VC.ice || VC_ICE, iceTransportPolicy: VC.use === 'direct' ? 'all' : 'relay' }), p = VC.peers[id] = { id, a, pc, tries, t: Date.now(), st: 'wait', el: null, ms: old ? old.ms : 0, old, srv: VC.use };
       p.dc = pc.createDataChannel('v', { negotiated: true, id: 0 }); // kabar kilat antar-anggota: mute, keluar, ada yang baru
-      p.dc.onopen = () => vcTell({ m: VC.mute }, p); p.dc.onmessage = e => vcHear(p, safeParse(e.data, null));
+      p.dc.onopen = () => { vcTell(vcHello(), p); if (VC.thumb.me) vcTell({ t: VC.thumb.me }, p); if (VC.watch === id) vcTell({ w: 1 }, p); }; p.dc.onmessage = e => vcHear(p, safeParse(e.data, null));
       pc.ontrack = e => {
+        const n = pc.getTransceivers().indexOf(e.transceiver), s = new MediaStream([e.track]);
+        if (n === 1) { p.cam = s; vcStage(); return; } if (n === 2) { p.scr = s; vcViewSync(); return; }
         try { e.receiver.jitterBufferTarget = 0; } catch (x) {} try { e.receiver.playoutDelayHint = 0; } catch (x) {} // penyangga sekecil mungkin; browser menambah sendiri kalau jaringan goyang
-        const s = new MediaStream([e.track]); p.el = document.createElement('audio'); p.el.autoplay = true; p.el.setAttribute('playsinline', ''); p.el.className = 'vc-audio'; p.el.srcObject = s; document.body.appendChild(p.el);
+        p.el = document.createElement('audio'); p.el.autoplay = true; p.el.setAttribute('playsinline', ''); p.el.className = 'vc-audio'; p.el.srcObject = s; document.body.appendChild(p.el);
         p.el.play().catch(() => {}); vcUnmeter(id); vcMeter(id, s);
       };
       pc.onconnectionstatechange = () => {
         if (VC.peers[id] !== p) { if (p.old !== undefined && ['failed', 'closed'].includes(pc.connectionState)) p.st = 'bad'; return; }
         const c = pc.connectionState;
-        if (c === 'connected') { p.st = 'ok'; p.tries = 0; p.bad = 0; if (p.old) { vcKill(p.old); p.old = null; } vcPing(); } else if (c === 'failed') { p.st = 'bad'; p.bad = p.bad || Date.now(); } else if (c === 'disconnected') p.bad = p.bad || Date.now();
+        if (c === 'connected') { p.st = 'ok'; p.tries = 0; p.bad = 0; if (p.old) { vcKill(p.old); p.old = null; } vcPing(); vcStage(); vcViewSync(); } else if (c === 'failed') { p.st = 'bad'; p.bad = p.bad || Date.now(); } else if (c === 'disconnected') p.bad = p.bad || Date.now();
         vcRender();
       };
       return p;
     }
     function vcKill(p) { if (!p) return; if (p.old) vcKill(p.old); p.pc.onconnectionstatechange = null; p.pc.close(); if (p.el) { p.el.srcObject = null; p.el.remove(); } }
-    function vcDrop(id) { const p = VC.peers[id]; if (!p) return; delete VC.peers[id]; vcKill(p); vcUnmeter(id); }
+    function vcDrop(id) { const p = VC.peers[id]; if (!p) return; delete VC.peers[id]; vcKill(p); vcUnmeter(id); VC.seen.delete(id); }
     function vcGather(pc) { // cukup sampai alamat publik ketemu; tidak menunggu semua server STUN
       return new Promise(ok => {
         if (pc.iceGatheringState === 'complete') return ok();
@@ -10990,10 +11044,13 @@
     function vcHear(p, o) {
       const top = VC.peers[p.id]; if (!o || !top || (top !== p && top.old !== p)) return;
       if (o.sg) { vcSignal(p.id, o.sg).catch(() => {}); return; }
-      if (o.mv) vcTick();
       const who = VC.people.find(x => x.id === p.id);
+      if (o.mv) vcTick();
+      if ('s' in o) { VC.info[p.id] = { s: !!o.s, c: !!o.c, ph: !!o.ph }; if (!o.s) delete VC.thumb[p.id]; vcStage(); vcRender(); if (VC.watch === p.id && !o.s) vcViewSync(); }
+      if (typeof o.t === 'string' && o.t.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.t)) { VC.thumb[p.id] = o.t; vcStage(); }
+      if ('w' in o) { const had = VC.seen.has(p.id); if (o.w) VC.seen.add(p.id); else VC.seen.delete(p.id); vcSend(top); if (top.old) vcSend(top.old); if (!had && o.w && who) triggerToast(L(`${firstName(who.n)} melihat layarmu`, `${firstName(who.n)} is viewing your screen`)); vcRender(); }
       if ('m' in o && who) { who.m = !!o.m; p.m = { v: !!o.m, t: Date.now() }; vcRender(); vcStatusChanged(); }
-      if (o.bye) { VC.people = VC.people.filter(x => x.id !== p.id); VC.byes[p.id] = Date.now(); vcDrop(p.id); playAppleSound('click'); vcRender(); vcStatusChanged(); }
+      if (o.bye) { VC.people = VC.people.filter(x => x.id !== p.id); VC.byes[p.id] = Date.now(); vcDrop(p.id); playAppleSound('click'); vcStage(); vcRender(); vcStatusChanged(); }
       if (o.nu && !VC.people.some(x => x.id === o.nu)) vcTick();
     }
     async function vcPing() { // ping = waktu bolak-balik suara ke tiap orang, diukur browser
@@ -11011,7 +11068,7 @@
     }
     async function vcOffer(id) {
       const p = vcPeer(id, Date.now());
-      p.pc.addTransceiver('audio', { direction: 'sendrecv' }); vcSend(p);
+      ['audio', 'video', 'video'].forEach(x => p.pc.addTransceiver(x, { direction: 'sendrecv' })); vcSend(p);
       await p.pc.setLocalDescription(await p.pc.createOffer()); await vcFlush(p, 'offer');
     }
     async function vcSignal(from, d) {
@@ -11021,7 +11078,7 @@
         if (m.srv && m.srv !== VC.use && VC.room) { await vcUse(m.srv); if (VC.peers[from] && VC.peers[from].a >= m.a) return; }
         const p = vcPeer(from, m.a);
         await p.pc.setRemoteDescription({ type: 'offer', sdp: m.sdp });
-        p.pc.getTransceivers()[0].direction = 'sendrecv'; vcSend(p);
+        p.pc.getTransceivers().forEach(t => { t.direction = 'sendrecv'; }); vcSend(p);
         await p.pc.setLocalDescription(await p.pc.createAnswer()); await vcFlush(p, 'answer');
       } else if (m.type === 'answer') {
         const p = VC.peers[from]; if (!p || p.a !== m.a || p.pc.signalingState !== 'have-local-offer') return;
@@ -11034,7 +11091,7 @@
       VC.people.forEach(p => { const q = VC.peers[p.id]; if (p.id === VC.sid) p.m = VC.mute; else if (q && q.m && nowP - q.m.t < 8000) p.m = q.m.v; });
       if (r.srv) { const a = (VC.srv.rooms[VC.room] || {}).t, n = r.srv.rooms[VC.room]; if (VC.room && n && n.t !== a && n.by !== meName() && n.s !== VC.use) triggerToast(L(`${firstName(n.by)} memindahkan ${vcRoomName(VC.room)} ke ${vcSrvName(n.s, r.srv)}`, `${firstName(n.by)} moved ${vcRoomName(VC.room)} to ${vcSrvName(n.s, r.srv)}`)); VC.srv = r.srv; if (VC.room && vcSrvOf(VC.room) !== VC.use) vcUse(vcSrvOf(VC.room)); }
       if (r.presence) { TEAMNOW.presence = r.presence; TEAMNOW.fetchedAt = Date.now(); }
-      if (r.moved && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; triggerToast(L('Kamu masuk ruang suara dari perangkat lain', 'You joined the voice room from another device')); }
+      if (r.moved && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopAll(); VC.room = null; VC.sid = ''; triggerToast(L('Kamu masuk ruang suara dari perangkat lain', 'You joined the voice room from another device')); }
       if (VC.room) {
         const others = vcIn(VC.room).filter(p => p.id !== VC.sid), ids = new Set(others.map(p => p.id)), now = Date.now();
         (r.sig || []).forEach(s => vcSignal(s.from, s.d).catch(() => vcDrop(s.from)));
@@ -11144,6 +11201,95 @@
       VC.timer = setTimeout(() => { if (VC.room || !document.hidden) vcTick(); else vcSchedule(); }, VC.room ? (pend ? 400 : first ? 800 : 5000) : 20000);
     }
 
+    // ---- Layar (wajib) & kamera (pilihan) ----
+    function vcPhone() { return !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+    function vcHello() { return { m: VC.mute, c: !!VC.cam, s: !!VC.scr, ph: vcPhone() }; }
+    function vcStopAll() { vcStopMic(); [VC.scr, VC.cam].forEach(s => { if (s) s.getTracks().forEach(t => { t.onended = null; t.stop(); }); }); VC.scr = VC.cam = null; clearTimeout(VC.scrT); clearInterval(VC.thumbT); VC.thumbT = null; delete VC.thumb.me; }
+    function vcAskScreen(k, warn) {
+      openDynModal(`${dynHeader(L('Masuk ', 'Join ') + vcRoomName(k))}<div class="sheet-body">${warn ? `<div class="n-note warn">${escAttr(warn)}</div>` : ''}
+        <p>${L('Di ruang suara, <b>layarmu wajib dibagikan</b>. Semua orang di ruang ini bisa melihat seluruh layarmu sampai kamu keluar.', 'In voice rooms, <b>sharing your screen is required</b>. Everyone in the room can see your whole screen until you leave.')}</p>
+        <ul class="n-guide"><li><b>${L('Pilih "Seluruh layar"', 'Choose "Entire screen"')}</b><span>${L('Browser akan bertanya layar mana yang dibagikan.', 'Your browser asks which screen to share.')}</span></li><li><b>${L('Tutup yang pribadi dulu', 'Close private things first')}</b><span>${L('Misalnya chat pribadi, password, dan rekening.', 'For example private chats, passwords and bank pages.')}</span></li><li><b>${L('Kamera tidak wajib', 'Camera is optional')}</b><span>${L('Nyalakan lewat tombol kamera setelah masuk.', 'Turn it on with the camera button once inside.')}</span></li></ul>
+        <button class="n-btn pri" onclick="lsSet('agency_vc_scr','1'); closeDynModal(true); vcJoin('${k}')">${L('Pilih layar dan masuk', 'Choose screen and join')}</button></div>`);
+    }
+    async function vcGetScreen() { // {stream} atau {err}
+      let st; try { st = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'monitor', width: { max: 1920 }, height: { max: 1200 }, frameRate: { ideal: 8, max: 10 } }, audio: false, monitorTypeSurfaces: 'include', selfBrowserSurface: 'exclude', surfaceSwitching: 'exclude' }); }
+      catch (e) { return { err: /system/i.test(e.message || '') ? L('Komputermu belum mengizinkan perekaman layar. Di Mac: System Settings → Privacy & Security → Screen Recording, nyalakan browsermu, lalu buka ulang browsernya.', 'Your computer does not allow screen recording yet. On a Mac: System Settings → Privacy & Security → Screen Recording, turn on your browser, then reopen it.') : L('Layar belum dibagikan, jadi kamu belum bisa masuk ruang.', 'Your screen is not shared yet, so you cannot join.') }; }
+      const t = st.getVideoTracks()[0], kind = (t.getSettings() || {}).displaySurface;
+      if (kind && kind !== 'monitor') { t.stop(); return { err: L('Yang dipilih hanya jendela atau tab. Pilih "Seluruh layar" (Entire screen).', 'You picked a window or tab. Choose "Entire screen".') }; }
+      t.contentHint = 'detail'; t.onended = vcScreenLost; return { stream: st };
+    }
+    async function vcScreen(k) { const r = await vcGetScreen(); if (r.err) { vcAskScreen(k, r.err); return false; } VC.scr = r.stream; vcThumbs(); return true; }
+    function vcScreenLost() { // berhenti berbagi di tengah jalan: 30 detik untuk membagikan lagi, kalau tidak keluar ruang
+      VC.scr = null; clearInterval(VC.thumbT); VC.thumbT = null; delete VC.thumb.me; if (!VC.room) return;
+      vcTell(vcHello()); vcStage(); clearTimeout(VC.scrT); VC.scrT = setTimeout(() => { if (VC.room && !VC.scr) { vcLeave(); closeDynModal(true); triggerToast(L('Kamu keluar dari ruang karena layar tidak dibagikan', 'You left the room because your screen is not shared')); } }, 30000);
+      vcReshareAsk();
+    }
+    function vcReshareAsk(warn) { openDynModal(`${dynHeader(L('Layarmu berhenti dibagikan', 'Your screen stopped sharing'))}<div class="sheet-body">${warn ? `<div class="n-note warn">${escAttr(warn)}</div>` : ''}<p>${L('Bagikan lagi dalam 30 detik. Kalau tidak, kamu otomatis keluar dari ruang.', 'Share again within 30 seconds, or you will leave the room automatically.')}</p><div class="n-btns"><button class="n-btn pri" onclick="vcReshare()">${L('Bagikan lagi', 'Share again')}</button><button class="n-btn bad" onclick="closeDynModal(true); vcLeave()">${L('Keluar ruang', 'Leave room')}</button></div></div>`); }
+    async function vcReshare() { const r = await vcGetScreen(); if (!VC.room) { if (r.stream) r.stream.getTracks().forEach(t => t.stop()); return; } if (r.err) { vcReshareAsk(r.err); return; } VC.scr = r.stream; clearTimeout(VC.scrT); closeDynModal(true); vcThumbs(); vcTell(vcHello()); Object.values(VC.peers).forEach(vcSend); vcStage(); }
+    function vcThumbs() { // pratinjau kecil tiap beberapa detik, jauh lebih ringan daripada video
+      clearInterval(VC.thumbT); const trk = VC.scr.getVideoTracks()[0], cv = document.createElement('canvas'), vid = document.createElement('video'); let busy = false, cap = null;
+      try { if (window.ImageCapture) cap = new ImageCapture(trk); } catch (e) {} vid.muted = true; vid.playsInline = true; vid.srcObject = new MediaStream([trk]); vid.play().catch(() => {});
+      const shot = async () => {
+        if (busy || !VC.scr || VC.scr.getVideoTracks()[0] !== trk) return; busy = true;
+        try {
+          let src = null; if (cap) src = await Promise.race([cap.grabFrame().catch(() => null), new Promise(r => setTimeout(r, 2500, null))]); // tetap jalan walau tab tracker di belakang
+          const im = src || (vid.videoWidth ? vid : null), w = im && (im.width || im.videoWidth), h = im && (im.height || im.videoHeight);
+          if (im && w) { cv.width = 400; cv.height = Math.round(400 * h / w); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); const u = cv.toDataURL('image/jpeg', .55); if (u !== VC.thumb.me) { VC.thumb.me = u; vcStage(); if (VC.room) Object.values(VC.peers).forEach(p => { const d = vcDc(p); if (d && d.bufferedAmount < 150000) try { d.send(JSON.stringify({ t: u })); } catch (e) {} }); } }
+          if (src && src.close) src.close();
+        } catch (e) {}
+        busy = false;
+      };
+      setTimeout(shot, 600); VC.thumbT = setInterval(shot, 5000);
+    }
+    function vcDc(p) { return p && (p.dc && p.dc.readyState === 'open' ? p.dc : p.old && p.old.dc.readyState === 'open' ? p.old.dc : null); }
+    async function vcCam() {
+      if (!VC.room) return;
+      if (VC.cam) { VC.cam.getTracks().forEach(t => t.stop()); VC.cam = null; }
+      else {
+        let st; try { st = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 15, max: 20 } } }); } catch (e) { triggerToast(L('Kamera tidak bisa dinyalakan. Izinkan kamera untuk situs ini, dan pastikan tidak dipakai aplikasi lain.', 'The camera could not start. Allow it for this site and make sure no other app is using it.')); return; }
+        if (!VC.room) { st.getTracks().forEach(t => t.stop()); return; }
+        VC.cam = st; st.getVideoTracks()[0].onended = () => { if (VC.cam === st) vcCam(); };
+      }
+      Object.values(VC.peers).forEach(vcSend); vcTell(vcHello()); vcStage(); vcRender();
+    }
+
+    // ---- Melihat layar orang lain ----
+    function vcTo(id, o) { const d = vcDc(VC.peers[id]); if (d) try { d.send(JSON.stringify(o)); } catch (e) {} }
+    function vcWatch(id) {
+      if (id === VC.watch) return vcViewSync();
+      if (id && !VC.peers[id]) { if (id !== VC.sid) triggerToast(L('Masih menyambung…', 'Still connecting…')); return; }
+      if (VC.watch) vcTo(VC.watch, { w: 0 });
+      VC.watch = id; if (id) vcTo(id, { w: 1 });
+      vcViewSync();
+    }
+    function vcStep(d) { const a = vcIn(VC.room).filter(p => p.id !== VC.sid && VC.peers[p.id]).map(p => p.id), i = a.indexOf(VC.watch); if (a.length) vcWatch(a[(i + d + a.length) % a.length]); }
+    function vcViewSync() {
+      const v = $('vc-view'), id = VC.watch, who = VC.people.find(p => p.id === id), p = VC.peers[id];
+      if (!id || !who || !p) { if (id) VC.watch = null; v.hidden = true; const x = v.querySelector('video'); if (x) x.srcObject = null; return; }
+      const src = p.st === 'ok' && p.scr ? p : p.old || p, inf = VC.info[id] || {}; v.hidden = false;
+      if (v._id !== id) { v._id = id; v.classList.remove('live'); v.querySelector('video').srcObject = null; }
+      vcPut(v.querySelector('header'), `<b>${escAttr(L('Layar ', 'Screen: ') + who.n)}</b><span class="n-dim">${inf.s ? L('Langsung', 'Live') : ''}</span><button class="n-btn" onclick="vcStep(-1)" aria-label="${L('Sebelumnya', 'Previous')}">←</button><button class="n-btn" onclick="vcStep(1)" aria-label="${L('Berikutnya', 'Next')}">→</button><button class="n-btn" onclick="vcWatch(null)">${L('Tutup', 'Close')}</button>`);
+      const vid = v.querySelector('video'); if (inf.s && src.scr && vid.srcObject !== src.scr) { vid.srcObject = src.scr; vid.play().catch(() => {}); } if (!inf.s) { vid.srcObject = null; v.classList.remove('live'); }
+      const bg = v.querySelector('img'), th = VC.thumb[id]; bg.hidden = !th; if (th && bg.src !== th) bg.src = th;
+      v.querySelector('p').textContent = inf.s ? L('Membuka layar…', 'Opening screen…') : inf.ph ? L(`${firstName(who.n)} masuk dari HP, jadi layarnya tidak bisa dibagikan.`, `${firstName(who.n)} joined from a phone, which cannot share its screen.`) : L('Layarnya sedang tidak dibagikan.', 'The screen is not being shared.');
+    }
+    const VC_STAGE = document.createElement('div'); VC_STAGE.id = 'vc-stage'; VC_STAGE.className = 'vc-stage'; VC_STAGE.hidden = true;
+    function vcStage() { // kotak per orang; elemen video dipertahankan supaya tidak berkedip
+      const ppl = VC.room ? vcIn(VC.room).slice().sort((a, b) => (b.id === VC.sid) - (a.id === VC.sid)) : []; VC_STAGE.hidden = !ppl.length;
+      [...VC_STAGE.children].forEach(c => { if (!ppl.some(p => p.id === c.dataset.id)) c.remove(); });
+      ppl.forEach((p, i) => {
+        const me = p.id === VC.sid, q = VC.peers[p.id], inf = me ? vcHello() : VC.info[p.id] || {}; let c = [...VC_STAGE.children].find(x => x.dataset.id === p.id);
+        if (!c) { c = document.createElement('button'); c.className = 'vc-tile'; c.dataset.id = p.id; c.innerHTML = '<span class="vc-scr"><img alt="" hidden><em></em><video muted autoplay playsinline hidden></video></span><span class="vc-cap"></span>'; c.onclick = () => { if (p.id !== VC.sid) vcWatch(p.id); }; }
+        if (VC_STAGE.children[i] !== c) VC_STAGE.insertBefore(c, VC_STAGE.children[i] || null);
+        c.classList.toggle('me', me); c.title = me ? L('Ini yang dilihat orang lain', 'This is what others see') : L('Klik untuk melihat layarnya langsung', 'Click to view the screen live');
+        const th = VC.thumb[me ? 'me' : p.id], img = c.querySelector('img'); img.hidden = !th; if (th && img.src !== th) img.src = th;
+        c.querySelector('em').textContent = th ? '' : inf.ph ? L('Dari HP, tanpa layar', 'On a phone, no screen') : inf.s ? L('Memuat layar…', 'Loading screen…') : q || me ? L('Layar tidak dibagikan', 'Screen not shared') : L('Menyambung…', 'Connecting…');
+        const v = c.querySelector('video'), st = inf.c ? (me ? VC.cam : q && ((q.st === 'ok' && q.cam) || (q.old && q.old.cam) || q.cam)) : null; v.hidden = !st; if (v.srcObject !== (st || null)) { v.srcObject = st || null; } if (st && v.paused) v.play().catch(() => {});
+        vcPut(c.querySelector('.vc-cap'), `<span class="vc-face" data-vcp="${vcKey(p)}">${nAv(p.n, 24)}</span><b>${escAttr(me ? p.n + L(' (kamu)', ' (you)') : p.n)}</b>${p.m ? vcIco('off', 15) : ''}${inf.c ? vcIco('cam', 15) : ''}`);
+      });
+      if (VC.watch) vcViewSync();
+    }
+
     // ---- Siapa yang sedang bicara ----
     function vcMeter(id, stream) { try { const src = VC.ctx.createMediaStreamSource(stream), an = VC.ctx.createAnalyser(); an.fftSize = 512; src.connect(an); VC.meters[id] = { src, an, buf: new Float32Array(512), till: 0 }; if (!VC.meterT) VC.meterT = setInterval(vcMeasure, 150); } catch (e) {} }
     function vcUnmeter(id) { const m = VC.meters[id]; if (!m) return; try { m.src.disconnect(); } catch (e) {} delete VC.meters[id]; delete VC.talk[id]; if (!Object.keys(VC.meters).length) { clearInterval(VC.meterT); VC.meterT = null; } }
@@ -11176,10 +11322,10 @@
     function vcRender() {
       const on = vcOn(), side = $('vc-side'), bar = $('vc-bar'); if (!side) return;
       side.hidden = !on; bar.hidden = !on || !VC.room; document.body.classList.toggle('vc-live', on && !!VC.room);
-      if (!on) { if (VC.room) { vcTell({ bye: 1 }); Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; } VC.people = []; return; } // keluar akun = keluar ruang
+      if (!on) { if (VC.room) { vcTell({ bye: 1 }); Object.keys(VC.peers).forEach(vcDrop); vcStopAll(); VC.room = null; VC.sid = ''; } VC.people = []; return; } // keluar akun = keluar ruang
       vcPut(side, vcSideHTML()); vcPut($('vc-team'), vcTeamHTML());
-      if (VC.room) { const ppl = vcIn(VC.room); vcPut(bar, `<button class="vc-where" onclick="switchTab('team')" title="${L('Lihat ruang', 'View room')}">${vcIco('vol')}<span><b>${escAttr(vcRoomName(VC.room))}</b><small>${ppl.length > 1 ? L(`${ppl.length} orang`, `${ppl.length} people`) + (vcMs() ? ` · <em class="${vcMsCls(vcMs())}" title="${L('Ping rata-rata ke anggota lain di ruang ini', 'Average ping to others in this room')}">${vcMs()} ms</em>` : '') : L('Menunggu yang lain', 'Waiting for others')}</small></span></button><span class="vc-faces">${ppl.slice(0, 6).map(p => vcFace(p, 30)).join('')}${ppl.length > 6 ? `<small>+${ppl.length - 6}</small>` : ''}</span><button class="n-ib ${VC.mute ? 'mute' : ''}" onclick="vcMute()" aria-pressed="${VC.mute}" aria-label="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}" title="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}">${vcIco(VC.mute ? 'off' : 'mic', 20)}</button><button class="n-ib leave" onclick="vcLeave()" aria-label="${L('Keluar ruang', 'Leave room')}" title="${L('Keluar ruang', 'Leave room')}">${vcIco('out', 20)}</button>`); }
-      vcTalkPaint();
+      if (VC.room) { const ppl = vcIn(VC.room); vcPut(bar, `<button class="vc-where" onclick="switchTab('team')" title="${L('Lihat ruang', 'View room')}">${vcIco('vol')}<span><b>${escAttr(vcRoomName(VC.room))}</b><small>${ppl.length > 1 ? L(`${ppl.length} orang`, `${ppl.length} people`) + (vcMs() ? ` · <em class="${vcMsCls(vcMs())}" title="${L('Ping rata-rata ke anggota lain di ruang ini', 'Average ping to others in this room')}">${vcMs()} ms</em>` : '') : L('Menunggu yang lain', 'Waiting for others')}</small></span></button><span class="vc-faces">${ppl.slice(0, 6).map(p => p.id === VC.sid ? vcFace(p, 30) : `<button onclick="vcWatch('${p.id}')" aria-label="${escAttr(L('Lihat layar ', 'View screen of ') + p.n)}">${vcFace(p, 30)}</button>`).join('')}${ppl.length > 6 ? `<small>+${ppl.length - 6}</small>` : ''}</span>${VC.seen.size ? `<span class="vc-seen" title="${escAttr(L('Sedang melihat layarmu: ', 'Viewing your screen: ') + ppl.filter(p => VC.seen.has(p.id)).map(p => p.n).join(', '))}">${vcIco('eye', 16)}${VC.seen.size}</span>` : ''}<button class="vc-b ${VC.mute ? 'mute' : ''}" onclick="vcMute()" aria-pressed="${VC.mute}" aria-label="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}">${vcIco(VC.mute ? 'off' : 'mic', 20)}<small>${VC.mute ? L('Bisu', 'Muted') : 'Mic'}</small></button><button class="vc-b ${VC.cam ? 'act' : ''}" onclick="vcCam()" aria-pressed="${!!VC.cam}" aria-label="${VC.cam ? L('Matikan kamera', 'Turn camera off') : L('Nyalakan kamera', 'Turn camera on')}">${vcIco(VC.cam ? 'cam' : 'camoff', 20)}<small>${L('Kamera', 'Camera')}</small></button><button class="vc-b leave" onclick="vcLeave()" aria-label="${L('Keluar ruang', 'Leave room')}">${vcIco('out', 20)}<small>${L('Keluar', 'Leave')}</small></button>`); }
+      vcStage(); vcTalkPaint();
     }
     function vcStatusChanged() { // kartu anggota di halaman Tim ikut status terbaru tanpa menggambar ulang seluruh halaman
       vcPut($('vc-side'), vcOn() ? vcSideHTML() : '');
@@ -11196,10 +11342,12 @@
     (function () {
       const s = document.createElement('div'); s.id = 'vc-side'; s.className = 'vc-side'; s.hidden = true; $('n-nav').after(s);
       const b = document.createElement('div'); b.id = 'vc-bar'; b.className = 'vc-bar'; b.hidden = true; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Voice'); document.body.appendChild(b);
+      const w = document.createElement('div'); w.id = 'vc-view'; w.className = 'vc-view'; w.hidden = true; w.setAttribute('role', 'dialog'); w.innerHTML = '<header></header><div><img alt=""><p></p><video muted autoplay playsinline></video></div>'; document.body.appendChild(w); w.querySelector('video').onplaying = () => w.classList.add('live');
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && VC.watch) { e.stopPropagation(); vcWatch(null); } }, true);
       const rn = renderNavGroups; renderNavGroups = function () { rn(); vcRender(); };
-      const tv = VIEW_RENDERERS.team; VIEW_RENDERERS.team = () => { tv(); const h = document.querySelector('#view-team .n-team .n-title'); if (h && vcOn()) { const d = document.createElement('div'); d.id = 'vc-team'; d.className = 'vc-rooms'; h.after(d); vcRender(); vcProbeAll(); } };
+      const tv = VIEW_RENDERERS.team; VIEW_RENDERERS.team = () => { tv(); const h = document.querySelector('#view-team .n-team .n-title'); if (h && vcOn()) { const d = document.createElement('div'); d.id = 'vc-team'; d.className = 'vc-rooms'; h.after(d); d.after(VC_STAGE); vcRender(); vcProbeAll(); } };
       window.addEventListener('pagehide', () => { if (VC.room) vcTell({ bye: 1 }); if (VC.room) try { navigator.sendBeacon(SYNC.url, new Blob([JSON.stringify({ action: 'voice', token: SYNC.token, leave: 1, sid: VC.sid })], { type: 'text/plain' })); } catch (e) {} });
-      window.addEventListener('pageshow', e => { if (e.persisted && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; vcRender(); } });
+      window.addEventListener('pageshow', e => { if (e.persisted && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopAll(); VC.room = null; VC.sid = ''; vcRender(); } });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) vcTick(); });
       setTimeout(vcTick, 2500); setTimeout(vcProbeAll, 6000);
     })();
