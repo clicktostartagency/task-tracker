@@ -1596,6 +1596,8 @@
     .vc-live .apple-canvas-content { padding-bottom:96px !important; }
     @media (max-width:1100px) { .vc-rooms { grid-template-columns:minmax(0,1fr); } }
     @media (max-width:860px) { .vc-bar { bottom:calc(74px + env(safe-area-inset-bottom)); } .vc-live .apple-canvas-content { padding-bottom:168px !important; } .vc-bar .vc-face:nth-child(n+4) { display:none; } }
+    .n-gear.out { color:var(--n-bad); margin-left:-6px; } .n-gear.out:hover { background:var(--n-badbg); } .collapsed .n-gear.out { margin-left:0; }
+    .kick-l { display:flex; flex-direction:column; gap:4px; max-height:46vh; overflow-y:auto; } .kick-l > div { display:flex; align-items:center; gap:12px; min-height:48px; } .kick-l b { display:block; font-size:14px; } .kick-l small { font-size:12px; color:var(--n-dim); }
   </style>
 </head>
 <body>
@@ -6392,7 +6394,7 @@
         let data;
         try { data = JSON.parse(text); } catch (e) { throw new Error(L('Respons bukan JSON — cek URL /exec dan akses "Anyone"', 'Response is not JSON — check the /exec URL and "Anyone" access')); }
         if (!data.ok) {
-          if (token && !cfg && (data.error === 'session_expired' || data.error === 'unauthorized') && typeof authLock === 'function') authLock(L('Sesi kamu berakhir atau aksesmu diubah admin. Silakan masuk lagi.', 'Your session ended or the admin changed your access. Please sign in again.'));
+          if (token && !cfg && (data.error === 'session_expired' || data.error === 'unauthorized') && typeof authLock === 'function') authLock(data.kicked ? L('Kamu dikeluarkan oleh admin. Masuk lagi dengan nama dan kode login.', 'An admin signed you out. Sign in again with your name and login code.') : L('Sesi kamu berakhir atau aksesmu diubah admin. Silakan masuk lagi.', 'Your session ended or the admin changed your access. Please sign in again.'), data.kicked);
           throw new Error(data.error === 'unauthorized' && !token && action !== 'login' ? L('Kode tim salah', 'Wrong team code') : data.error === 'admin_only' ? L('Hanya admin yang bisa melakukan ini', 'Only an admin can do this') : (data.error || 'error'));
         }
         return data;
@@ -9697,23 +9699,29 @@
     }
 
     // sesi habis / dicabut saat sedang dipakai: kunci layar, data lokal tetap aman sampai login lagi
-    function authLock(reason) {
-      if (document.body.classList.contains('locked')) return;
-      clearInterval(SYNC.pollTimer); clearInterval(TEAMNOW.timer);
-      SYNC.token = ''; SYNC.enabled = false;
-      const cfg = safeParse(lsGet(SK.backend), null); if (cfg) { cfg.token = ''; lsSet(SK.backend, JSON.stringify(cfg)); }
-      showLoginGate(reason || L('Sesi berakhir. Silakan masuk lagi.', 'Session ended. Please sign in again.'));
-    }
-    async function authLogout() {
-      const ok = await askConfirm({ title: L('Keluar dari workspace?', 'Sign out of the workspace?'), message: L('Data tim di browser ini dihapus (tetap aman di Google Sheet). Masuk lagi dengan nama dan kode login.', 'Team data is removed from this browser (it stays safe in Google Sheet). Sign in again with your name and login code.'), confirmText: L('Keluar', 'Sign out') });
-      if (!ok) return;
-      try { if (SYNC.enabled) { clearTimeout(SYNC.pushTimer); await syncPush(); } } catch (e) {}
+    function authWipe() { // hapus data tim dari browser ini
       const url = SYNC.url, oldSnap = (safeParse(lsGet(SK.snaps), []) || []).find(isOldSnap);
       clearInterval(SYNC.pollTimer); clearInterval(TEAMNOW.timer);
       ['projects', 'clients', 'settings', 'status', 'feedback', 'content', 'recurring', 'flows', 'files', 'snaps', 'premig', 'backend', 'syncBase'].forEach(k => { if (SK[k]) lsDel(SK[k]); });
       if (oldSnap) lsSet(SK.snaps, JSON.stringify([oldSnap]));
       ['agency_hub_v38_comments', 'agency_hub_v38_reports'].forEach(lsDel);
       lsDel('agency_me'); if (url) lsSet(SK_HUB_URL, url);
+    }
+    function authLock(reason, kicked) {
+      if (document.body.classList.contains('locked')) return;
+      const clean = kicked && !syncPendingCount(); // dikeluarkan admin: data tim ikut dibersihkan dari perangkat ini, kecuali masih ada perubahan yang belum terkirim
+      clearInterval(SYNC.pollTimer); clearInterval(TEAMNOW.timer);
+      SYNC.token = ''; SYNC.enabled = false;
+      const cfg = safeParse(lsGet(SK.backend), null); if (cfg) { cfg.token = ''; lsSet(SK.backend, JSON.stringify(cfg)); }
+      if (typeof vcRender === 'function') vcRender();
+      if (clean) { authWipe(); lsSet('agency_kicked', '1'); location.reload(); return; }
+      showLoginGate(reason || L('Sesi berakhir. Silakan masuk lagi.', 'Session ended. Please sign in again.'));
+    }
+    async function authLogout() {
+      const ok = await askConfirm({ title: L('Keluar dari workspace?', 'Sign out of the workspace?'), message: L('Data tim di browser ini dihapus (tetap aman di Google Sheet). Masuk lagi dengan nama dan kode login.', 'Team data is removed from this browser (it stays safe in Google Sheet). Sign in again with your name and login code.'), confirmText: L('Keluar', 'Sign out') });
+      if (!ok) return;
+      try { if (SYNC.enabled) { clearTimeout(SYNC.pushTimer); await syncPush(); } } catch (e) {}
+      authWipe();
       location.reload();
     }
     function authUserChip() {
@@ -10241,7 +10249,7 @@
       const sw = document.querySelector('.sb-theme-switcher'); if (!sw) return;
       let c = $('sb-user'); if (!c) { c = document.createElement('div'); c.id = 'sb-user'; sw.parentNode.insertBefore(c, sw); }
       if (!isLoggedIn()) { c.innerHTML = ''; return; }
-      c.innerHTML = `${nAv(SYNC.me.name, 34)}<div class="sbu-txt"><b>${escAttr(SYNC.me.name)}</b><span>${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}</span></div><button class="n-gear" title="${L('Pengaturan', 'Settings')}" aria-label="${L('Pengaturan', 'Settings')}" onclick="openWorkspaceMenu(event)">${nIco('gear', 18)}</button>`;
+      c.innerHTML = `${nAv(SYNC.me.name, 34)}<div class="sbu-txt"><b>${escAttr(SYNC.me.name)}</b><span>${SYNC.me.role === 'admin' ? 'Admin' : L('Anggota', 'Member')}</span></div><button class="n-gear" title="${L('Pengaturan', 'Settings')}" aria-label="${L('Pengaturan', 'Settings')}" onclick="openWorkspaceMenu(event)">${nIco('gear', 18)}</button><button class="n-gear out" title="${L('Logout', 'Log out')}" aria-label="${L('Logout', 'Log out')}" onclick="authLogout()"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></button>`;
     };
     openWorkspaceMenu = function (e) {
       openMenu(e, [
@@ -10257,7 +10265,7 @@
         { label: L('Tema gelap', 'Dark theme'), checked: !!APP_STATE.isDark, act: () => setThemeMode(!APP_STATE.isDark) },
         { label: APP_STATE.isMuted ? L('Suara: mati', 'Sound: off') : L('Suara: aktif', 'Sound: on'), act: toggleAudio },
         OWNER_URL && isLoggedIn() && !isAdmin() ? { label: L('Masuk sebagai admin (Gmail CTS)', 'Sign in as admin (CTS Gmail)'), act: ownerLogin } : null,
-        isLoggedIn() ? { label: L('Keluar', 'Sign out'), danger: true, act: authLogout } : null
+        isLoggedIn() ? { label: L('Logout', 'Log out'), danger: true, act: authLogout } : null
       ], { width: 250 });
     };
 
@@ -10844,10 +10852,28 @@
         ${G ? `<div class="n-card n-gline"><div class="n-row-m"><b>${G.none ? L('Garansi KPI belum diatur', 'KPI guarantee not set') : escAttr(G.head + ' ' + G.text)}</b><small>${G.none ? '' : escAttr(G.sub) + ' · '}Lead ${escAttr(firstName(p.lead))}</small></div>${nPill(G.tag, G.cls)}<button class="n-btn" onclick="switchTab('garansi')">${nIco('shield', 16)}${L('Pantau garansi', 'Track guarantee')}</button><button class="n-btn" onclick="openLaporan('${p.id}')">${nIco('doc', 16)}${L('Laporan bulanan', 'Monthly report')}</button></div>` : ''}`;
       el.insertBefore(head, el.firstChild);
     };
+    // ---- Admin: keluarkan anggota dari semua perangkatnya ----
+    const KICKED = {};
+    function kickOpen() { Object.keys(KICKED).forEach(k => delete KICKED[k]); kickPaint(); }
+    function kickPaint() {
+      const ppl = teamActive().filter(m => m.name !== meName()).map(m => ({ m, s: teamLiveStatus(m) })).sort((a, b) => (b.s && b.s.online ? 1 : 0) - (a.s && a.s.online ? 1 : 0));
+      openDynModal(`${dynHeader(L('Logout anggota', 'Log out members'))}<div class="sheet-body"><p class="n-dim">${L('Anggota keluar dari semua perangkatnya, paling lama sekitar 30 detik kalau tracker-nya terbuka. Kode login tetap sama, jadi mereka bisa masuk lagi. Untuk menutup akses, pakai Cabut akses di Anggota & kode login.', 'Members are signed out on all their devices, within about 30 seconds if the tracker is open. Login codes stay the same, so they can sign in again. To block someone, use Revoke in Members & login codes.')}</p>
+        <div class="kick-l">${ppl.map(({ m, s }) => `<div>${nAv(m.name, 30)}<span class="n-row-m"><b>${escAttr(m.name)}</b><small>${escAttr(KICKED[m.name] ? L('Sudah dikeluarkan', 'Signed out') : s ? s.text : '')}</small></span><button class="n-btn sm ${KICKED[m.name] ? '' : 'bad'}" data-n="${escAttr(m.name)}" ${KICKED[m.name] ? 'disabled' : ''} onclick="kickOne(this.dataset.n)">${KICKED[m.name] ? '✓' : 'Logout'}</button></div>`).join('')}</div>
+        <button class="n-btn bad" onclick="kickAll()">${L('Logout semua anggota', 'Log out everyone')}</button></div>`);
+    }
+    async function kickOne(name) {
+      if (!(await askConfirm({ title: L(`Logout ${name}?`, `Log out ${name}?`), message: L('Dia keluar dari semua perangkat dan harus memasukkan kode login lagi.', 'They are signed out everywhere and must enter their login code again.'), confirmText: 'Logout', danger: true }))) return;
+      try { await apiCall('authKick', { name }); kickDone([name]); triggerToast(L(`${firstName(name)} sudah dikeluarkan`, `${firstName(name)} was signed out`)); } catch (e) { triggerToast(L('Gagal: ', 'Failed: ') + e.message); }
+    }
+    async function kickAll() {
+      if (!(await askConfirm({ title: L('Logout semua anggota?', 'Log out everyone?'), message: L('Semua orang harus memasukkan kode login lagi. Kamu tetap masuk di browser ini, tapi keluar dari perangkatmu yang lain.', 'Everyone must enter their login code again. You stay signed in here, but are signed out on your other devices.'), confirmText: L('Logout semua', 'Log out everyone'), danger: true }))) return;
+      try { const r = await apiCall('authKick', { all: 1 }); if (r.session) { SYNC.token = r.session.token; SYNC.exp = r.session.exp; persistSyncMeta(); } kickDone(teamActive().map(m => m.name).filter(n => n !== meName())); triggerToast(L('Semua anggota sudah dikeluarkan', 'Everyone was signed out')); } catch (e) { triggerToast(L('Gagal: ', 'Failed: ') + e.message); }
+    }
+    function kickDone(names) { names.forEach(n => { KICKED[n] = 1; delete TEAMNOW.presence[n]; VC.people = VC.people.filter(p => p.n !== n); }); kickPaint(); vcRender(); vcStatusChanged(); }
     function teamCardsHTML() {
       const open = {}; eachTask(a => { if (!a.done) open[a.pic] = (open[a.pic] || 0) + 1; });
       const ppl = teamActive().map(m => { const s = teamLiveStatus(m); return { m, s, r: s ? (s.online ? 0 : 1) : 2 }; }).sort((a, b) => a.r - b.r);
-      return `<div class="n-title"><div><h1>${L('Tim', 'Team')}</h1><p>${L(`${ppl.length} anggota`, `${ppl.length} members`)}${ppl.some(x => x.s) ? ` · ${ppl.filter(x => x.s && x.s.online).length} online` : ''}</p></div><div class="n-btns">${isAdmin() ? `<button class="n-btn" onclick="switchTab('auto')">${nIco('bolt', 16)}${L('Otomatisasi', 'Automations')}</button>` : ''}<button class="n-btn" onclick="openSettingsModal('team')">${nIco('gear', 16)}${isAdmin() ? L('Anggota & kode login', 'Members & login codes') : L('Daftar anggota', 'Member list')}</button></div></div>
+      return `<div class="n-title"><div><h1>${L('Tim', 'Team')}</h1><p>${L(`${ppl.length} anggota`, `${ppl.length} members`)}${ppl.some(x => x.s) ? ` · ${ppl.filter(x => x.s && x.s.online).length} online` : ''}</p></div><div class="n-btns">${isAdmin() ? `<button class="n-btn" onclick="switchTab('auto')">${nIco('bolt', 16)}${L('Otomatisasi', 'Automations')}</button>` : ''}${isLoggedIn() && isAdmin() ? `<button class="n-btn" onclick="kickOpen()">${vcIco('out', 16)}${L('Logout anggota', 'Log out members')}</button>` : ''}<button class="n-btn" onclick="openSettingsModal('team')">${nIco('gear', 16)}${isAdmin() ? L('Anggota & kode login', 'Members & login codes') : L('Daftar anggota', 'Member list')}</button></div></div>
         <div class="n-ppl">${ppl.map(({ m, s }) => `<button class="n-card n-pp" onclick="TV.client='ALL'; TV.mine=false; APP_STATE.picFilter=this.dataset.n; switchTab('table')" data-n="${escAttr(m.name)}" title="${L('Lihat tugasnya', 'See their tasks')}"><span class="n-pp-a">${nAv(m.name, 36)}${s ? `<i style="${s.hollow ? `border-color:${s.color};background:var(--apple-card)` : `background:${s.color}`}"></i>` : ''}</span><span class="n-row-m"><b>${escAttr(m.name)}</b><small>${escAttr(s ? s.text : (m.role || m.pos || ''))}</small></span><span class="n-dim">${open[m.name] || 0}</span></button>`).join('')}</div>`;
     }
     const _renderTeamView = renderTeamView; renderTeamView = function () {
@@ -11158,6 +11184,7 @@
     function vcStatusChanged() { // kartu anggota di halaman Tim ikut status terbaru tanpa menggambar ulang seluruh halaman
       vcPut($('vc-side'), vcOn() ? vcSideHTML() : '');
       const host = document.querySelector('#view-team .n-team'); if (!host || APP_STATE.activeTab !== 'team') return;
+      if (vcOn() && !$('vc-team')) { renderAllViews(); return; } // halaman tergambar sebelum login selesai dimuat
       const t = document.createElement('div'); t.innerHTML = teamCardsHTML(); const a = host.querySelector('.n-ppl'), b = t.querySelector('.n-ppl'), h = host.querySelector('.n-title p'), g = t.querySelector('.n-title p');
       if (a && b && a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; if (h && g) h.textContent = g.textContent;
       vcTalkPaint();
@@ -11190,7 +11217,8 @@
     updatePersistBadge(false);
     const glHash = /[#&]gl=([A-Z0-9]{32})\b/.exec(location.hash || '');
     if (glHash) { history.replaceState(null, '', location.pathname); AUTH.gl = glHash[1]; showLoginGate(); loginSubmit(); }
-    else if (authSavedSession()) { initSync(); authUserChip(); } else showLoginGate(hubUrlFromHash() ? L('Kamu diundang ke workspace tim. Masuk dengan nama dan kode login dari admin.', 'You were invited to the team workspace. Sign in with your name and the login code from your admin.') : '');
+    else if (authSavedSession()) { initSync(); authUserChip(); } else if (lsGet('agency_kicked')) { lsDel('agency_kicked'); showLoginGate(L('Kamu dikeluarkan oleh admin. Masuk lagi dengan nama dan kode login.', 'An admin signed you out. Sign in again with your name and login code.')); }
+    else showLoginGate(hubUrlFromHash() ? L('Kamu diundang ke workspace tim. Masuk dengan nama dan kode login dari admin.', 'You were invited to the team workspace. Sign in with your name and the login code from your admin.') : '');
     setInterval(() => { if (generateRecurringTasks(true)) safeRender(); }, 30 * 60 * 1000);
     if (APP_STATE._migratedNotice) setTimeout(() => triggerToast(L('Data lama dipindah ke format baru. Salinan aslinya tetap disimpan (menu ⋯ → Tim, departemen & data).', 'Old data migrated to the new format. The original copy is kept (⋯ menu → Team, departments & data).')), 700);
   </script>
