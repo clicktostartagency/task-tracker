@@ -1635,6 +1635,9 @@
     .mem-pop { position:fixed; z-index:9000; width:300px; border-radius:14px; overflow:hidden; background:var(--apple-card); color:var(--apple-text); border:1px solid var(--apple-border-strong); box-shadow:0 12px 40px rgba(15,23,42,.28); } .mem-pop[hidden] { display:none; } .mp-b { height:64px; } .mp-a { position:absolute; left:16px; top:26px; border-radius:50%; border:6px solid var(--apple-card); background:var(--apple-card); } .mp-a .n-av { font-size:26px; } .mp-a .md { --s:16px; right:0; bottom:0; border-width:4px; }
     .mp-c { padding:48px 16px 16px; display:flex; flex-direction:column; gap:4px; font-size:14px; } .mp-n { font-size:20px; } .mp-c > span { color:var(--n-dim); font-size:13px; } .mp-c p { display:flex; align-items:center; gap:8px; margin:8px 0 0; } .mp-c h4 { font-size:12px; font-weight:700; color:var(--n-dim); margin:12px 0 2px; } .mp-w { display:flex; align-items:flex-start; gap:10px; border:0; background:none; color:inherit; text-align:left; cursor:pointer; padding:5px 6px; margin:0 -6px; border-radius:8px; font-size:14px; } .mp-w:hover { background:var(--n-mute); } .mp-w i { margin-top:5px; } .mp-w small { display:block; font-size:12px; color:var(--n-dim); } .mp-s { display:flex; gap:10px; align-items:center; } .mp-s .bad { color:var(--n-bad); font-weight:600; font-size:13px; } .mp-x { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     @media (max-width:860px) { .mem-pop { left:10px; right:10px; bottom:calc(14px + env(safe-area-inset-bottom)); width:auto; } }
+    .mem { transition:width .18s ease; } .mh { display:flex; align-items:center; gap:8px; padding:0 4px 10px 8px; } .mh b { flex:1; font-size:14px; white-space:nowrap; } .mh button { width:32px; height:32px; flex:none; border:1px solid var(--apple-border); border-radius:50%; background:none; color:var(--n-dim); font-size:17px; line-height:1; cursor:pointer; } .mh button:hover { background:var(--n-mute); color:var(--apple-text); }
+    .mem.min { width:64px; } .mem.min :is(.mh b, .mr-t, .mg u, .mr > svg) { display:none; } .mem.min .mh { justify-content:center; padding:0 0 10px; } .mem.min .mr { justify-content:center; padding:5px 0; } .mem.min .mg { justify-content:center; padding:0; pointer-events:none; } .mem.min .mg span { display:none; } .mem.min .mg svg { display:block; } .mem.min section { margin-bottom:0; padding-bottom:6px; } .mem.min section + section { border-top:1px solid var(--apple-border); padding-top:6px; } .mem.min .mg:not(:has(svg)) { display:none; }
+    @media (prefers-reduced-motion:reduce) { .mem { transition:none; } }
   </style>
 </head>
 <body>
@@ -11406,7 +11409,7 @@
     }
     function memRow(m) {
       const k = memKind(m), v = vcOf(m.name), note = memNote(m, k), tag = String(m.dept || '').trim().slice(0, 8);
-      return `<button class="mr ${k === 'off' ? 'off' : ''}" data-n="${escAttr(m.name)}" onclick="memOpen(event, this.dataset.n)"><span class="mr-a" ${v ? `data-vcp="${vcKey(v)}"` : ''}>${nAv(m.name, 34)}${memDot(k)}</span><span class="mr-t"><span><b>${escAttr(m.name)}</b>${tag ? `<em>${escAttr(tag)}</em>` : ''}</span>${note ? `<small>${escAttr(note)}</small>` : ''}</span>${v && v.m ? vcIco('off', 15) : ''}</button>`;
+      return `<button class="mr ${k === 'off' ? 'off' : ''}" data-n="${escAttr(m.name)}" onclick="memOpen(event, this.dataset.n)" title="${escAttr(m.name)}"><span class="mr-a" ${v ? `data-vcp="${vcKey(v)}"` : ''}>${nAv(m.name, 34)}${memDot(k)}</span><span class="mr-t"><span><b>${escAttr(m.name)}</b>${tag ? `<em>${escAttr(tag)}</em>` : ''}</span>${note ? `<small>${escAttr(note)}</small>` : ''}</span>${v && v.m ? vcIco('off', 15) : ''}</button>`;
     }
     function memHTML() {
       const ord = { on: 0, dnd: 1, idle: 2, off: 3 }, ppl = teamActive().map(m => ({ m, k: memKind(m), v: vcOf(m.name) })).sort((a, b) => ord[a.k] - ord[b.k] || a.m.name.localeCompare(b.m.name)), G = [];
@@ -11414,10 +11417,13 @@
       const on = ppl.filter(x => !x.v && x.k !== 'off'), off = ppl.filter(x => x.k === 'off' && !x.v); if (on.length) G.push(['on', 'Online', on]); if (off.length) G.push(['off', 'Offline', off]);
       return G.map(([id, lab, a, room]) => `<section><button class="mg" aria-expanded="${!MEM.shut[id]}" onclick="memShut('${id}')">${room ? vcIco('vol', 15) : ''}<span>${escAttr(lab)} — ${a.length}</span><u>${MEM.shut[id] ? '›' : '⌄'}</u></button>${MEM.shut[id] ? '' : a.map(x => memRow(x.m)).join('')}</section>`).join('');
     }
+    function memMin() { return lsGet('agency_mem_min') === '1'; }
+    function memFold() { lsSet('agency_mem_min', memMin() ? '0' : '1'); memClose(); memRender(); const b = document.querySelector('#mem .mh button'); if (b) b.focus({ preventScroll: true }); }
+    function memHead() { const min = memMin(), t = min ? L('Buka daftar anggota', 'Expand member list') : L('Lipat daftar anggota', 'Collapse member list'); return `<div class="mh"><b>${L('Anggota', 'Members')} — ${teamActive().length}</b><button onclick="memFold()" aria-expanded="${!min}" aria-label="${t}" title="${t}">${min ? '‹' : '›'}</button></div>`; }
     function memShut(id) { MEM.shut[id] = !MEM.shut[id]; lsSet('agency_mem_shut', JSON.stringify(MEM.shut)); memRender(); }
     function memRender() {
       const P = $('mem'); if (!P) return; const on = memOn(); P.hidden = !on; document.body.classList.toggle('mem-on', on);
-      const html = isLoggedIn() ? memHTML() : ''; if (on) vcPut(P, html); vcPut($('mem-in'), html); if (MEM.pop) memPop(); vcTalkPaint();
+      const html = isLoggedIn() ? memHTML() : ''; P.classList.toggle('min', memMin()); if (on) vcPut(P, memHead() + html); vcPut($('mem-in'), html); if (MEM.pop) memPop(); vcTalkPaint();
     }
     // ---- Kartu profil ----
     function memOpen(e, name) { e.stopPropagation(); if (MEM.pop === name) return memClose(); MEM.pop = name; MEM.at = e.currentTarget.getBoundingClientRect(); memPop(); const b = document.querySelector('#mem-pop button'); if (b) b.focus({ preventScroll: true }); }
