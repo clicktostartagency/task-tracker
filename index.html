@@ -11052,13 +11052,17 @@
       try { const r = await apiCall('voiceMove', { to: k, srv: id }); VC.srv = r.srv; if (VC.room === k) { await vcUse(id); vcTell({ mv: 1 }); } triggerToast(L(`${vcRoomName(k)} pindah ke ${vcSrvName(id)}`, `${vcRoomName(k)} moved to ${vcSrvName(id)}`)); vcRender(); }
       catch (e) { triggerToast(e.message); }
     }
-    async function vcProbe(h) { // ping dari browser ini ke server: waktu jawaban STUN, diambil yang tercepat dari 3 kali
-      const c = VC.probe[h]; if (c && Date.now() - c.t < 300000) return c.ms; VC.probe[h] = { ms: c ? c.ms : 0, t: Date.now() }; let best = 0;
-      for (let i = 0; i < 3; i++) {
-        const ms = await new Promise(ok => { const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:' + h }] }), end = v => { clearTimeout(to); pc.close(); ok(v); }, to = setTimeout(() => end(0), 2500); let t = 0; pc.onicecandidate = e => { if (e.candidate && / typ srflx/.test(e.candidate.candidate)) end(Math.max(1, Math.round(performance.now() - t))); else if (!e.candidate) end(0); }; pc.createDataChannel('x'); pc.createOffer().then(o => { t = performance.now(); return pc.setLocalDescription(o); }).catch(() => end(0)); });
-        if (ms && (!best || ms < best)) best = ms; if (!ms) break;
-      }
-      VC.probe[h].ms = best; vcRender(); return best;
+    async function vcProbe(h) { // perkiraan ping dari browser ini ke server, diambil yang tercepat dari 3 kali
+      const c = VC.probe[h]; if (c && Date.now() - c.t < 300000) return c.p; const rec = VC.probe[h] = { ms: c ? c.ms : 0, t: Date.now() };
+      rec.p = (async () => {
+        const cf = /cloudflare\.com/.test(h), ice = cf ? { urls: 'stun:' + VC_NEAR } : { urls: 'turn:' + h + '?transport=udp', username: 'ping', credential: 'ping' }; let best = 0;
+        for (let i = 0; i < 3; i++) { // Cloudflare: jawaban STUN = 1 kali bolak-balik. Lainnya: server menolak akses palsu setelah 2 kali bolak-balik, jadi tidak perlu akun
+          const ms = await new Promise(ok => { const pc = new RTCPeerConnection({ iceServers: [ice] }), end = v => { clearTimeout(to); pc.close(); ok(v); }, to = setTimeout(() => end(0), 2500); let t = 0; const el = () => Math.max(1, Math.round((performance.now() - t) / (cf ? 1 : 2))); pc.onicecandidate = e => { if (e.candidate && / typ srflx/.test(e.candidate.candidate)) end(el()); }; pc.onicecandidateerror = e => { if (!cf && e.errorCode < 700) end(el()); }; pc.createDataChannel('x'); pc.createOffer().then(o => { t = performance.now(); return pc.setLocalDescription(o); }).catch(() => end(0)); });
+          if (ms && (!best || ms < best)) best = ms; if (!ms) break;
+        }
+        rec.ms = best; vcRender(); return best;
+      })();
+      return rec.p;
     }
     const VC_NEAR = 'stun.cloudflare.com:3478';
     function vcHost(id) { const x = VC.srv.list.find(y => y.id === id); return x ? x.h : VC_NEAR; }
