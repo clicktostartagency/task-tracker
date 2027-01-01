@@ -1588,6 +1588,7 @@
     .vc-ppl { display:flex; flex-wrap:wrap; gap:12px 18px; min-height:38px; align-items:center; } .vc-ppl p { font-size:14px; color:var(--n-dim); } .vc-p { display:flex; align-items:center; gap:10px; } .vc-p b { display:block; font-size:14px; } .vc-p small { font-size:12px; color:var(--n-dim); } .vc-p small.bad { color:var(--n-bad); }
     .vc-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:600; display:flex; align-items:center; gap:12px; padding:8px 10px 8px 16px; border-radius:16px; background:var(--apple-card); border:1px solid var(--apple-border-strong); box-shadow:0 8px 28px rgba(15,23,42,.22); max-width:calc(100vw - 24px); }
     .vc-where { display:flex; align-items:center; gap:10px; border:0; background:none; color:var(--n-ok); cursor:pointer; text-align:left; min-height:44px; } .vc-where b { display:block; font-size:14px; white-space:nowrap; } .vc-where small { font-size:12px; color:var(--n-dim); white-space:nowrap; }
+    .vc-where em { font-style:normal; font-weight:600; } .vc-where em.ok { color:var(--n-ok); } .vc-where em.mid { color:var(--n-warn); } .vc-where em.bad { color:var(--n-bad); }
     .vc-faces { display:flex; align-items:center; gap:9px; padding:0 4px; } .vc-faces small { color:var(--n-dim); font-size:12px; } .vc-bar .mute { background:var(--n-badbg); color:var(--n-bad); border-color:transparent; } .vc-bar .leave { background:#dc2626; border-color:#dc2626; color:#fff; }
     .vc-live .apple-canvas-content { padding-bottom:96px !important; }
     @media (max-width:1100px) { .vc-rooms { grid-template-columns:minmax(0,1fr); } }
@@ -10868,7 +10869,7 @@
     // v39: RUANG SUARA — suara langsung antar-browser; server hanya mengantar data penyambungan
     // =====================================================================
     const VC_ROOMS = [{ k: 'kerja', id: 'Ruang Kerja', en: 'Work Room' }, { k: 'santai', id: 'Santai', en: 'Lounge' }, { k: 'meeting', id: 'Meeting', en: 'Meeting' }];
-    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {} };
+    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {}, byes: {} };
     const VC_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
     const VC_MIC = '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
     function vcIco(k, s = 18) { return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${{ vol: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', mic: VC_MIC, off: VC_MIC + '<path d="M4 4l16 16"/>', out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>' }[k]}</svg>`; }
@@ -10880,7 +10881,7 @@
     // ---- Penyambungan ----
     async function vcMic() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
-      try { VC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); return true; } catch (e) { return false; }
+      try { VC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1, latency: { ideal: .01 } } }); return true; } catch (e) { return false; }
     }
     function vcTrack() { return VC.stream ? VC.stream.getAudioTracks()[0] : null; }
     async function vcJoin(k) {
@@ -10892,19 +10893,19 @@
         if (VC.room) await vcLeave(true);
         VC.ctx = VC.ctx || new (window.AudioContext || window.webkitAudioContext)(); VC.ctx.resume().catch(() => {});
         const mic = await vcMic();
-        VC.sid = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join(''); VC.mute = !mic; VC.out = [];
-        const r = await apiCall('voice', { room: k, sid: VC.sid, mute: VC.mute, join: 1 });
-        VC.room = k;
+        VC.sid = Date.now().toString(16) + [...crypto.getRandomValues(new Uint8Array(5))].map(b => b.toString(16).padStart(2, '0')).join(''); VC.mute = !mic; VC.out = []; VC.room = k;
+        await Promise.all(vcIn(k).filter(p => p.n !== meName()).map(p => vcOffer(p.id).catch(() => vcDrop(p.id)))); // ajakan menyambung dikirim bersama permintaan masuk: hemat satu putaran ke server
+        const r = await apiCall('voice', { room: k, sid: VC.sid, mute: VC.mute, join: 1, sig: VC.out.splice(0) });
         if (mic) { vcTrack().enabled = true; vcMeter('me', VC.stream); }
         else triggerToast(L('Mikrofon tidak diizinkan. Kamu masuk sebagai pendengar.', 'Microphone not allowed. You joined as a listener.'));
         playAppleSound('done'); vcApply(r);
-      } catch (e) { vcStopMic(); triggerToast(e.message === 'room_full' ? L('Ruang ini penuh (maks. 16 orang)', 'This room is full (16 people max)') : L('Gagal masuk ruang: ', 'Could not join: ') + e.message); }
+      } catch (e) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; VC.out = []; triggerToast(e.message === 'room_full' ? L('Ruang ini penuh (maks. 16 orang)', 'This room is full (16 people max)') : L('Gagal masuk ruang: ', 'Could not join: ') + e.message); }
       VC.joining = null; vcRender(); vcSchedule();
     }
     function vcStopMic() { if (VC.stream) VC.stream.getTracks().forEach(t => t.stop()); VC.stream = null; vcUnmeter('me'); }
     async function vcLeave(quiet) {
       if (!VC.room) return;
-      const sid = VC.sid; VC.room = null; VC.sid = ''; VC.out = [];
+      const sid = VC.sid; vcTell({ bye: 1 }); VC.room = null; VC.sid = ''; VC.out = [];
       Object.keys(VC.peers).forEach(vcDrop); vcStopMic();
       VC.people = VC.people.filter(p => p.id !== sid);
       if (!quiet) playAppleSound('click');
@@ -10920,33 +10921,57 @@
       }
       VC.mute = !VC.mute; if (vcTrack()) vcTrack().enabled = !VC.mute;
       const me = vcOf(meName()); if (me) me.m = VC.mute;
-      vcRender(); vcTick();
+      vcTell({ m: VC.mute }); vcRender(); vcTick();
     }
     function vcSend(p) { // pasang mikrofon ke sambungan tanpa negosiasi ulang
       const t = p.pc.getTransceivers()[0]; if (!t) return;
       t.sender.replaceTrack(vcTrack()).catch(() => {});
-      try { const q = t.sender.getParameters(); if (q.encodings && q.encodings[0]) { q.encodings[0].maxBitrate = 28000; t.sender.setParameters(q).catch(() => {}); } } catch (e) {}
+      try { const q = t.sender.getParameters(); if (q.encodings && q.encodings[0]) { Object.assign(q.encodings[0], { maxBitrate: 28000, priority: 'high', networkPriority: 'high' }); t.sender.setParameters(q).catch(() => {}); } } catch (e) {}
     }
     function vcPeer(id, a) { // a = nomor percobaan sambungan
       const old = VC.peers[id], tries = old ? old.tries + 1 : 1; if (old) vcDrop(id);
-      const pc = new RTCPeerConnection({ iceServers: VC_ICE }), p = VC.peers[id] = { id, a, pc, tries, t: Date.now(), st: 'wait', el: null };
+      const pc = new RTCPeerConnection({ iceServers: VC_ICE }), p = VC.peers[id] = { id, a, pc, tries, t: Date.now(), st: 'wait', el: null, ms: 0 };
+      p.dc = pc.createDataChannel('v', { negotiated: true, id: 0 }); // kabar kilat antar-anggota: mute, keluar, ada yang baru
+      p.dc.onopen = () => vcTell({ m: VC.mute }, p); p.dc.onmessage = e => vcHear(p, safeParse(e.data, null));
       pc.ontrack = e => {
+        try { e.receiver.jitterBufferTarget = 0; } catch (x) {} try { e.receiver.playoutDelayHint = 0; } catch (x) {} // penyangga sekecil mungkin; browser menambah sendiri kalau jaringan goyang
         const s = new MediaStream([e.track]); p.el = document.createElement('audio'); p.el.autoplay = true; p.el.setAttribute('playsinline', ''); p.el.className = 'vc-audio'; p.el.srcObject = s; document.body.appendChild(p.el);
         p.el.play().catch(() => {}); vcMeter(id, s);
       };
       pc.onconnectionstatechange = () => {
         if (VC.peers[id] !== p) return;
         const c = pc.connectionState;
-        if (c === 'connected') { p.st = 'ok'; p.tries = 0; p.bad = 0; } else if (c === 'failed') { p.st = 'bad'; p.bad = p.bad || Date.now(); } else if (c === 'disconnected') p.bad = p.bad || Date.now();
+        if (c === 'connected') { p.st = 'ok'; p.tries = 0; p.bad = 0; vcPing(); } else if (c === 'failed') { p.st = 'bad'; p.bad = p.bad || Date.now(); } else if (c === 'disconnected') p.bad = p.bad || Date.now();
         vcRender();
       };
       return p;
     }
     function vcDrop(id) { const p = VC.peers[id]; if (!p) return; delete VC.peers[id]; p.pc.onconnectionstatechange = null; p.pc.close(); if (p.el) { p.el.srcObject = null; p.el.remove(); } vcUnmeter(id); }
-    function vcGather(pc) { return new Promise(ok => { if (pc.iceGatheringState === 'complete') return ok(); const t = setTimeout(ok, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); ok(); } }); }); }
+    function vcGather(pc) { // cukup sampai alamat publik ketemu; tidak menunggu semua server STUN
+      return new Promise(ok => {
+        if (pc.iceGatheringState === 'complete') return ok();
+        let t = setTimeout(ok, 1500), hit = false;
+        pc.addEventListener('icecandidate', e => { if (!e.candidate) { clearTimeout(t); ok(); } else if (!hit && / typ srflx/.test(e.candidate.candidate)) { hit = true; clearTimeout(t); t = setTimeout(ok, 120); } });
+      });
+    }
+    function vcTell(o, only) { (only ? [only] : Object.values(VC.peers)).forEach(p => { if (p.dc && p.dc.readyState === 'open') try { p.dc.send(JSON.stringify(o)); } catch (e) {} }); }
+    function vcHear(p, o) {
+      if (!o || VC.peers[p.id] !== p) return;
+      const who = VC.people.find(x => x.id === p.id);
+      if ('m' in o && who) { who.m = !!o.m; p.m = { v: !!o.m, t: Date.now() }; vcRender(); vcStatusChanged(); }
+      if (o.bye) { VC.people = VC.people.filter(x => x.id !== p.id); VC.byes[p.id] = Date.now(); vcDrop(p.id); playAppleSound('click'); vcRender(); vcStatusChanged(); }
+      if (o.nu && !VC.people.some(x => x.id === o.nu)) vcTick();
+    }
+    async function vcPing() { // ping = waktu bolak-balik suara ke tiap orang, diukur browser
+      if (!VC.room) return;
+      await Promise.all(Object.values(VC.peers).map(async p => { if (p.st !== 'ok') return; try { (await p.pc.getStats()).forEach(r => { if (r.type === 'candidate-pair' && r.nominated && r.state === 'succeeded' && r.currentRoundTripTime !== undefined) p.ms = Math.max(1, Math.round(r.currentRoundTripTime * 1000)); }); } catch (e) {} }));
+      vcRender();
+    }
+    setInterval(() => { if (VC.room && !document.hidden) vcPing(); }, 3000);
+    function vcSdp(x) { return Object.keys(VC.peers).length > 4 || /a=ptime:/.test(x) ? x : x.replace(/(a=rtpmap:\d+ opus\/48000\/2\r\n)/, '$1a=ptime:10\r\n'); } // paket suara 10 md untuk ruang kecil; ruang besar tetap 20 md supaya hemat kuota
     async function vcFlush(p, type) {
       await vcGather(p.pc); if (VC.peers[p.id] !== p || !VC.room) return;
-      VC.out.push({ to: p.id, d: JSON.stringify({ a: p.a, type, sdp: p.pc.localDescription.sdp }) }); vcTick();
+      VC.out.push({ to: p.id, d: JSON.stringify({ a: p.a, type, sdp: vcSdp(p.pc.localDescription.sdp) }) }); vcTick();
     }
     async function vcOffer(id) {
       const p = vcPeer(id, Date.now());
@@ -10968,7 +10993,8 @@
     }
     function vcApply(r) {
       const before = new Set(vcIn(VC.room).map(p => p.id));
-      VC.people = r.voice || [];
+      const nowP = Date.now(); VC.people = (r.voice || []).filter(p => !(nowP - (VC.byes[p.id] || 0) < 15000));
+      VC.people.forEach(p => { const q = VC.peers[p.id]; if (p.id === VC.sid) p.m = VC.mute; else if (q && q.m && nowP - q.m.t < 8000) p.m = q.m.v; });
       if (r.presence) { TEAMNOW.presence = r.presence; TEAMNOW.fetchedAt = Date.now(); }
       if (r.moved && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; triggerToast(L('Kamu masuk ruang suara dari perangkat lain', 'You joined the voice room from another device')); }
       if (VC.room) {
@@ -10976,11 +11002,11 @@
         (r.sig || []).forEach(s => vcSignal(s.from, s.d).catch(() => vcDrop(s.from)));
         Object.keys(VC.peers).forEach(id => { if (!ids.has(id)) { const p = VC.peers[id]; if (p.gone) vcDrop(id); else p.gone = 1; } else VC.peers[id].gone = 0; });
         others.forEach(o => {
-          if (VC.sid > o.id) return; // satu sisi saja yang memulai
+          if (VC.sid < o.id) return; // yang baru masuk memulai, jadi tidak perlu menunggu giliran cek anggota lain
           const p = VC.peers[o.id], wait = p && p.tries > 4 ? 60000 : 20000;
           if (!p || (p.bad && now - p.bad > (p.st === 'bad' ? 0 : 8000) && now - p.t > 6000) || (p.st !== 'ok' && now - p.t > wait)) vcOffer(o.id).catch(() => vcDrop(o.id));
         });
-        if (before.size) { const fresh = others.some(o => !before.has(o.id)), left = [...before].some(id => id !== VC.sid && !ids.has(id)); if (fresh) playAppleSound('done'); else if (left) playAppleSound('click'); }
+        if (before.size) { const nu = others.find(o => !before.has(o.id)), fresh = !!nu; if (nu) vcTell({ nu: nu.id }); const left = [...before].some(id => id !== VC.sid && !ids.has(id)); if (fresh) playAppleSound('done'); else if (left) playAppleSound('click'); }
       }
       vcRender(); vcStatusChanged();
     }
@@ -10995,8 +11021,9 @@
     }
     function vcSchedule() {
       clearTimeout(VC.timer);
+      const first = VC.room && vcIn(VC.room).every(p => p.id >= VC.sid); // satu penjaga pintu per ruang memeriksa lebih sering, lalu mengabari yang lain
       const pend = VC.room && vcIn(VC.room).some(p => p.id !== VC.sid && !(VC.peers[p.id] && VC.peers[p.id].st === 'ok' && !VC.peers[p.id].bad) && !(VC.peers[p.id] && VC.peers[p.id].tries > 4));
-      VC.timer = setTimeout(() => { if (VC.room || !document.hidden) vcTick(); else vcSchedule(); }, VC.room ? (pend ? 2000 : 5000) : 20000);
+      VC.timer = setTimeout(() => { if (VC.room || !document.hidden) vcTick(); else vcSchedule(); }, VC.room ? (pend ? 400 : first ? 800 : 5000) : 20000);
     }
 
     // ---- Siapa yang sedang bicara ----
@@ -11012,6 +11039,8 @@
     function vcKey(p) { return p.id === VC.sid ? 'me' : p.id; }
     function vcState(p) { if (!VC.room || p.r !== VC.room || p.id === VC.sid) return ''; const q = VC.peers[p.id]; return q && q.st === 'ok' && !q.bad ? '' : q && (q.st === 'bad' || q.tries > 2) ? 'bad' : 'wait'; }
     function vcFace(p, s) { const st = vcState(p), t = p.n + (p.m ? L(' · mikrofon mati', ' · muted') : '') + (st === 'bad' ? L(' · tidak tersambung', ' · not connected') : st ? L(' · menyambung…', ' · connecting…') : ''); return `<span class="vc-face ${st}" data-vcp="${vcKey(p)}" title="${escAttr(t)}">${nAv(p.n, s)}${p.m ? `<i>${vcIco('off', 10)}</i>` : ''}</span>`; }
+    function vcMs() { const a = Object.values(VC.peers).filter(p => p.st === 'ok' && p.ms).map(p => p.ms); return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0; }
+    function vcMsCls(n) { return n < 100 ? 'ok' : n < 200 ? 'mid' : 'bad'; }
     function vcSideHTML() {
       const on = teamActive().filter(m => { const s = teamLiveStatus(m); return s && s.online; });
       return `<h3>${L('Ruang suara', 'Voice rooms')}</h3>${VC_ROOMS.map(r => { const ppl = vcIn(r.k), here = VC.room === r.k; return `<button class="vc-r ${here ? 'on' : ''}" onclick="vcJoin('${r.k}')" title="${here ? L('Kamu di sini', 'You are here') : L('Klik untuk masuk', 'Click to join')}">${vcIco('vol')}<span>${escAttr(L(r.id, r.en))}</span>${VC.joining === r.k ? '<small>…</small>' : ppl.length ? `<small>${ppl.length}</small>` : ''}</button>${ppl.length ? `<ul>${ppl.map(p => `<li>${vcFace(p, 22)}<span>${escAttr(p.n)}</span></li>`).join('')}</ul>` : ''}`; }).join('')}
@@ -11021,7 +11050,7 @@
       return VC_ROOMS.map(r => {
         const ppl = vcIn(r.k), here = VC.room === r.k;
         return `<section class="n-card vc-card ${here ? 'on' : ''}"><header>${vcIco('vol', 20)}<h2>${escAttr(L(r.id, r.en))}</h2><span class="n-dim">${ppl.length ? L(`${ppl.length} orang`, `${ppl.length} in room`) : L('Kosong', 'Empty')}</span></header>
-          <div class="vc-ppl">${ppl.map(p => { const st = vcState(p); return `<span class="vc-p">${vcFace(p, 32)}<span><b>${escAttr(p.n)}</b><small class="${st}">${st === 'bad' ? L('Tidak tersambung', 'Not connected') : st ? L('Menyambung…', 'Connecting…') : p.m ? L('Mikrofon mati', 'Muted') : L('Di ruang', 'In room')}</small></span></span>`; }).join('') || `<p>${L('Belum ada orang di sini.', 'Nobody is here yet.')}</p>`}</div>
+          <div class="vc-ppl">${ppl.map(p => { const st = vcState(p); return `<span class="vc-p">${vcFace(p, 32)}<span><b>${escAttr(p.n)}</b><small class="${st}">${st === 'bad' ? L('Tidak tersambung', 'Not connected') : st ? L('Menyambung…', 'Connecting…') : (p.m ? L('Mikrofon mati', 'Muted') : L('Di ruang', 'In room')) + (VC.peers[p.id] && VC.peers[p.id].ms ? ` · ${VC.peers[p.id].ms} ms` : '')}</small></span></span>`; }).join('') || `<p>${L('Belum ada orang di sini.', 'Nobody is here yet.')}</p>`}</div>
           ${here ? `<button class="n-btn bad" onclick="vcLeave()">${vcIco('out', 16)}${L('Keluar', 'Leave')}</button>` : `<button class="n-btn ${ppl.length ? 'pri' : ''}" onclick="vcJoin('${r.k}')" ${VC.joining ? 'disabled' : ''}>${VC.joining === r.k ? L('Masuk…', 'Joining…') : L('Gabung', 'Join')}</button>`}</section>`;
       }).join('');
     }
@@ -11029,9 +11058,9 @@
     function vcRender() {
       const on = vcOn(), side = $('vc-side'), bar = $('vc-bar'); if (!side) return;
       side.hidden = !on; bar.hidden = !on || !VC.room; document.body.classList.toggle('vc-live', on && !!VC.room);
-      if (!on) { if (VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; } VC.people = []; return; } // keluar akun = keluar ruang
+      if (!on) { if (VC.room) { vcTell({ bye: 1 }); Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; } VC.people = []; return; } // keluar akun = keluar ruang
       vcPut(side, vcSideHTML()); vcPut($('vc-team'), vcTeamHTML());
-      if (VC.room) { const ppl = vcIn(VC.room); vcPut(bar, `<button class="vc-where" onclick="switchTab('team')" title="${L('Lihat ruang', 'View room')}">${vcIco('vol')}<span><b>${escAttr(vcRoomName(VC.room))}</b><small>${ppl.length > 1 ? L(`${ppl.length} orang`, `${ppl.length} people`) : L('Menunggu yang lain', 'Waiting for others')}</small></span></button><span class="vc-faces">${ppl.slice(0, 6).map(p => vcFace(p, 30)).join('')}${ppl.length > 6 ? `<small>+${ppl.length - 6}</small>` : ''}</span><button class="n-ib ${VC.mute ? 'mute' : ''}" onclick="vcMute()" aria-pressed="${VC.mute}" aria-label="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}" title="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}">${vcIco(VC.mute ? 'off' : 'mic', 20)}</button><button class="n-ib leave" onclick="vcLeave()" aria-label="${L('Keluar ruang', 'Leave room')}" title="${L('Keluar ruang', 'Leave room')}">${vcIco('out', 20)}</button>`); }
+      if (VC.room) { const ppl = vcIn(VC.room); vcPut(bar, `<button class="vc-where" onclick="switchTab('team')" title="${L('Lihat ruang', 'View room')}">${vcIco('vol')}<span><b>${escAttr(vcRoomName(VC.room))}</b><small>${ppl.length > 1 ? L(`${ppl.length} orang`, `${ppl.length} people`) + (vcMs() ? ` · <em class="${vcMsCls(vcMs())}" title="${L('Ping rata-rata ke anggota lain di ruang ini', 'Average ping to others in this room')}">${vcMs()} ms</em>` : '') : L('Menunggu yang lain', 'Waiting for others')}</small></span></button><span class="vc-faces">${ppl.slice(0, 6).map(p => vcFace(p, 30)).join('')}${ppl.length > 6 ? `<small>+${ppl.length - 6}</small>` : ''}</span><button class="n-ib ${VC.mute ? 'mute' : ''}" onclick="vcMute()" aria-pressed="${VC.mute}" aria-label="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}" title="${VC.mute ? L('Nyalakan mikrofon', 'Unmute') : L('Matikan mikrofon', 'Mute')}">${vcIco(VC.mute ? 'off' : 'mic', 20)}</button><button class="n-ib leave" onclick="vcLeave()" aria-label="${L('Keluar ruang', 'Leave room')}" title="${L('Keluar ruang', 'Leave room')}">${vcIco('out', 20)}</button>`); }
       vcTalkPaint();
     }
     function vcStatusChanged() { // kartu anggota di halaman Tim ikut status terbaru tanpa menggambar ulang seluruh halaman
@@ -11050,7 +11079,7 @@
       const b = document.createElement('div'); b.id = 'vc-bar'; b.className = 'vc-bar'; b.hidden = true; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Voice'); document.body.appendChild(b);
       const rn = renderNavGroups; renderNavGroups = function () { rn(); vcRender(); };
       const tv = VIEW_RENDERERS.team; VIEW_RENDERERS.team = () => { tv(); const h = document.querySelector('#view-team .n-team .n-title'); if (h && vcOn()) { const d = document.createElement('div'); d.id = 'vc-team'; d.className = 'vc-rooms'; h.after(d); vcRender(); } };
-      window.addEventListener('pagehide', () => { if (VC.room) try { navigator.sendBeacon(SYNC.url, new Blob([JSON.stringify({ action: 'voice', token: SYNC.token, leave: 1, sid: VC.sid })], { type: 'text/plain' })); } catch (e) {} });
+      window.addEventListener('pagehide', () => { if (VC.room) vcTell({ bye: 1 }); if (VC.room) try { navigator.sendBeacon(SYNC.url, new Blob([JSON.stringify({ action: 'voice', token: SYNC.token, leave: 1, sid: VC.sid })], { type: 'text/plain' })); } catch (e) {} });
       window.addEventListener('pageshow', e => { if (e.persisted && VC.room) { Object.keys(VC.peers).forEach(vcDrop); vcStopMic(); VC.room = null; VC.sid = ''; vcRender(); } });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) vcTick(); });
       setTimeout(vcTick, 2500);
