@@ -12,7 +12,7 @@
   <script>
     // Laporan error otomatis. Ditaruh paling awal dan berdiri sendiri, supaya error yang membuat aplikasi gagal terbuka pun tetap tercatat.
     (function () {
-      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-b5cae4e';
+      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-d8298b8';
       var NOISE = /ResizeObserver loop|^Script error\.?$|AbortError|aborted|interrupted by|Load failed|Failed to fetch|NetworkError|network error|-extension:\/\/|NotAllowedError|The play\(\)|Permission denied/i;
       try { Q = JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { Q = []; }
       function dev() { var u = navigator.userAgent, b = /(Edg|Firefox|Chrome|Version)\/(\d+)/.exec(u.replace(/Chrome\/\d+(?=.*Edg\/)/, '')) || [], o = /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Linux'; return (b[1] === 'Version' ? 'Safari' : b[1] || '?') + ' ' + (b[2] || '') + ' · ' + o + ' · ' + innerWidth + '×' + innerHeight; }
@@ -9791,24 +9791,24 @@
       let g = $('login-gate');
       if (!g) { g = document.createElement('div'); g.id = 'login-gate'; g.innerHTML = LG_BG + '<div class="lg-brand"><span class="lg-logo">CTS</span><b></b></div><div class="lg-slot"></div>'; document.body.appendChild(g); }
       g.classList.remove('leaving'); g.querySelector('.lg-brand b').textContent = APP_STATE.settings.agencyName || 'ClickToStart';
-      const url = knownHubUrl(), prev = safeParse(lsGet(SK.backend), null), busy = AUTH.busy, old = id => ($(id) ? $(id).value : ''), lastName = old('lg-name') || (prev && prev.me && prev.me.name) || lsGet('agency_me') || '', pass = busy ? old('lg-pass') : '';
+      const url = knownHubUrl(), prev = safeParse(lsGet(SK.backend), null), busy = AUTH.busy, old = id => ($(id) ? $(id).value : ''), lastName = old('lg-name') || lsGet('agency_login_id') || (prev && prev.me && prev.me.name) || lsGet('agency_me') || '', pass = busy ? old('lg-pass') : '';
       const adminMode = g.dataset.admin === '1', bad = err ? 'bad' : '', lock = busy ? 'readonly' : '';
       g.querySelector('.lg-slot').innerHTML = `
         <div class="lg-card"><form onsubmit="event.preventDefault(); loginSubmit();" autocomplete="off">
           <h1>${adminMode ? L('Masuk sebagai admin', 'Sign in as admin') : lastName ? L('Selamat datang kembali!', 'Welcome back!') : L('Selamat datang!', 'Welcome!')}</h1>
-          <p class="lg-sub">${adminMode ? L('Pakai kode tim dari Apps Script (fungsi showTeamCode).', 'Use the team code from Apps Script (showTeamCode).') : L('Tim sudah menunggu. Masuk dengan nama dan kode login-mu.', 'Your team is waiting. Sign in with your name and login code.')}</p>
+          <p class="lg-sub">${adminMode ? L('Pakai kode tim dari Apps Script (fungsi showTeamCode).', 'Use the team code from Apps Script (showTeamCode).') : L('Masuk dengan nama atau Gmail-mu, ditambah kode login dari CTS.', 'Sign in with your name or Gmail, plus your CTS login code.')}</p>
           ${msg ? `<div class="lg-msg ${err ? 'err' : ''}" role="alert">${escAttr(msg)}</div>` : (!url && !adminMode ? `<div class="lg-msg">${L('Pertama kali di perangkat ini? Buka link login yang dikirim admin lewat WA, lalu isi nama dan kode.', 'First time on this device? Open the login link your admin sent on WhatsApp, then enter your name and code.')}</div>` : '')}
           <label class="lg-field ${url || !adminMode ? 'lg-hide' : ''}"><span>${L('Link backend (Web App /exec)', 'Backend link (Web App /exec)')}</span><input id="lg-url" value="${escAttr(url)}" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url"></label>
-          <label class="lg-field ${bad}"><span>${L('Nama', 'Name')}</span><input id="lg-name" value="${escAttr(lastName)}" ${lock} autocomplete="username" autocapitalize="words"></label>
+          <label class="lg-field ${bad}"><span>${L('Nama atau Gmail', 'Name or Gmail')}</span><input id="lg-name" value="${escAttr(lastName)}" ${lock} autocomplete="username" autocapitalize="off" spellcheck="false"></label>
           <div class="lg-pw"><label class="lg-field ${bad}"><span>${adminMode ? L('Kode tim (admin)', 'Team code (admin)') : L('Kode login', 'Login code')}</span><input id="lg-pass" class="lg-code" type="password" value="${escAttr(pass)}" ${lock} autocomplete="current-password" autocapitalize="characters"></label><button type="button" class="lg-eye" onclick="lgEye(this)" aria-pressed="false">${L('Lihat', 'Show')}</button></div>
-          ${adminMode ? '' : `<button type="button" class="lg-link" onclick="$('lg-help').hidden=!$('lg-help').hidden" aria-controls="lg-help">${L('Lupa atau belum punya kode?', 'Forgot your code, or need one?')}</button><p class="lg-help" id="lg-help" hidden>${L('Minta admin membuat kode baru di Pengaturan → Tim.', 'Ask your admin to create a new one in Settings → Team.')}</p>`}
+          ${adminMode ? '' : `<button type="button" class="lg-link" onclick="$('lg-help').hidden=!$('lg-help').hidden" aria-controls="lg-help">${L('Lupa atau belum punya kode?', 'Forgot your code, or need one?')}</button><p class="lg-help" id="lg-help" hidden>${L('Minta admin membuat kode baru di Pengaturan → Tim. Password Gmail tidak dipakai di sini.', 'Ask your admin to create a new one in Settings → Team. Your Gmail password is never used here.')}</p>`}
           <button type="submit" class="lg-submit" ${busy ? 'disabled' : ''}>${busy ? `<i></i>${L('Memeriksa…', 'Checking…')}` : L('Masuk', 'Log in')}</button>
           ${OWNER_URL ? `<button type="button" class="lg-google" onclick="ownerLogin()">${L('Masuk dengan Gmail CTS (admin)', 'Log in with the CTS Gmail (admin)')}</button>` : ''}
           <div class="lg-foot">${adminMode ? '' : `<span>${L('Kamu admin?', 'Are you an admin?')}</span>`}
             <button type="button" class="lg-link" onclick="$('login-gate').dataset.admin='${adminMode ? '0' : '1'}'; showLoginGate();">${adminMode ? L('← Masuk sebagai anggota', '← Sign in as member') : L('Masuk sebagai admin', 'Sign in as admin')}</button>
             ${url && adminMode && !hubFixed() ? `<button type="button" class="lg-link" onclick="lsDel('${SK_HUB_URL}'); const c=safeParse(lsGet(SK.backend),null); if(c){c.url=''; lsSet(SK.backend, JSON.stringify(c));} history.replaceState(null,'',location.pathname); showLoginGate();">${L('Ganti backend', 'Change backend')}</button>` : ''}
           </div>
-        </form><aside class="lg-side"><div class="lg-qr">${LG_QR}</div><h2>${L('Buka di HP', 'Open on your phone')}</h2><p>${L('Scan dengan <b>kamera HP</b>, lalu masuk dengan nama dan kode yang sama.', 'Scan with your <b>phone camera</b>, then sign in with the same name and code.')}</p></aside></div>`;
+        </form><aside class="lg-side"><div class="lg-qr">${LG_QR}</div><h2>${L('Buka di HP', 'Open on your phone')}</h2><p>${L('Scan dengan <b>kamera HP</b>, lalu masuk dengan cara yang sama.', 'Scan with your <b>phone camera</b>, then sign in the same way.')}</p></aside></div>`;
       const f = $(lastName ? 'lg-pass' : (url ? 'lg-name' : 'lg-url')); if (f) f.focus(); // langsung, tanpa jeda: jeda bisa memindahkan kursor saat orang sudah mulai mengetik
     }
     function lgEye(b) { const i = $('lg-pass'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = on ? L('Tutup', 'Hide') : L('Lihat', 'Show'); b.setAttribute('aria-pressed', on); i.focus(); }
@@ -9822,7 +9822,7 @@
       const url = (($('lg-url') && $('lg-url').value) || '').trim(), name = (($('lg-name') && $('lg-name').value) || '').trim(), pass = (($('lg-pass') && $('lg-pass').value) || '').trim();
       const admin = ($('login-gate') && $('login-gate').dataset.admin === '1');
       if (!/^https?:\/\/\S+$/.test(url)) return showLoginGate(admin ? L('Link backend belum benar (harus berakhiran /exec).', 'The backend link is not valid (must end with /exec).') : L('Perangkat ini belum terhubung ke workspace. Buka link login yang dikirim admin lewat WA (cukup sekali), lalu isi nama dan kode.', 'This device is not linked to the workspace yet. Open the login link your admin sent on WhatsApp (once), then enter your name and code.'));
-      if (!AUTH.gl && (!name || !pass)) return showLoginGate(L('Isi nama dan kode login.', 'Enter your name and login code.'), true);
+      if (!AUTH.gl && (!name || !pass)) return showLoginGate(L('Isi nama atau Gmail, lalu kode login.', 'Enter your name or Gmail, then your login code.'), true);
       AUTH.busy = true; showLoginGate();
       let res, ping;
       try {
@@ -9831,7 +9831,7 @@
         ping = await apiCall('ping', {}, { url, token: res.token });
       } catch (e) {
         AUTH.busy = false;
-        const m = e.message === 'code_expired' ? L('Link masuknya sudah kedaluwarsa. Tekan "Masuk dengan Gmail CTS" sekali lagi.', 'The sign-in link has expired. Press "Sign in with the CTS Gmail" again.') : e.message === 'bad_login' ? L('Nama atau kode login salah.', 'Wrong name or login code.') : e.message === 'locked' ? L('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 'Too many attempts. Try again in 15 minutes.') : e.message === 'unknown_action' || e.message === 'Kode tim salah' || e.message === 'Wrong team code' ? L('Backend belum versi terbaru — admin perlu deploy ulang Code.gs v36.', 'Backend is outdated — the admin must redeploy Code.gs v36.') : (e.message || String(e));
+        const m = e.message === 'code_expired' ? L('Link masuknya sudah kedaluwarsa. Tekan "Masuk dengan Gmail CTS" sekali lagi.', 'The sign-in link has expired. Press "Sign in with the CTS Gmail" again.') : e.message === 'bad_login' ? /@/.test(name) ? L('Gmail atau kode login salah. Pakai Gmail yang tercatat di CTS dan kode dari CTS, bukan password Gmail. Bisa juga pakai nama.', 'Wrong Gmail or login code. Use the Gmail on file at CTS and your CTS code, not your Gmail password. You can also use your name.') : L('Nama atau kode login salah.', 'Wrong name or login code.') : e.message === 'locked' ? L('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 'Too many attempts. Try again in 15 minutes.') : e.message === 'unknown_action' || e.message === 'Kode tim salah' || e.message === 'Wrong team code' ? L('Backend belum versi terbaru — admin perlu deploy ulang Code.gs v36.', 'Backend is outdated — the admin must redeploy Code.gs v36.') : (e.message || String(e));
         showLoginGate(m, true); if (name && $('lg-name')) $('lg-name').value = name; return;
       }
       lsSet(SK_HUB_URL, url);
@@ -9841,7 +9841,7 @@
       clearInterval(SYNC.pollTimer); clearTimeout(SYNC.pushTimer);
       // sync tetap mati sampai data tim dimuat, supaya data lokal browser ini tidak ikut ter-upload
       Object.assign(SYNC, { url, token: res.token, code: '', me: res.me, exp: res.exp, enabled: false, error: null, features: ping.features || null });
-      APP_STATE.me = res.me.name; lsSet('agency_me', res.me.name);
+      APP_STATE.me = res.me.name; lsSet('agency_me', res.me.name); if (name) lsSet('agency_login_id', /@/.test(name) ? name : res.me.name);
       document.body.classList.remove('locked'); // layar login tetap menutupi; data tim yang dimuat sekarang boleh disimpan di browser ini
       try {
         if (sameUser) {
