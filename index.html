@@ -16,7 +16,7 @@
   <script>
     // Laporan error otomatis. Ditaruh paling awal dan berdiri sendiri, supaya error yang membuat aplikasi gagal terbuka pun tetap tercatat.
     (function () {
-      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-72b47b2';
+      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-bb2b3ac';
       var NOISE = /ResizeObserver loop|^Script error\.?$|AbortError|aborted|interrupted by|Load failed|Failed to fetch|NetworkError|network error|-extension:\/\/|NotAllowedError|The play\(\)|Permission denied/i;
       try { Q = JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { Q = []; }
       function dev() { var u = navigator.userAgent, b = /(Edg|Firefox|Chrome|Version)\/(\d+)/.exec(u.replace(/Chrome\/\d+(?=.*Edg\/)/, '')) || [], o = /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Linux'; return (b[1] === 'Version' ? 'Safari' : b[1] || '?') + ' ' + (b[2] || '') + ' · ' + o + ' · ' + innerWidth + '×' + innerHeight; }
@@ -6580,7 +6580,7 @@ ${D.only ? `
         if (!SYNC_COLLECTIONS.includes(r.col)) return;
         const b = SYNC.base[r.col] = SYNC.base[r.col] || {};
         const localVal = flat[r.col][r.id];
-        const dirty = !replaceAll && localVal !== b[r.id];
+        const dirty = !replaceAll && localVal !== b[r.id] && !syncNotMine(r.col, r.id); // yang bukan hak kita untuk mengubah selalu ikut server
         if (r.deleted) {
           delete b[r.id];
           if (!dirty && localVal !== undefined) { delete flat[r.col][r.id]; changed = true; }
@@ -6589,6 +6589,7 @@ ${D.only ? `
           if (!dirty && localVal !== r.data) { flat[r.col][r.id] = r.data; changed = true; }
         }
       });
+      { const s = (SYNC.base.meta || {}).settings; if (!replaceAll && s && syncNotMine('meta', 'settings') && flat.meta.settings !== s && SYNC.healed !== s) { SYNC.healed = s; flat.meta.settings = s; changed = true; } } // salinan lama yang terlanjur berbeda dipulihkan, sekali per versi
       if (res && res.serverTime) SYNC.lastServerTime = Math.max(SYNC.lastServerTime || 0, res.serverTime);
       if (changed || replaceAll) {
         inflateState(flat);
