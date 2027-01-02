@@ -12,7 +12,7 @@
   <script>
     // Laporan error otomatis. Ditaruh paling awal dan berdiri sendiri, supaya error yang membuat aplikasi gagal terbuka pun tetap tercatat.
     (function () {
-      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-8e7a734';
+      var K = 'agency_errq', Q = [], n = 0, T = 0, VER = 'v42-02ed78d';
       var NOISE = /ResizeObserver loop|^Script error\.?$|AbortError|aborted|interrupted by|Load failed|Failed to fetch|NetworkError|network error|-extension:\/\/|NotAllowedError|The play\(\)|Permission denied/i;
       try { Q = JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { Q = []; }
       function dev() { var u = navigator.userAgent, b = /(Edg|Firefox|Chrome|Version)\/(\d+)/.exec(u.replace(/Chrome\/\d+(?=.*Edg\/)/, '')) || [], o = /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Linux'; return (b[1] === 'Version' ? 'Safari' : b[1] || '?') + ' ' + (b[2] || '') + ' · ' + o + ' · ' + innerWidth + '×' + innerHeight; }
@@ -11101,7 +11101,7 @@
     // v39: RUANG SUARA — suara langsung antar-browser; server hanya mengantar data penyambungan
     // =====================================================================
     const VC_ROOMS = [{ k: 'kerja', id: 'Ruang Kerja', en: 'Work Room', ico: 'lap' }, { k: 'santai', id: 'Santai', en: 'Lounge', ico: 'cup' }, { k: 'meeting', id: 'Meeting', en: 'Meeting', ico: 'talk' }];
-    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {}, byes: {}, srv: { list: [], rooms: {} }, use: 'direct', ice: null, probe: {}, cam: null, scr: null, info: {}, watch: null, seen: new Set(), seenQ: {}, want: null, w: {}, net: '', netT: 0 };
+    const VC = { room: null, sid: '', mute: false, stream: null, peers: {}, people: [], out: [], busy: false, again: false, timer: null, joining: null, join: false, ctx: null, meters: {}, meterT: null, talk: {}, byes: {}, srv: { list: [], rooms: {} }, use: 'direct', ice: null, probe: {}, cam: null, scr: null, info: {}, watch: null, seen: new Set(), seenQ: {}, want: null, w: {}, net: '', netT: 0, rb: 0, rbT: 0, rbOk: 0, cap: null, meet: {} };
     const VC_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
     // Kualitas layar: [tinggi piksel, fps, kbps]. Dipilih penonton, dan tiap penonton mendapat pengaturannya sendiri.
     const VQ = { auto: [1080, 30, 6000], fast: [1080, 60, 9000], text: [1440, 15, 8000], save: [720, 15, 1200] };
@@ -11148,7 +11148,7 @@
       VC.people = VC.people.filter(p => p.id !== sid);
       if (!quiet) vcSound('click');
       vcRender(); vcStatusChanged();
-      try { await apiCall('voice', { leave: 1, sid }); } catch (e) {}
+      const rb = VC.rb; VC.rb = 0; try { await apiCall('voice', { leave: 1, sid, rb }); } catch (e) {}
       vcSchedule();
     }
     async function vcMute() { if (VC.mute && VC.deaf) { VC.deaf = false; VC.dm = false; document.querySelectorAll('.vc-audio').forEach(pfOut); }
@@ -11298,6 +11298,7 @@
       }
     }
     function vcApply(r) {
+      VC.meet = r.meet || {}; vcCap(r.cap);
       const before = new Set(vcIn(VC.room).map(p => p.id));
       const nowP = Date.now(); VC.people = (r.voice || []).filter(p => !(nowP - (VC.byes[p.id] || 0) < 15000));
       VC.people.forEach(p => { const q = VC.peers[p.id]; if (p.id === VC.sid) p.m = VC.mute; else if (q && q.m && nowP - q.m.t < 8000) p.m = q.m.v; });
@@ -11321,8 +11322,8 @@
     async function vcTick() {
       if (!vcOn() || VC.joining) return;
       if (VC.busy) { VC.again = true; return; }
-      VC.busy = true; const room = VC.room, sid = VC.sid, sig = VC.out.splice(0);
-      try { const r = await apiCall('voice', room ? { room, sid, mute: VC.mute, sig, ms: vcMs() } : {}); if (VC.sid === sid) vcApply(r); }
+      VC.busy = true; const room = VC.room, sid = VC.sid, sig = VC.out.splice(0), rb = room && VC.rb > 0 && Date.now() - VC.rbT > 30000 ? VC.rb : 0; if (rb) VC.rbT = Date.now();
+      try { const r = await apiCall('voice', room ? { room, sid, mute: VC.mute, sig, ms: vcMs(), rb } : {}); if (rb) { VC.rb -= rb; VC.rbOk = Date.now(); } if (VC.sid === sid) vcApply(r); }
       catch (e) { if (VC.sid === sid) VC.out.unshift(...sig); } // suara yang sudah tersambung tetap jalan walau server tidak menjawab
       VC.busy = false;
       if (VC.again) { VC.again = false; setTimeout(vcTick, 150); } else vcSchedule();
@@ -11334,8 +11335,8 @@
     async function vcUseRun(id, joining) { // ambil akses server lalu pindahkan semua sambungan tanpa memutus yang lama
       const key = id; let ice = null;
       try {
-        if (id !== 'direct') ice = (await apiCall('voiceIce', { srv: id })).ice;
-        else if (VC.srv.list.length) ice = VC_ICE.concat((await apiCall('voiceIce', { srv: VC.srv.list[0].id })).ice); // mode langsung: server pertama jadi cadangan kalau jaringannya memblokir
+        if (id !== 'direct') ice = (await apiCall('voiceIce', { srv: id, m: 1 })).ice;
+        else if (VC.srv.list.length) ice = VC_ICE.concat((await apiCall('voiceIce', { srv: VC.srv.list[0].id, m: 1 })).ice); // mode langsung: server pertama jadi cadangan kalau jaringannya memblokir
       } catch (e) { if (id !== 'direct') { triggerToast(L(`Server ${vcSrvName(id)} tidak bisa dipakai: `, `Server ${vcSrvName(id)} is unavailable: `) + e.message); id = 'direct'; } }
       if (VC.using !== key) return;
       VC.using = null; VC.use = id; VC.ice = ice; VC.iceBad = id === 'direct' && !!VC.srv.list.length && !ice;
@@ -11383,6 +11384,7 @@
     function vcSrvPaint() {
       const f = (id, lab, ty, ph) => `<label class="n-f"><span>${lab}</span><input id="${id}" type="${ty || 'text'}" autocomplete="${ty ? 'new-password' : 'off'}" placeholder="${ph || ''}"></label>`, k = VCF.k, x = VC_KINDS.find(y => y[0] === k);
       openDynModal(`${dynHeader(L('Server ruang suara', 'Voice servers'))}<div class="sheet-body n-form">
+        ${VC.srv.list.some(s => /cloudflare/.test(s.h)) ? `<p class="n-dim">${L(`Terpakai ${(VC.cap || {}).u || 0} dari batas 999 GB (31 hari terakhir).`, `Used ${(VC.cap || {}).u || 0} of the 999 GB limit (last 31 days).`)}</p>` : ''}
         ${VC.srv.list.length ? `<div class="vc-sl">${VC.srv.list.map(s => `<div><b>${escAttr(s.n)}</b><em data-vch="${escAttr(s.h)}"></em><button class="n-btn sm bad" onclick="vcSrvDel('${s.id}')">${L('Hapus', 'Remove')}</button></div>`).join('')}</div>` : ''}
         <label class="n-f"><span>${L('Tambah server', 'Add a server')}</span><select onchange="VCF.k=this.value; VCF.msg=''; vcSrvPaint()">${VC_KINDS.map(y => `<option value="${y[0]}" ${y[0] === k ? 'selected' : ''}>${y[0] === 'own' ? L('Server TURN sendiri', 'Your own TURN server') : y[0] === 'cf' ? L('Cloudflare, lokasi terdekat otomatis', 'Cloudflare, nearest location') : y[1]}</option>`).join('')}</select></label>
         ${x[3] ? `<div class="n-dim">${L('Perkiraan ping dari laptop ini: ', 'Estimated ping from this computer: ')}<em data-vch="${x[3]}"></em></div>` : ''}
@@ -11564,6 +11566,27 @@
       } catch (e) {}
       return VC.net;
     }
+    // ---- Kuota server cadangan Cloudflare (gratis 1.000 GB, berhenti di 999) ----
+    function vcCf() { const id = VC.use === 'direct' ? (VC.srv.list[0] || {}).id : VC.use; return /cloudflare/.test((VC.srv.list.find(x => x.id === id) || {}).h || ''); }
+    function vcStopped() { return !!(VC.cap && VC.cap.stop && VC.srv.list.length && vcCf()); }
+    async function vcMeter2() { // data yang diterima lewat server cadangan: inilah yang dihitung Cloudflare
+      for (const p of Object.values(VC.peers)) for (const q of [p, p.old]) if (q && q.pc.connectionState === 'connected') try {
+        const s = await q.pc.getStats(); let pair = null; s.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = s.get(r.selectedCandidatePairId); }); const l = pair && s.get(pair.localCandidateId), m = pair && s.get(pair.remoteCandidateId); q.relay = [l, m].some(c => c && c.candidateType === 'relay'); // dihitung di kedua ujung: lebih baik kelebihan daripada kurang
+        if (!q.relay) continue; if (q.rp !== pair.id) { q.rp = pair.id; q.rl = 0; } const b = pair.bytesReceived || 0; if (b > q.rl) { VC.rb += b - q.rl; if (!VC.rbOk) VC.rbOk = Date.now(); q.rl = b; }
+      } catch (e) {}
+      if (vcStopped() && Object.values(VC.peers).some(p => p.relay || (p.old && p.old.relay))) vcCutRelay(); // lawan bicara sempat menyambung lewat server sebelum ikut berhenti
+      if (VC.rb > 1e6 && vcCf() && Date.now() - VC.rbOk > 900000) vcCutRelay(); // pemakaian 15 menit tidak bisa dilaporkan: lebih baik berhenti daripada tidak terhitung
+    }
+    setInterval(() => { if (VC.room) vcMeter2(); }, 5000);
+    function vcCutRelay() { VC.ice = null; VC.iceBad = true; let n = 0; Object.values(VC.peers).forEach(p => { if (p.relay || (p.old && p.old.relay)) { n++; const id = p.id; vcDrop(id); VC.w[id] = { t: 0, ans: true, net: '', log: true }; } }); vcRender(); if (VC.big) vcStage(); return n; }
+    function vcCap(c) {
+      const was = VC.cap; VC.cap = c || null; if (!c || !VC.srv.list.length || !vcCf()) return;
+      if (c.stop && !(was && was.stop)) { if (VC.room) { vcCutRelay(); vcStopBox(); } return; }
+      if (isAdmin() && c.u >= 800 && !c.stop) { const k = c.u >= 950 ? '950' : '800'; if (lsGet('agency_vc_cap') !== k + new Date().getMonth()) { lsSet('agency_vc_cap', k + new Date().getMonth()); triggerToast(L(`Server cadangan sudah memakai ${Math.round(c.u)} dari ${c.l} GB`, `The backup server has used ${Math.round(c.u)} of ${c.l} GB`)); } }
+    }
+    function vcMeetHTML() { const k = VC.room, m = VC.meet[k]; return `<div class="n-box warn"><b>${L('Pindah ke Google Meet dulu', 'Move to Google Meet for now')}</b>${m ? `<p>${L(`${escAttr(firstName(m.by))} sudah membuka Meet untuk ruang ini.`, `${escAttr(firstName(m.by))} opened a Meet for this room.`)}</p><div class="n-btns"><a class="n-btn pri" href="${escAttr(m.u)}" target="_blank" rel="noopener">${L('Gabung Google Meet', 'Join Google Meet')}</a></div>` : `<p>${L('Buka Meet baru, lalu tempel linknya di sini supaya semua orang di ruang ini bisa ikut.', 'Open a new Meet, then paste its link here so everyone in this room can join.')}</p><div class="n-btns"><a class="n-btn pri" href="https://meet.google.com/new" target="_blank" rel="noopener">${L('Buka Google Meet', 'Open Google Meet')}</a></div><label class="n-f"><span>${L('Link Meet', 'Meet link')}</span><input id="vc-meet" type="url" placeholder="https://meet.google.com/abc-defg-hij"></label><div class="n-btns"><button class="n-btn" onclick="vcMeetSet()">${L('Bagikan ke ruang ini', 'Share with this room')}</button></div>`}</div>`; }
+    async function vcMeetSet() { try { VC.meet = (await apiCall('voiceMeet', { room: VC.room, url: ($('vc-meet') || {}).value || '' })).meet; vcStopBox(); } catch (e) { triggerToast(e.message); } }
+    function vcStopBox() { openDynModal(`${dynHeader(L('Kuota server cadangan habis', 'Backup server quota used up'))}<div class="sheet-body n-form"><p>${L('Kuota gratis sudah sampai batas 999 GB, jadi server cadangan dihentikan supaya tidak ada tagihan. Yang tersambung langsung tetap jalan seperti biasa.', 'The free quota reached the 999 GB limit, so the backup server was stopped to avoid charges. Direct connections keep working as usual.')}</p>${vcMeetHTML()}</div>`); }
     function vcSpare() { // mode langsung, tapi server cadangannya baru ada atau baru dihapus
       if (!VC.room || VC.using || VC.use !== 'direct' || VC.iceBad || !!VC.ice === !!VC.srv.list.length) return;
       vcUse('direct', true).then(() => { if (VC.room) vcIn(VC.room).forEach(o => { if (o.id !== VC.sid && vcState(o) && o.id < VC.sid) vcOffer(o.id).catch(() => {}); }); });
@@ -11576,6 +11599,7 @@
       return [L(`Kedua perangkat sudah saling menemukan, tapi jaringannya tidak mengizinkan sambungan langsung.`, `Both devices found each other, but the networks do not allow a direct connection.`), true];
     }
     function vcWhy() {
+      if (vcStopped()) { vcStopBox(); return; }
       const a = vcBad(); if (!a.length) { vcBig(true); return; } const need = a.some(p => vcWhyOf(p)[1]), has = VC.srv.list.length > 0;
       openDynModal(`${dynHeader(L('Kenapa belum tersambung', 'Why it is not connecting'))}<div class="sheet-body">${a.map(p => `<div class="vc-why">${nAv(p.n, 32)}<div><b>${escAttr(p.n)}</b><p>${escAttr(vcWhyOf(p)[0])}</p></div></div>`).join('')}
         ${need ? `<div class="n-box ${has && !VC.iceBad ? '' : 'warn'}"><b>${has ? L('Server cadangan', 'Backup server') : L('Yang dibutuhkan: server cadangan', 'What is needed: a backup server')}</b><p>${has ? (VC.iceBad ? L('Server cadangan sudah ada tapi aksesnya ditolak. Admin perlu mengecek kuncinya.', 'There is a backup server, but it refused access. An admin should check its key.') : L('Server cadangan sudah ada dan sedang dicoba. Kalau tetap gagal, coba jaringan lain.', 'There is a backup server and it is being tried. If it still fails, try another network.')) : L('Suara dan layar dilewatkan lewat server ini hanya kalau sambungan langsung gagal. Cukup dipasang sekali untuk seluruh tim.', 'Voice and screens go through it only when a direct connection fails. It is set up once for the whole team.')}</p>
